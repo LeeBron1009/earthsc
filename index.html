@@ -1,1 +1,2740 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSAT Earth Science Master｜108課綱學測地球科學全範圍互動總複習</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            space: '#0F172A',
+            astro: '#7C3AED',
+            geo: '#D97706',
+            atmo: '#0284C7',
+            ocean: '#0D9488',
+            climate: '#059669',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 自訂捲軸與觸控優化 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
 
+    /* 考前衝刺重點模式隱藏細節 */
+    body.cram-mode .detail-block {
+      display: none;
+    }
+    body.cram-mode .cram-badge {
+      display: inline-flex;
+    }
+
+    /* 數學公式排版 */
+    .math-box {
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+      letter-spacing: 0.01em;
+    }
+
+    /* 手機版表格橫向滑動陰影提示 */
+    .table-scroll-wrapper {
+      position: relative;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* SVG 互動游標與過渡 */
+    svg text {
+      user-select: none;
+    }
+    .interactive-node {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .interactive-node:hover {
+      filter: brightness(1.15);
+    }
+
+    /* 底部安全區域內距 (iOS Safari) */
+    .pb-safe {
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 font-sans antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- 頂部導航列 (Desktop & Mobile 通用) -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Brand + 手機側邊欄按鈕 -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="mobileMenuBtn" onclick="toggleMobileDrawer()" aria-label="開啟單元選單"
+          class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+        </button>
+        <a href="#top" onclick="switchMainTab('knowledge')" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-600 to-purple-600 flex items-center justify-center text-white font-black shadow-md group-hover:scale-105 transition">
+            🌍
+          </div>
+          <div>
+            <div class="font-black text-sm sm:text-base tracking-tight leading-none text-slate-900 dark:text-white">
+              學測地科總複習
+            </div>
+            <div class="text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+              108課綱 GSAT Master
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 全域即時搜尋列 -->
+      <div class="flex-1 max-w-md relative">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="globalSearchInput" type="text" placeholder="搜尋關鍵字：焚風、赫羅圖、聖嬰、莫氏..."
+            class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-sky-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition placeholder:text-slate-400" />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- 模式與主題切換控制組 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- 完整精讀 vs 考前衝刺重點切換 -->
+        <button id="cramModeBtn" onclick="toggleCramMode()" title="切換完整精讀模式或考前衝刺重點模式"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold border border-amber-300/70 dark:border-amber-600/50 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">
+          <span id="cramIcon">📖</span>
+          <span id="cramLabel" class="hidden sm:inline">完整精讀</span>
+        </button>
+
+        <!-- 深色天文台 / 淺色教科書切換 -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" title="切換淺色教科書／深色天文台模式"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel" class="hidden md:inline">天文台深色</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 電腦版四大分頁快捷切換條 + 全域學習進度條 -->
+    <div class="hidden lg:block border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-6 h-11 flex items-center justify-between">
+        <nav class="flex items-center gap-1" aria-label="主要功能分頁">
+          <button onclick="switchMainTab('knowledge')" data-tab="knowledge"
+            class="main-tab-btn px-4 py-1.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 bg-sky-600 text-white shadow-sm">
+            📚 六大單元知識全覽
+          </button>
+          <button onclick="switchMainTab('diagrams')" data-tab="diagrams"
+            class="main-tab-btn px-4 py-1.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+            📊 互動科學圖解與模擬器 (7組)
+          </button>
+          <button onclick="switchMainTab('comparisons')" data-tab="comparisons"
+            class="main-tab-btn px-4 py-1.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+            ⚖️ 易混淆考點比較大全 (11組)
+          </button>
+          <button onclick="switchMainTab('quiz')" data-tab="quiz"
+            class="main-tab-btn px-4 py-1.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+            ✍️ 學測素養模擬題庫 (18題)
+          </button>
+        </nav>
+
+        <!-- 總進度指示器 -->
+        <div class="flex items-center gap-3 text-xs">
+          <span class="text-slate-500 dark:text-slate-400 font-medium">複習精熟度：</span>
+          <div class="w-36 h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="desktopProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="desktopProgressText" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">0% (0/22)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 手機版側邊抽屜選單 (章節與進度) -->
+  <div id="mobileDrawerOverlay" onclick="toggleMobileDrawer()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden lg:hidden"></div>
+  <aside id="mobileDrawer" class="fixed top-0 left-0 bottom-0 w-72 bg-white dark:bg-slate-900 z-50 transform -translate-x-full transition-transform duration-300 lg:hidden flex flex-col border-r border-slate-200 dark:border-slate-800 shadow-2xl">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <span class="font-black text-base text-slate-900 dark:text-white">🧭 單元導航與進度</span>
+      <button onclick="toggleMobileDrawer()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+    </div>
+    <div class="p-4 bg-slate-50 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex justify-between text-xs font-bold mb-1.5">
+        <span>總複習精熟度</span>
+        <span id="mobileProgressText" class="text-emerald-600 dark:text-emerald-400 font-mono">0%</span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+        <div id="mobileProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+    <div id="mobileUnitNavList" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+      <!-- 由 JS 動態填入六大單元快速跳轉 -->
+    </div>
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800">
+      <button onclick="resetProgress()" class="w-full py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition">
+        重置所有學習進度紀錄
+      </button>
+    </div>
+  </aside>
+
+  <!-- 主要內容區 -->
+  <div id="top" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 pb-safe lg:pb-14">
+
+    <!-- 搜尋結果提示橫幅 -->
+    <div id="searchBanner" class="hidden mb-5 p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 flex flex-wrap items-center justify-between gap-2">
+      <div class="text-sm font-medium text-sky-900 dark:text-sky-200">
+        🔍 正在顯示「<span id="searchKeywordDisplay" class="font-bold underline"></span>」的跨區塊搜尋結果（共找到 <span id="searchCountDisplay" class="font-mono font-bold">0</span> 項）
+      </div>
+      <button onclick="clearSearch()" class="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition">
+        清除搜尋並返回完整內容
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁 1：六大單元知識全覽 (Knowledge)                                    -->
+    <!-- ===================================================================== -->
+    <section id="section-knowledge" class="main-section">
+      <div class="flex flex-col lg:flex-row gap-6 items-start">
+        
+        <!-- 電腦版左側固定章節側邊欄 -->
+        <aside class="hidden lg:block w-72 shrink-0 sticky top-32 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h2 class="text-xs font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">
+              108課綱六大核心單元
+            </h2>
+            <nav id="desktopUnitNavList" class="space-y-1.5">
+              <!-- 由 JS 動態填入 -->
+            </nav>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-xs text-slate-500">考前衝刺過濾</span>
+              <button onclick="toggleCramMode()" class="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline">
+                切換模式 ⇄
+              </button>
+            </div>
+          </div>
+
+          <!-- 快捷互動工具傳送門 -->
+          <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-4 shadow-md border border-indigo-800/50">
+            <div class="text-xs font-bold text-sky-300 mb-1">⚡ 互動視覺實驗室</div>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              搭配 7 組高解析互動圖表模擬（焚風計算機、聖嬰動態、赫羅圖、震波剖析），把抽象概念變立體！
+            </p>
+            <button onclick="switchMainTab('diagrams')" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition shadow">
+              前往互動科學圖解 →
+            </button>
+          </div>
+        </aside>
+
+        <!-- 右側知識卡片主內容區 -->
+        <div class="flex-1 min-w-0 space-y-6">
+          
+          <!-- 單元快速篩選膠囊列 -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+            <button onclick="filterUnit('all')" data-unit-filter="all"
+              class="unit-filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs transition">
+              全部單元 (6)
+            </button>
+            <button onclick="filterUnit('u1')" data-unit-filter="u1"
+              class="unit-filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500 transition">
+              ⏳ 單元一：地球起源與歷史
+            </button>
+            <button onclick="filterUnit('u2')" data-unit-filter="u2"
+              class="unit-filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-purple-500 transition">
+              🔭 單元二：太空中的地球
+            </button>
+            <button onclick="filterUnit('u3')" data-unit-filter="u3"
+              class="unit-filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-orange-500 transition">
+              🌋 單元三：固體地球與地災
+            </button>
+            <button onclick="filterUnit('u4')" data-unit-filter="u4"
+              class="unit-filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition">
+              🌪️ 單元四：大氣與天氣變化
+            </button>
+            <button onclick="filterUnit('u5')" data-unit-filter="u5"
+              class="unit-filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-teal-500 transition">
+              🌊 單元五：海洋與海氣交互
+            </button>
+            <button onclick="filterUnit('u6')" data-unit-filter="u6"
+              class="unit-filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition">
+              🌱 單元六：氣候變遷與永續
+            </button>
+          </div>
+
+          <!-- 知識單元容器 (由 JS 完整渲染六大單元與所有知識點、科普圖卡、考試陷阱) -->
+          <div id="knowledgeContainer" class="space-y-8"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁 2：高畫質互動式科學圖表與動態模擬器 (7組)                        -->
+    <!-- ===================================================================== -->
+    <section id="section-diagrams" class="main-section hidden space-y-6">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-5 sm:p-7 shadow-lg border border-slate-800">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold mb-2 border border-sky-400/30">
+              INTERACTIVE SCIENCE LAB
+            </span>
+            <h1 class="text-xl sm:text-2xl font-black tracking-tight">
+              高解析互動式科學圖表與動態模擬分析器
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              支援滑鼠懸停與手機觸控拖曳！即時操作震波剖面、赫羅圖、聖嬰海氣環流、焚風計算機與板塊立體剖面。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <a href="#diag-1" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">1.地球震波</a>
+            <a href="#diag-2" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">2.大氣分層</a>
+            <a href="#diag-3" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">3.赫羅圖</a>
+            <a href="#diag-4" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">4.聖嬰模擬</a>
+            <a href="#diag-5" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">5.焚風計算</a>
+            <a href="#diag-6" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">6.板塊剖面</a>
+            <a href="#diag-7" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">7.半衰期</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【互動圖解 1】地球內部構造與 P/S 震波波速深度分析圖 -->
+      <div id="diag-1" class="diagram-card bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-black text-amber-600 dark:text-amber-400">【互動圖解 1｜單元三】</span>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">地球內部構造與 P/S 震波波速深度分析圖</h2>
+          </div>
+          <div class="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            <button id="earthModeChem" onclick="setEarthLayerMode('chemical')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-xs transition">
+              化學分層 (組成)
+            </button>
+            <button id="earthModePhys" onclick="setEarthLayerMode('physical')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+              物理分層 (力學狀態)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-3 sm:p-4 border border-slate-800">
+            <svg id="earthSeismicSvg" viewBox="0 0 640 340" class="w-full h-auto">
+              <!-- 背景網格 -->
+              <defs>
+                <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#ef4444" stop-opacity="0.35"/>
+                </linearGradient>
+              </defs>
+              <!-- 動態分層區塊由 JS 繪製 -->
+              <g id="earthLayerZones"></g>
+
+              <!-- 坐標軸 -->
+              <line x1="65" y1="30" x2="65" y2="295" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="65" y1="295" x2="610" y2="295" stroke="#64748b" stroke-width="1.5"/>
+              <text x="330" y="326" fill="#94a3b8" font-size="12" text-anchor="middle" font-weight="bold">地球深度 (km) — 拖曳下方滑桿移動探測游標</text>
+              <text x="22" y="165" fill="#94a3b8" font-size="12" text-anchor="middle" transform="rotate(-90 22 165)" font-weight="bold">震波波速 (km/s)</text>
+
+              <!-- 刻度 -->
+              <g fill="#94a3b8" font-size="10" font-family="monospace">
+                <text x="65" y="310" text-anchor="middle">0</text>
+                <text x="150" y="310" text-anchor="middle">1000</text>
+                <text x="235" y="310" text-anchor="middle">2000</text>
+                <text x="311" y="310" text-anchor="middle">2900(古氏)</text>
+                <text x="410" y="310" text-anchor="middle">4000</text>
+                <text x="502" y="310" text-anchor="middle">5150(雷氏)</text>
+                <text x="605" y="310" text-anchor="middle">6371</text>
+
+                <text x="58" y="295" text-anchor="end">0</text>
+                <text x="58" y="218" text-anchor="end">4</text>
+                <text x="58" y="142" text-anchor="end">8</text>
+                <text x="58" y="65" text-anchor="end">12</text>
+              </g>
+
+              <!-- P波波速曲線 (藍色) -->
+              <polyline fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round"
+                points="65,180 68,172 74,142 82,146 110,132 180,95 250,62 311,42 311,142 400,115 502,98 502,82 605,78" />
+              <text x="220" y="55" fill="#38bdf8" font-size="12" font-weight="bold">P波 (縱波)</text>
+
+              <!-- S波波速曲線 (琥珀色，外核 2900~5150km 消失) -->
+              <polyline fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linejoin="round"
+                points="65,228 68,224 74,208 82,212 110,202 180,178 250,162 311,152" />
+              <polyline fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linejoin="round"
+                points="502,228 605,224" />
+              <text x="210" y="192" fill="#fbbf24" font-size="12" font-weight="bold">S波 (橫波)</text>
+              <text x="406" y="215" fill="#f87171" font-size="12" text-anchor="middle" font-weight="bold">⚠️ 外核液態：S波無法通過 (波速=0)</text>
+
+              <!-- 互動深度探針線 -->
+              <line id="seismicCursorLine" x1="120" y1="30" x2="120" y2="295" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle id="seismicPPoint" cx="120" cy="128" r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+              <circle id="seismicSPoint" cx="120" cy="198" r="5" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>
+            </svg>
+
+            <!-- 深度滑桿控制 -->
+            <div class="mt-3 px-2">
+              <div class="flex justify-between text-xs text-slate-300 font-bold mb-1">
+                <span>探測深度滑桿：<span id="earthDepthVal" class="text-emerald-400 font-mono text-sm">650</span> km</span>
+                <span class="text-slate-400">快速跳轉：
+                  <button onclick="setEarthDepth(25)" class="underline hover:text-white ml-1">地殼</button>
+                  <button onclick="setEarthDepth(150)" class="underline hover:text-white ml-1">軟流圈</button>
+                  <button onclick="setEarthDepth(2900)" class="underline hover:text-white ml-1">古氏界面</button>
+                  <button onclick="setEarthDepth(4000)" class="underline hover:text-white ml-1">外核</button>
+                  <button onclick="setEarthDepth(5600)" class="underline hover:text-white ml-1">內核</button>
+                </span>
+              </div>
+              <input id="earthDepthSlider" type="range" min="0" max="6371" value="650" oninput="updateEarthSeismic(this.value)"
+                class="w-full accent-emerald-500 cursor-pointer h-2 bg-slate-700 rounded-lg" />
+            </div>
+          </div>
+
+          <!-- 右側即時分析面板 -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+              <div class="text-xs font-bold text-amber-700 dark:text-amber-400 mb-1">目前探測深度所處圈層</div>
+              <div id="earthLayerTitle" class="text-xl font-black text-slate-900 dark:text-white">下部地函 (中氣層)</div>
+              <p id="earthLayerDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                高溫高壓下的固態矽酸鹽岩石，受巨大壓力抑制而保持固態，P波與S波皆可通過且波速隨深度穩步增加。
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80">
+                <div class="text-xs text-slate-500 dark:text-slate-400">P波波速 (縱波)</div>
+                <div id="earthVpVal" class="text-lg font-black font-mono text-sky-600 dark:text-sky-400 mt-0.5">10.8 km/s</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80">
+                <div class="text-xs text-slate-500 dark:text-slate-400">S波波速 (橫波)</div>
+                <div id="earthVsVal" class="text-lg font-black font-mono text-amber-600 dark:text-amber-400 mt-0.5">6.0 km/s</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80">
+                <div class="text-xs text-slate-500 dark:text-slate-400">物質狀態</div>
+                <div id="earthStateVal" class="text-sm font-black text-slate-800 dark:text-slate-100 mt-1">固態 (Solid)</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80">
+                <div class="text-xs text-slate-500 dark:text-slate-400">主要化學組成</div>
+                <div id="earthCompVal" class="text-sm font-black text-slate-800 dark:text-slate-100 mt-1">富鐵鎂矽酸鹽</div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+              <strong class="text-rose-600 dark:text-rose-400">🎯 學測必考：</strong>
+              軟流圈（約 100~250 km）並非全液態，而是「局部熔融（約1~5%）具可塑性」，因此 <strong>S波波速只是減慢（低速帶），並未消失</strong>；真正使 S 波消失的是 2900 km 以下的液態外核！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【互動圖解 2】大氣垂直溫度分層與輻射吸收分析圖 -->
+      <div id="diag-2" class="diagram-card bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-black text-sky-600 dark:text-sky-400">【互動圖解 2｜單元四】</span>
+          <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">大氣垂直溫度分層與輻射吸收分析圖</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊圖中任一氣層區塊，檢視該層溫度垂直遞減率、熱源機制與天氣／物理現象</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-3 sm:p-4 border border-slate-800">
+            <svg viewBox="0 0 600 340" class="w-full h-auto">
+              <!-- 四大氣層可點擊區塊 -->
+              <g id="atmo-thermo" onclick="selectAtmoLayer('thermo')" class="interactive-node">
+                <rect x="65" y="20" width="510" height="68" fill="#312e81" fill-opacity="0.55" stroke="#6366f1" stroke-width="1"/>
+                <text x="565" y="45" fill="#c7d2fe" font-size="13" font-weight="bold" text-anchor="end">增溫層 (Thermosphere)</text>
+                <text x="565" y="63" fill="#a5b4fc" font-size="10" text-anchor="end">85 km 以上｜極光、電離層反射無線電波</text>
+              </g>
+              <g id="atmo-meso" onclick="selectAtmoLayer('meso')" class="interactive-node">
+                <rect x="65" y="88" width="510" height="68" fill="#1e3a8a" fill-opacity="0.55" stroke="#3b82f6" stroke-width="1"/>
+                <text x="565" y="113" fill="#bfdbfe" font-size="13" font-weight="bold" text-anchor="end">中氣層 (Mesosphere)</text>
+                <text x="565" y="131" fill="#93c5fd" font-size="10" text-anchor="end">50~85 km｜大氣最低溫(-90°C)、流星燃燒</text>
+              </g>
+              <g id="atmo-strato" onclick="selectAtmoLayer('strato')" class="interactive-node">
+                <rect x="65" y="156" width="510" height="72" fill="#0369a1" fill-opacity="0.55" stroke="#0ea5e9" stroke-width="1"/>
+                <text x="565" y="182" fill="#bae6fd" font-size="13" font-weight="bold" text-anchor="end">平流層 (Stratosphere)</text>
+                <text x="565" y="200" fill="#7dd3fc" font-size="10" text-anchor="end">11~50 km｜臭氧層吸收UV增溫、民航機巡航</text>
+              </g>
+              <g id="atmo-tropo" onclick="selectAtmoLayer('tropo')" class="interactive-node">
+                <rect x="65" y="228" width="510" height="72" fill="#0d9488" fill-opacity="0.55" stroke="#14b8a6" stroke-width="1"/>
+                <text x="565" y="254" fill="#ccfbf1" font-size="13" font-weight="bold" text-anchor="end">對流層 (Troposphere)</text>
+                <text x="565" y="272" fill="#99f6e4" font-size="10" text-anchor="end">0~11 km｜90%水氣、天氣變化、每km降6.5°C</text>
+              </g>
+
+              <!-- 溫度折線 -->
+              <polyline fill="none" stroke="#f43f5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+                points="330,300 175,228 295,156 115,88 450,25" />
+
+              <!-- 坐標與溫度刻度 -->
+              <line x1="65" y1="20" x2="65" y2="300" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="65" y1="300" x2="575" y2="300" stroke="#94a3b8" stroke-width="1.5"/>
+              <g fill="#cbd5e1" font-size="10" font-family="monospace">
+                <text x="58" y="300" text-anchor="end">0km</text>
+                <text x="58" y="228" text-anchor="end">11km</text>
+                <text x="58" y="156" text-anchor="end">50km</text>
+                <text x="58" y="88" text-anchor="end">85km</text>
+
+                <text x="115" y="316" text-anchor="middle">-90°C</text>
+                <text x="175" y="316" text-anchor="middle">-55°C</text>
+                <text x="295" y="316" text-anchor="middle">0°C</text>
+                <text x="330" y="316" text-anchor="middle">15°C</text>
+                <text x="450" y="316" text-anchor="middle">+100°C↑</text>
+              </g>
+              <text x="320" y="334" fill="#94a3b8" font-size="11" text-anchor="middle" font-weight="bold">氣溫 (°C) — 紅色折線為溫度隨高度變化剖面</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3" id="atmoDetailPanel">
+            <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+              <div class="flex items-center justify-between">
+                <span id="atmoTitle" class="text-xl font-black text-sky-900 dark:text-sky-200">對流層 (Troposphere)</span>
+                <span id="atmoAlt" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-mono font-bold">0 ~ 11 km</span>
+              </div>
+              <p id="atmoTempTrend" class="text-xs font-bold text-rose-600 dark:text-rose-400 mt-2">
+                溫度趨勢：隨高度增加而遞減（平均每上升 1 km 下降 6.5°C）
+              </p>
+              <p id="atmoReason" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-2 leading-relaxed">
+                <strong>主要熱源：</strong>地表吸收太陽短波輻射後放出的「長波輻射」，因此離地面越遠氣溫越低。對流層頂高度隨緯度變化：赤道熱對流強（約 16~18 km），兩極冷下沉（約 8~9 km）。
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectAtmoLayer('tropo')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-200">對流層</button>
+              <button onclick="selectAtmoLayer('strato')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">平流層</button>
+              <button onclick="selectAtmoLayer('meso')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200">中氣層</button>
+              <button onclick="selectAtmoLayer('thermo')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200">增溫層</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【互動圖解 3】赫羅圖（H-R Diagram）互動星等與光譜分析儀 -->
+      <div id="diag-3" class="diagram-card bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-black text-purple-600 dark:text-purple-400">【互動圖解 3｜單元二】</span>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">赫羅圖（H-R Diagram）互動星等與光譜分析儀</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="filterHR('all')" class="hr-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white">全部恆星</button>
+            <button onclick="filterHR('main')" class="hr-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">主序星</button>
+            <button onclick="filterHR('giant')" class="hr-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">紅巨星/超巨星</button>
+            <button onclick="filterHR('dwarf')" class="hr-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">白矮星</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-3 sm:p-4 border border-slate-800">
+            <svg id="hrSvg" viewBox="0 0 600 350" class="w-full h-auto">
+              <!-- 光譜色帶背景 -->
+              <defs>
+                <linearGradient id="specGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/>
+                  <stop offset="20%" stop-color="#93c5fd" stop-opacity="0.2"/>
+                  <stop offset="40%" stop-color="#ffffff" stop-opacity="0.15"/>
+                  <stop offset="60%" stop-color="#fef08a" stop-opacity="0.2"/>
+                  <stop offset="80%" stop-color="#fdba74" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#ef4444" stop-opacity="0.25"/>
+                </linearGradient>
+              </defs>
+              <rect x="70" y="25" width="490" height="275" fill="url(#specGrad)" rx="8"/>
+
+              <!-- 主序帶輔助光帶 -->
+              <path d="M 100 55 Q 300 175 530 280" stroke="#94a3b8" stroke-width="26" stroke-opacity="0.18" fill="none" stroke-linecap="round"/>
+
+              <!-- 坐標軸 -->
+              <line x1="70" y1="25" x2="70" y2="300" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="70" y1="300" x2="560" y2="300" stroke="#64748b" stroke-width="1.5"/>
+
+              <!-- 光譜型與溫度 (注意：左高溫、右低溫) -->
+              <g fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">
+                <text x="105" y="317" fill="#60a5fa">O (30000K)</text>
+                <text x="180" y="317" fill="#93c5fd">B</text>
+                <text x="245" y="317" fill="#f8fafc">A</text>
+                <text x="310" y="317" fill="#fef9c3">F</text>
+                <text x="375" y="317" fill="#fde047">G (5800K)</text>
+                <text x="445" y="316" fill="#fb923c">K</text>
+                <text x="520" y="316" fill="#f87171">M (3000K)</text>
+              </g>
+              <text x="315" y="338" fill="#94a3b8" font-size="11" text-anchor="middle" font-weight="bold">光譜型 (O B A F G K M) — 表面溫度：左高右低 ←</text>
+
+              <!-- 絕對星等 / 光度刻度 -->
+              <g fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="end">
+                <text x="64" y="45">-10 (10⁵L☉)</text>
+                <text x="64" y="105">-5 (10³L☉)</text>
+                <text x="64" y="170">0 (10²L☉)</text>
+                <text x="64" y="225">+5 (1 L☉)</text>
+                <text x="64" y="285">+15 (10⁻⁴L☉)</text>
+              </g>
+              <text x="16" y="165" fill="#94a3b8" font-size="11" text-anchor="middle" transform="rotate(-90 16 165)" font-weight="bold">絕對星等 M / 光度</text>
+
+              <!-- 恆星節點容器 (由 JS 繪製並綁定點擊) -->
+              <g id="hrStarsGroup"></g>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800">
+              <div class="text-xs font-bold text-purple-600 dark:text-purple-400">點選左側圖中任意恆星檢視光譜參數</div>
+              <div id="hrStarName" class="text-xl font-black text-slate-900 dark:text-white mt-1">☀️ 太陽 (Sun)</div>
+              <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+                <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900">
+                  <span class="text-slate-400 block">演化階段分類</span>
+                  <strong id="hrStarStage" class="text-slate-800 dark:text-slate-100">主序星 (Main Sequence)</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900">
+                  <span class="text-slate-400 block">光譜型與顏色</span>
+                  <strong id="hrStarSpec" class="text-amber-500">G2V 型（黃白色）</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900">
+                  <span class="text-slate-400 block">表面溫度</span>
+                  <strong id="hrStarTemp" class="font-mono text-slate-800 dark:text-slate-100">約 5,778 K</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900">
+                  <span class="text-slate-400 block">絕對星等 M</span>
+                  <strong id="hrStarMag" class="font-mono text-slate-800 dark:text-slate-100">+4.83 等</strong>
+                </div>
+              </div>
+              <p id="hrStarNote" class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                核心正進行穩定的氫融合反應（質子-質子鏈），主序星質量越大，光度越強、溫度越高，但燃料消耗極快、壽命越短！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【互動圖解 4】聖嬰（El Niño）／正常年／反聖嬰（La Niña）海氣交互作用動態模擬器 -->
+      <div id="diag-4" class="diagram-card bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-black text-teal-600 dark:text-teal-400">【互動圖解 4｜單元五】</span>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">聖嬰／正常年／反聖嬰 海氣交互作用動態模擬器</h2>
+          </div>
+          <div class="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
+            <button onclick="setEnsoState('normal')" id="enso-btn-normal" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition">正常年</button>
+            <button onclick="setEnsoState('elnino')" id="enso-btn-elnino" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">🔥 聖嬰年 (El Niño)</button>
+            <button onclick="setEnsoState('lanina')" id="enso-btn-lanina" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">❄️ 反聖嬰年 (La Niña)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-3 sm:p-4 border border-slate-800">
+            <svg id="ensoSvg" viewBox="0 0 620 320" class="w-full h-auto">
+              <!-- 天空背景 -->
+              <rect x="20" y="15" width="580" height="145" fill="#0f172a" rx="8"/>
+              <!-- 海洋深水層背景 -->
+              <rect x="20" y="160" width="580" height="135" fill="#1e3a8a" rx="8"/>
+
+              <!-- 動態暖水層 (斜溫層以上) -->
+              <polygon id="ensoWarmWater" points="55,160 565,160 565,182 55,245" fill="#f97316" fill-opacity="0.75"/>
+              <!-- 斜溫層界線 -->
+              <line id="ensoThermocline" x1="55" y1="245" x2="565" y2="182" stroke="#fde047" stroke-width="3" stroke-dasharray="6 4"/>
+              <text id="ensoThermoLabel" x="310" y="226" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">斜溫層 (Thermocline)</text>
+
+              <!-- 東西岸陸地 -->
+              <polygon points="20,130 60,130 55,295 20,295" fill="#475569"/>
+              <text x="40" y="122" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">西岸(印尼/澳洲)</text>
+
+              <polygon points="560,130 600,130 600,295 565,295" fill="#475569"/>
+              <text x="580" y="122" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">東岸(秘魯)</text>
+
+              <!-- 沃克環流與信風箭頭 (動態調整) -->
+              <g id="ensoCirculationGroup">
+                <!-- 信風 (東風) -->
+                <line id="ensoTradeWind" x1="480" y1="142" x2="140" y2="142" stroke="#38bdf8" stroke-width="4"/>
+                <polygon id="ensoTradeArrow" points="140,142 155,134 155,150" fill="#38bdf8"/>
+                <text id="ensoWindLabel" x="310" y="133" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">← 東南信風吹送暖水向西堆積</text>
+
+                <!-- 西岸對流雲雨 -->
+                <g id="ensoWestCloud" transform="translate(95, 65)">
+                  <ellipse cx="0" cy="0" rx="34" ry="18" fill="#cbd5e1"/>
+                  <ellipse cx="22" cy="4" rx="26" ry="15" fill="#94a3b8"/>
+                  <line x1="-10" y1="20" x2="-15" y2="42" stroke="#38bdf8" stroke-width="2"/>
+                  <line x1="5" y1="20" x2="0" y2="42" stroke="#38bdf8" stroke-width="2"/>
+                  <line x1="20" y1="20" x2="15" y2="42" stroke="#38bdf8" stroke-width="2"/>
+                  <text x="8" y="-24" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">低壓上升・豪雨</text>
+                </g>
+
+                <!-- 東岸湧升流 -->
+                <g id="ensoUpwelling" transform="translate(540, 230)">
+                  <line x1="0" y1="45" x2="0" y2="-45" stroke="#2dd4bf" stroke-width="3.5"/>
+                  <polygon points="0,-48 -7,-34 7,-34" fill="#2dd4bf"/>
+                  <text x="-12" y="15" fill="#5eead4" font-size="11" font-weight="bold" text-anchor="end">湧升流旺盛</text>
+                  <text x="-12" y="30" fill="#99f6e4" font-size="10" text-anchor="end">冷水富含營養鹽</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3" id="ensoInfoCard">
+            <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800">
+              <div id="ensoStateTitle" class="text-xl font-black text-teal-900 dark:text-teal-200">正常年 (Normal Year)</div>
+              <ul id="ensoBullets" class="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <li>• <strong>信風與表層海流：</strong>赤道東風（信風）穩定將表層暖水吹向西太平洋。</li>
+                <li>• <strong>斜溫層與海面高度：</strong>西岸暖水層厚、海面較高；東岸（秘魯）斜溫層淺、湧升流旺盛，形成世界著名秘魯漁場。</li>
+                <li>• <strong>天氣與氣候：</strong>西太平洋印尼一帶低壓多雨；東太平洋秘魯沿岸高壓乾燥少雨。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【互動圖解 5】焚風效應與絕熱升降溫度計算互動模擬器 -->
+      <div id="diag-5" class="diagram-card bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-black text-sky-600 dark:text-sky-400">【互動圖解 5｜單元四】</span>
+          <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">焚風效應（Foehn）與絕熱升降溫度計算互動模擬器</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">調整山脈高度、迎風面氣溫與凝結高度，即時計算乾絕熱（10°C/km）與濕絕熱（6°C/km）溫度變化！</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-3 sm:p-4 border border-slate-800">
+            <svg id="foehnSvg" viewBox="0 0 600 310" class="w-full h-auto">
+              <!-- 山脈剖面 -->
+              <polygon points="60,275 300,65 540,275" fill="#334155" stroke="#64748b" stroke-width="2"/>
+              <polygon points="255,104 300,65 345,104 322,115 300,102 278,115" fill="#f8fafc" fill-opacity="0.85"/>
+
+              <!-- 迎風面與背風面標示 -->
+              <text x="140" y="295" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">迎風面 (Windward)</text>
+              <text x="460" y="295" fill="#fb923c" font-size="12" font-weight="bold" text-anchor="middle">背風面 (Leeward 焚風)</text>
+
+              <!-- 凝結高度線 (LCL) -->
+              <line id="foehnLclLine" x1="80" y1="170" x2="300" y2="170" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text id="foehnLclLabel" x="85" y="164" fill="#7dd3fc" font-size="10" font-weight="bold">凝結高度 LCL: 1000m</text>
+
+              <!-- 迎風面雲雨區 -->
+              <g id="foehnCloudGroup" transform="translate(215, 115)">
+                <ellipse cx="0" cy="0" rx="45" ry="18" fill="#cbd5e1" fill-opacity="0.9"/>
+                <line x1="-20" y1="18" x2="-28" y2="42" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="0" y1="18" x2="-8" y2="42" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="20" y1="18" x2="12" y2="42" stroke="#38bdf8" stroke-width="2"/>
+              </g>
+
+              <!-- 氣塊路徑箭頭 -->
+              <polyline fill="none" stroke="#38bdf8" stroke-width="3" points="75,260 175,172"/>
+              <polyline fill="none" stroke="#34d399" stroke-width="3" points="175,172 295,62"/>
+              <polyline fill="none" stroke="#f97316" stroke-width="3" points="305,62 525,260"/>
+
+              <!-- 關鍵節點溫度標籤 -->
+              <g font-family="monospace" font-weight="bold" font-size="12">
+                <rect x="25" y="232" width="95" height="24" rx="6" fill="#0284c7"/>
+                <text id="foehnTStartSvg" x="72" y="248" fill="#fff" text-anchor="middle">起點: 26.0°C</text>
+
+                <rect x="115" y="135" width="110" height="24" rx="6" fill="#0d9488"/>
+                <text id="foehnTLclSvg" x="170" y="151" fill="#fff" text-anchor="middle">LCL: 16.0°C</text>
+
+                <rect x="250" y="28" width="100" height="24" rx="6" fill="#4f46e5"/>
+                <text id="foehnTTopSvg" x="300" y="44" fill="#fff" text-anchor="middle">山頂: 4.0°C</text>
+
+                <rect x="475" y="232" width="105" height="24" rx="6" fill="#ea580c"/>
+                <text id="foehnTEndSvg" x="527" y="248" fill="#fff" text-anchor="middle">焚風: 34.0°C</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 右側滑桿與計算推導 -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>1. 山脈高度 (H)</span>
+                  <span id="foehnHText" class="font-mono text-indigo-600 dark:text-indigo-400">3000 m (3.0 km)</span>
+                </div>
+                <input id="foehnHInput" type="range" min="1500" max="4000" step="500" value="3000" oninput="calcFoehn()" class="w-full accent-indigo-600"/>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>2. 迎風面海平面氣溫 (T₀)</span>
+                  <span id="foehnT0Text" class="font-mono text-sky-600 dark:text-sky-400">26 °C</span>
+                </div>
+                <input id="foehnT0Input" type="range" min="18" max="34" step="1" value="26" oninput="calcFoehn()" class="w-full accent-sky-600"/>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>3. 抬升凝結高度 (LCL)</span>
+                  <span id="foehnLclText" class="font-mono text-teal-600 dark:text-teal-400">1000 m (1.0 km)</span>
+                </div>
+                <input id="foehnLclInput" type="range" min="500" max="2000" step="500" value="1000" oninput="calcFoehn()" class="w-full accent-teal-600"/>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800 text-xs space-y-1.5">
+              <div class="font-black text-sm text-orange-800 dark:text-orange-300">🧮 逐步絕熱計算解析：</div>
+              <div id="foehnStep1" class="text-slate-700 dark:text-slate-300">① 未飽和爬升 (0→1km)：26 - 10×1 = <strong>16.0°C</strong></div>
+              <div id="foehnStep2" class="text-slate-700 dark:text-slate-300">② 飽和成雲爬升 (1→3km)：16 - 6×2 = <strong>4.0°C</strong>（水氣凝結釋放潛熱）</div>
+              <div id="foehnStep3" class="text-slate-700 dark:text-slate-300">③ 背風面乾絕熱下沉 (3→0km)：4 + 10×3 = <strong class="text-orange-600 dark:text-orange-400 text-sm">34.0°C</strong>（高溫乾燥焚風！）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【互動圖解 6】板塊邊界與臺灣板塊碰撞立體剖面互動圖 -->
+      <div id="diag-6" class="diagram-card bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-black text-amber-600 dark:text-amber-400">【互動圖解 6｜單元三】</span>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">板塊邊界與臺灣造山運動剖面互動圖</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setPlateMode('taiwan')" id="plate-btn-taiwan" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white">🇹🇼 臺灣板塊碰撞剖面</button>
+            <button onclick="setPlateMode('divergent')" id="plate-btn-divergent" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">張裂型 (中洋脊)</button>
+            <button onclick="setPlateMode('subduction')" id="plate-btn-subduction" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">聚合型 (海陸隱沒)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-3 sm:p-4 border border-slate-800">
+            <svg id="plateSvg" viewBox="0 0 600 300" class="w-full h-auto">
+              <!-- 由 JS 動態渲染三種板塊剖面 -->
+            </svg>
+          </div>
+          <div class="lg:col-span-5 space-y-3" id="plateInfoBox">
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+              <div id="plateTitle" class="text-lg font-black text-amber-900 dark:text-amber-200">🇹🇼 臺灣東西向板塊構造剖面（花東縱谷）</div>
+              <ul id="plateBullets" class="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <li>• <strong>板塊縫合線：</strong><strong>花東縱谷</strong>為歐亞板塊與菲律賓海板塊的陸上交界線（聚合型邊界）。</li>
+                <li>• <strong>地形對應：</strong>西側為歐亞板塊受擠壓隆起的<strong>中央山脈</strong>（變質岩為主）；東側為菲律賓海板塊上的<strong>海岸山脈</strong>（火山島弧岩層）。</li>
+                <li>• <strong>隱沒方向反轉（學測必考）：</strong>臺灣東北外海（琉球海溝）是菲律賓海板塊向北隱沒到歐亞板塊之下；臺灣南方（馬尼拉海溝）則是歐亞板塊向東隱沒到菲律賓海板塊之下！</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【互動圖解 7】放射性定年法半衰期衰變曲線互動模擬器 -->
+      <div id="diag-7" class="diagram-card bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-black text-amber-600 dark:text-amber-400">【互動圖解 7｜單元一】</span>
+          <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">放射性定年法半衰期衰變曲線互動模擬器</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-3 sm:p-4 border border-slate-800">
+            <svg viewBox="0 0 600 290" class="w-full h-auto">
+              <line x1="65" y1="25" x2="65" y2="245" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="65" y1="245" x2="565" y2="245" stroke="#64748b" stroke-width="1.5"/>
+
+              <!-- 網格與刻度 -->
+              <g fill="#94a3b8" font-size="10" font-family="monospace">
+                <text x="58" y="30" text-anchor="end">100%</text>
+                <text x="58" y="135" text-anchor="end">50%</text>
+                <text x="58" y="245" text-anchor="end">0%</text>
+
+                <text x="65" y="262" text-anchor="middle">0T</text>
+                <text x="165" y="262" text-anchor="middle">1T</text>
+                <text x="265" y="262" text-anchor="middle">2T</text>
+                <text x="365" y="262" text-anchor="middle">3T</text>
+                <text x="465" y="262" text-anchor="middle">4T</text>
+                <text x="565" y="262" text-anchor="middle">5T</text>
+              </g>
+              <line x1="65" y1="135" x2="565" y2="135" stroke="#334155" stroke-dasharray="4 4"/>
+
+              <!-- 母元素衰變曲線 (指數遞減) -->
+              <path d="M 65 25 Q 115 88, 165 135 T 265 190 T 365 217.5 T 465 231.25 T 565 238.1"
+                fill="none" stroke="#f59e0b" stroke-width="3.5"/>
+              <text x="120" y="65" fill="#fbbf24" font-size="12" font-weight="bold">母元素比例 (1/2)ⁿ</text>
+
+              <!-- 子元素累積曲線 -->
+              <path d="M 65 245 Q 115 182, 165 135 T 265 80 T 365 52.5 T 465 38.75 T 565 31.9"
+                fill="none" stroke="#10b981" stroke-width="3.5"/>
+              <text x="410" y="65" fill="#34d399" font-size="12" font-weight="bold">子元素比例 1 - (1/2)ⁿ</text>
+
+              <!-- 互動垂直指標線 -->
+              <line id="hlCursorLine" x1="165" y1="25" x2="165" y2="245" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle id="hlParentDot" cx="165" cy="135" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+              <circle id="hlDaughterDot" cx="165" cy="135" r="6" fill="#10b981" stroke="#fff" stroke-width="2"/>
+              <text x="315" y="282" fill="#94a3b8" font-size="11" text-anchor="middle" font-weight="bold">經過的半衰期數 (n = t / T½)</text>
+            </svg>
+            <div class="mt-2 px-2">
+              <div class="flex justify-between text-xs text-slate-300 font-bold mb-1">
+                <span>經過半衰期數 (n)：<span id="hlNDisplay" class="text-sky-400 font-mono text-sm">1.0</span> 個半衰期</span>
+                <span class="text-slate-400">假設碳-14 (T½ = 5730年)</span>
+              </div>
+              <input id="hlSlider" type="range" min="0" max="5" step="0.5" value="1" oninput="updateHalfLife(this.value)"
+                class="w-full accent-sky-500 cursor-pointer"/>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+                <div class="text-xs text-amber-700 dark:text-amber-400 font-bold">母元素剩餘比例</div>
+                <div id="hlParentPct" class="text-2xl font-black font-mono text-amber-600 dark:text-amber-300 mt-1">50.00%</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                <div class="text-xs text-emerald-700 dark:text-emerald-400 font-bold">子元素累積比例</div>
+                <div id="hlDaughterPct" class="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-300 mt-1">50.00%</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs sm:text-sm space-y-1.5">
+              <div><strong>母子元素個數比：</strong><span id="hlRatioText" class="font-mono font-bold text-sky-600 dark:text-sky-400">1 : 1</span></div>
+              <div><strong>若為碳-14定年標本年齡：</strong><span id="hlAgeText" class="font-mono font-bold text-slate-900 dark:text-white">5,730 年</span></div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 pt-1">
+                ⚠️ <strong>考試重點：</strong>放射性同位素半衰期只受原子核內部性質決定，<strong>不受溫度、壓力、化學狀態影響</strong>；火成岩定年測得的是「岩漿冷卻結晶的年齡」，碳-14 僅適用於約 5 萬年內的含碳有機遺骸。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁 3：全範圍易混淆考點比較大全 (11組)                               -->
+    <!-- ===================================================================== -->
+    <section id="section-comparisons" class="main-section hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-black text-indigo-600 dark:text-indigo-400">HIGH-YIELD COMPARISON TABLES</span>
+            <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">
+              學測地科「易混淆考點比較表格大全」
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              彙整 11 組最常考的跨章節對照表，手機瀏覽可左右滑動表格查看完整欄位。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="compCategoryFilters">
+            <button onclick="filterComparisons('all')" data-comp-cat="all" class="comp-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">全部 (11)</button>
+            <button onclick="filterComparisons('astro')" data-comp-cat="astro" class="comp-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">天文宇宙</button>
+            <button onclick="filterComparisons('geo')" data-comp-cat="geo" class="comp-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">固體地球</button>
+            <button onclick="filterComparisons('atmo')" data-comp-cat="atmo" class="comp-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">大氣海洋</button>
+            <button onclick="filterComparisons('climate')" data-comp-cat="climate" class="comp-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">氣候永續</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="comparisonsContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁 4：學測素養模擬題庫與弱點診斷 (18題)                             -->
+    <!-- ===================================================================== -->
+    <section id="section-quiz" class="main-section hidden space-y-6">
+      <!-- 測驗儀表板 -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-black text-emerald-600 dark:text-emerald-400">GSAT PRACTICE & DIAGNOSTICS</span>
+            <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">
+              學測地科素養模擬題庫與弱點診斷
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              精選 18 題涵蓋六大單元之學測素養題型，作答後立即提供詳解與單元答對率弱點分析。
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-4 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-center">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">已作答 / 總題數</div>
+              <div id="quizAnsweredStat" class="text-base font-black font-mono text-slate-900 dark:text-white">0 / 18</div>
+            </div>
+            <div class="px-4 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center">
+              <div class="text-[11px] text-emerald-700 dark:text-emerald-400">目前答對率</div>
+              <div id="quizAccuracyStat" class="text-base font-black font-mono text-emerald-600 dark:text-emerald-300">-- %</div>
+            </div>
+            <button onclick="resetQuiz()" class="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold transition">
+              重新測驗
+            </button>
+          </div>
+        </div>
+
+        <!-- 六大單元弱點掌握度分析條 -->
+        <div id="quizWeaknessGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <!-- JS 動態更新各單元答對率 -->
+        </div>
+
+        <!-- 題庫篩選按鈕 -->
+        <div class="flex flex-wrap items-center gap-1.5 mt-4">
+          <button onclick="filterQuiz('all')" data-quiz-filter="all" class="quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white">全部題目 (18)</button>
+          <button onclick="filterQuiz('wrong')" data-quiz-filter="wrong" class="quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">❌ 只看錯題回顧</button>
+          <button onclick="filterQuiz('u1')" data-quiz-filter="u1" class="quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">單元一</button>
+          <button onclick="filterQuiz('u2')" data-quiz-filter="u2" class="quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">單元二</button>
+          <button onclick="filterQuiz('u3')" data-quiz-filter="u3" class="quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">單元三</button>
+          <button onclick="filterQuiz('u4')" data-quiz-filter="u4" class="quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">單元四</button>
+          <button onclick="filterQuiz('u5')" data-quiz-filter="u5" class="quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">單元五</button>
+          <button onclick="filterQuiz('u6')" data-quiz-filter="u6" class="quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">單元六</button>
+        </div>
+      </div>
+
+      <div id="quizListContainer" class="space-y-4"></div>
+    </section>
+
+  </div>
+
+  <!-- 手機版底部固定四大功能分頁導航列 -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-lg">
+    <div class="grid grid-cols-4 h-16">
+      <button onclick="switchMainTab('knowledge')" data-mobile-tab="knowledge"
+        class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-sky-600 dark:text-sky-400 font-bold">
+        <span class="text-lg leading-none">📚</span>
+        <span class="text-[11px]">知識全覽</span>
+      </button>
+      <button onclick="switchMainTab('diagrams')" data-mobile-tab="diagrams"
+        class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium">
+        <span class="text-lg leading-none">📊</span>
+        <span class="text-[11px]">互動圖解</span>
+      </button>
+      <button onclick="switchMainTab('comparisons')" data-mobile-tab="comparisons"
+        class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium">
+        <span class="text-lg leading-none">⚖️</span>
+        <span class="text-[11px]">比較大全</span>
+      </button>
+      <button onclick="switchMainTab('quiz')" data-mobile-tab="quiz"
+        class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium">
+        <span class="text-lg leading-none">✍️</span>
+        <span class="text-[11px]">學測題庫</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast 訊息提示框 (取代 alert) -->
+  <div id="toastBox" class="fixed bottom-20 lg:bottom-6 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div id="toastMsg" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl">
+      已更新進度
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 核心資料庫與互動邏輯腳本                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. 六大單元完整知識資料庫 (涵蓋 108 課綱所有學測考點、公式、圖卡與陷阱)
+    // =========================================================================
+    const UNITS_DATA = [
+      {
+        id: 'u1',
+        code: '單元一',
+        title: '地球的起源與演變（地球歷史）',
+        icon: '⏳',
+        accent: 'amber',
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
+        borderClass: 'border-amber-200 dark:border-amber-800/60',
+        bannerImg: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80',
+        bannerCaption: '星雲假說與早期地球演化（NASA / Hubble 創生之柱星雲影像意象）',
+        topics: [
+          {
+            id: 'u1-t1',
+            title: '1-1 太陽系形成與早期地球演化',
+            coreSummary: '約46億年前太陽星雲重力收縮形成太陽與行星盤；內側高溫形成岩石質「類地行星」，外側低溫保留大量氣體與冰物質形成「類木行星」。',
+            formulas: [
+              '原始大氣 (H₂、He) → 火山噴發形成次生大氣 (H₂O、CO₂、N₂) → 海洋吸收CO₂ + 藍綠菌光合作用釋放O₂ → 現代大氣 (N₂ 78%、O₂ 21%)'
+            ],
+            details: [
+              '<strong>圈層分化（熔融分異）：</strong>早期地球因微行星撞擊、重力收縮與放射性元素衰變而呈熔融狀態，高密度的鐵、鎳下沉形成地核，較輕的矽酸鹽上浮冷卻成地函與地殼。',
+              '<strong>大氣與海洋演變關鍵：</strong>地表冷卻後水氣凝結成原始海洋，大量 CO₂ 溶於海水並沉澱為碳酸鹽岩（石灰岩），大幅降低溫室效應；約 35 億年前藍綠菌行光合作用開始釋放氧氣，先氧化海水中二價鐵形成「帶狀鐵礦層」，約 24 億年前大氣氧氣才顯著累積並形成臭氧層。'
+            ],
+            examTrap: '原始大氣（氫、氦）因地球初期重力不足與太陽風吹拂而逸散；次生大氣（水氣、二氧化碳、氮氣）主要來自「火山活動（脫氣作用）」，而非彗星單一來源！'
+          },
+          {
+            id: 'u1-t2',
+            title: '1-2 地質年代測定：相對定年 vs 絕對定年',
+            coreSummary: '相對地質年代利用地層疊置、截切與化石對比判斷「先後順序」；絕對地質年代利用放射性同位素半衰期計算「實際年齡」。',
+            formulas: [
+              '母元素剩餘比例：N / N₀ = (1/2)ⁿ ，其中 n = 經過時間 t ÷ 半衰期 T½',
+              '子元素累積比例：1 - (1/2)ⁿ（假設初始子元素為 0）'
+            ],
+            details: [
+              '<strong>相對地質年代四大定律：</strong>①原始水平定律、②地層疊置定律（未倒轉時下方較老、上方較新）、③截切定律（被切斷者較老，切入的岩脈或斷層較新）、④化石連續定律（相同標準化石代表相同地質時代）。',
+              '<strong>標準化石三條件：</strong>生存時間短（演化快）、地理分布廣、數量多易保存（如三葉蟲、菊石、貨幣蟲）。'
+            ],
+            examTrap: '放射性定年測得火成岩的年齡是「岩漿冷卻結晶成岩的時刻」；沉積岩因由不同時代碎屑組成，一般不直接用放射性定年，而是利用夾在其中的「火山灰層」或切穿它的「火成岩脈」推估上下限年齡！'
+          },
+          {
+            id: 'u1-t3',
+            title: '1-3 地質年代表與重大生物演化事件',
+            coreSummary: '地球歷史分為隱生宙（冥古、太古、元古宙）與顯生宙（古生代、中生代、新生代），生物演化遵循從海洋到陸地、從簡單到複雜。',
+            formulas: [
+              '重大演化時間軸：46億年地球誕生 → 38億年最古生命 → 5.4億年寒武紀大爆發 → 2.5億年二疊紀末大滅絕（最大規模） → 6600萬年白堊紀末大滅絕（恐龍滅絕）'
+            ],
+            details: [
+              '<strong>前寒武紀（占地球歷史約88%）：</strong>冥古宙（岩漿海、月球形成）、太古宙（最早原核生物、疊層石）、元古宙（真核與多細胞生物「埃迪卡拉生物群」出現）。',
+              '<strong>顯生宙三大代：</strong>①古生代：寒武紀海洋無脊椎動物繁盛（三葉蟲）、志留紀/泥盆紀植物與魚類登陸（兩生類）、石炭紀蕨類森林成煤；②中生代：裸子植物、爬行類（恐龍）稱霸陸海空、菊石繁盛、鳥類與早期哺乳類出現；③新生代：被子植物、哺乳類、鳥類輻射演化，第四紀冰期與人類出現。'
+            ],
+            examTrap: '地球史上規模最大的物種滅絕事件是「古生代末期（二疊紀末）大滅絕」，約 90% 以上海洋物種消失，主因與西伯利亞暗色岩大規模火山噴發引發極端暖化與海洋缺氧有關，而非白堊紀末的小行星撞擊！'
+          }
+        ]
+      },
+      {
+        id: 'u2',
+        code: '單元二',
+        title: '太空中的地球（天文學）',
+        icon: '🔭',
+        accent: 'purple',
+        badgeClass: 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300',
+        borderClass: 'border-purple-200 dark:border-purple-800/60',
+        bannerImg: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1200&q=80',
+        bannerCaption: '銀河系星團與恆星光譜演化（夜空深空觀測）',
+        topics: [
+          {
+            id: 'u2-t1',
+            title: '2-1 宇宙尺度與星等亮度系統',
+            coreSummary: '天文距離依尺度選用 AU、光年或秒差距；星等數字越小代表越亮，每差 5 個星等亮度相差 100 倍。',
+            formulas: [
+              '距離單位：1 AU ≈ 1.5×10⁸ km；1 光年 (ly) ≈ 9.46×10¹² km；1 秒差距 (pc) ≈ 3.26 ly',
+              '星等亮度比：I₁ / I₂ = 2.512^(m₂ - m₁) ≈ 100^((m₂ - m₁)/5)',
+              '距離模數判別：m - M > 0 表示距離 > 10 pc；m = M 表示距離 = 10 pc；m - M < 0 表示距離 < 10 pc'
+            ],
+            details: [
+              '<strong>視星等（m）vs 絕對星等（M）：</strong>視星等是地球上肉眼或望遠鏡觀測到的「視亮度」（受距離與本身發光能力雙重影響）；絕對星等則是假設把所有恆星都放在距離地球 <strong>10 秒差距（32.6 光年）</strong>處測得的視星等，可直接比較恆星真實的「光度（Luminosity）」。',
+              '<strong>宇宙層級結構：</strong>地月系 → 太陽系 → 銀河系（直徑約 10 萬光年，太陽位於獵戶座旋臂，距銀心約 2.6 萬光年）→ 本星系群 → 室女座超星系團 → 可觀測宇宙。'
+            ],
+            examTrap: '絕對星等 M 比較的是恆星的「總發光功率（光度）」，而非表面溫度！一顆表面溫度較低的紅超巨星（如參宿四），因體積半徑極大，其總光度與絕對星等仍遠亮於高溫的白矮星！'
+          },
+          {
+            id: 'u2-t2',
+            title: '2-2 恆星光譜（OBAFGKM）與赫羅圖',
+            coreSummary: '恆星顏色主要由「表面溫度」決定（藍白高溫、黃中溫、紅低溫）；赫羅圖揭示恆星質量、光度、溫度與演化階段的規律。',
+            formulas: [
+              '維恩位移定律：λ_max · T = 常數（表面溫度 T 越高，輻射峰值波長 λ 越短、偏藍紫光）',
+              '光譜型溫度由高至低口訣：O - B - A - F - G - K - M（藍 → 藍白 → 白 → 黃白 → 黃 → 橙 → 紅）'
+            ],
+            details: [
+              '<strong>赫羅圖（H-R Diagram）四大族群：</strong>①主序星（左上到右下對角線，占約90%恆星，核心進行氫融合，質量越大越在左上方，光度大但壽命短）；②紅巨星（右上，中低質量恆星演化晚期，體積膨脹表面溫度低）；③超巨星（最上方，大質量恆星晚期）；④白矮星（左下，高溫但體積僅地球大小，故光度極暗）。'
+            ],
+            examTrap: '夜空中我們用肉眼觀察恆星顏色時，往往覺得大多數星星是白色的，這是因為人眼視網膜在微光下桿狀細胞主導、錐狀細胞對色彩不敏感，透過長曝光攝影或望遠鏡才能清楚分辨恆星的藍、黃、紅光譜色！'
+          },
+          {
+            id: 'u2-t3',
+            title: '2-3 天球視運動、北極星仰角與四季成因',
+            coreSummary: '地球自轉造成天體「東升西落」的周日運動（每小時 15°）；地球公轉與地軸傾斜 23.5° 造成四季更替與太陽直射點南北移動。',
+            formulas: [
+              '北半球某地觀測北極星仰角 ＝ 當地地理緯度（南半球看不見北極星）',
+              '正午太陽仰角 ＝ 90° - |當地緯度 - 太陽直射緯度|'
+            ],
+            details: [
+              '<strong>四季太陽視軌跡（以臺灣北緯 23.5° 嘉義為例）：</strong>夏至太陽直射北回歸線（23.5°N），正午太陽位於天頂（仰角 90°）、日出東偏北、日落西偏北、晝最長夜最短；春秋分直射赤道，正東升正西落、晝夜等長；冬至直射南回歸線（23.5°S），正午太陽在南方天空仰角 43°、晝最短夜最長。',
+              '<strong>黃道十二宮：</strong>地球繞日公轉使太陽在天球背景恆星間每年移動一圈（黃道），生日星座指的是出生當天「太陽在背景天空所在的星座」，因此當天晚上反而看不見該星座！'
+            ],
+            examTrap: '四季變化的主因是「地球自轉軸傾斜 23.5° 且指向不變地繞日公轉」，導致太陽直射點在南北回歸線間移動與晝夜長短變化；「日地距離遠近」並非四季主因（北半球冬天一月初反而位於近日點！）。'
+          },
+          {
+            id: 'u2-t4',
+            title: '2-4 月相潮汐、日月食與系外行星偵測',
+            coreSummary: '農曆初一（朔）可能發生日食，十五（望）可能發生月食；凌日法與徑向速度法是偵測系外行星的兩大主力技術。',
+            formulas: [
+              '日食條件：農曆初一（朔）＋ 月球位於黃白交點附近（日—月—地成一直線）',
+              '月食條件：農曆十五（望）＋ 月球位於黃白交點附近（日—地—月成一直線）'
+            ],
+            details: [
+              '<strong>為何不是每個月都有日食和月食？</strong>因為月球繞地球公轉的「白道面」與地球繞太陽公轉的「黃道面」之間有約 <strong>5° 的夾角</strong>，大部分朔望時月球會在地球陰影上方或下方通過。',
+              '<strong>系外行星偵測與適居帶：</strong>①凌日法（Transit Method）：行星通過恆星前方造成恆星亮度週期性微小下降，可推算行星半徑；②徑向速度法（都卜勒法）：行星重力拉扯恆星產生微小晃動，造成光譜都卜勒紅移／藍移，可推算行星質量。<strong>適居帶（Habitable Zone）</strong>是指行星表面能維持「液態水」穩定存在的軌道距離範圍。'
+            ],
+            examTrap: '日全食與日環食都發生在農曆初一（朔），差別在於「月球與地球的距離」：月球在近地點附近視直徑大於太陽，形成日全食；月球在遠地點附近視直徑小於太陽，無法完全遮住日面而形成日環食！'
+          }
+        ]
+      },
+      {
+        id: 'u3',
+        code: '單元三',
+        title: '固體地球與地質災害（地質學）',
+        icon: '🌋',
+        accent: 'orange',
+        badgeClass: 'bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300',
+        borderClass: 'border-orange-200 dark:border-orange-800/60',
+        bannerImg: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+        bannerCaption: '板塊碰撞擠壓造山運動與褶皺岩層地質景觀',
+        topics: [
+          {
+            id: 'u3-t1',
+            title: '3-1 地球內部結構與震波不連續面',
+            coreSummary: '依化學成分分為地殼、地函、地核；依物理力學性質分為岩石圈、軟流圈、中氣層、外核、內核。',
+            formulas: [
+              '三大不連續面深度：莫氏不連續面 (地殼/地函，約 7~35 km) → 古氏不連續面 (地函/外核，2900 km，S波消失) → 雷氏不連續面 (外核/內核，5150 km，S波重現)'
+            ],
+            details: [
+              '<strong>大陸地殼 vs 海洋地殼：</strong>大陸地殼較厚（平均 35 km，高山下可達 70 km）、密度較小（約 2.7 g/cm³）、富含矽鋁（花岡岩質）；海洋地殼較薄（平均 7 km）、密度較大（約 3.0 g/cm³）、富含鐵鎂（玄武岩質）。',
+              '<strong>岩石圈 vs 軟流圈：</strong>岩石圈包含「全部地殼 ＋ 最上部地函頂部」（約 0~100 km），剛硬具脆性，分裂為大小板塊；軟流圈位於上部地函（約 100~250 km），局部熔融具可塑性，提供板塊滑移與地函熱對流場所。'
+            ],
+            examTrap: '「地殼」與「岩石圈」不是同義詞！岩石圈的厚度比地殼厚（岩石圈 ＝ 地殼 ＋ 軟流圈以上的最上部地函），板塊運動移動的是整個「岩石圈」，而不只是地殼！'
+          },
+          {
+            id: 'u3-t2',
+            title: '3-2 礦物、三大岩類與板塊構造學說',
+            coreSummary: '三大岩類隨地質作用相互轉化（岩石循環）；板塊三種邊界（張裂、聚合、錯動）決定全球地震、火山與造山帶分布。',
+            formulas: [
+              '岩石分類速記：火成岩（結晶顆粒＋氣孔/流紋）｜沉積岩（層理＋化石＋碎屑膠結）｜變質岩（葉理片理＋高溫高壓重結晶）'
+            ],
+            details: [
+              '<strong>火成岩冷卻速度與結晶顆粒：</strong>岩漿在地底深處緩慢冷卻形成「深成岩」（如花岡岩、輝長岩），礦物結晶顆粒粗大；岩漿噴出地表快速冷卻形成「火山岩」（如安山岩、玄武岩），結晶顆粒細小或呈玻璃質。',
+              '<strong>臺灣板塊構造與地質分區：</strong>臺灣位於歐亞板塊與菲律賓海板塊聚合碰撞帶，以「花東縱谷」為縫合線。臺灣北部大屯火山群為安山岩質（隱沒帶火山作用），澎湖群島為玄武岩質（張裂性裂隙噴發），中央山脈受高度變質作用以板岩、片岩、大理岩（變質石灰岩）為主。'
+            ],
+            examTrap: '並非所有板塊交界帶都有火山活動！例如「大陸—大陸碰撞帶」（喜馬拉雅山脈、臺灣中央山脈）與「錯動型（轉形斷層）邊界」（聖安德烈斯斷層），通常只有強烈地震而<strong>缺乏火山活動</strong>！'
+          },
+          {
+            id: 'u3-t3',
+            title: '3-3 地震規模、震度與地質災害防災',
+            coreSummary: '「地震規模」代表釋放總能量，一次地震只有一個值；「地震震度」代表各地搖晃破壞程度，隨距離與地質而異。',
+            formulas: [
+              '地震規模每增加 1.0，釋放能量約增加 32 倍（10^1.5 倍）；規模增加 2.0，能量增加約 1000 倍',
+              '震央距估算：利用 P 波與 S 波到達測站的「走時差 (t_S - t_P)」推算震源距離'
+            ],
+            details: [
+              '<strong>中央氣象署地震震度新制（2020年起）：</strong>分為 0、1、2、3、4、5弱、5強、6弱、6強、7 級，共 10 個等級。5 級以上改以「最大地動速度（PGV）」計算，更能準確反映建築物實際受損程度。',
+              '<strong>土壤液化三要素：</strong>①疏鬆的砂質土壤、②高地下水位（飽和含水）、③強烈地震搖晃。當地震搖晃使砂粒孔隙水壓急劇升高，砂粒失去摩擦力懸浮於水中，導致地基承載力喪失、建物傾斜或噴砂冒水。'
+            ],
+            examTrap: '規模（Magnitude，無單位或標示 M_L、M_w，有小數點如 6.8）與震度（Intensity，整數 0~7 級加上 5弱/5強/6弱/6強）切勿混淆！同一場地震，台北盆地因盆地效應與軟弱沖積層，震度常大於距離震央更近的堅硬岩盤區。'
+          }
+        ]
+      },
+      {
+        id: 'u4',
+        code: '單元四',
+        title: '大氣與天氣變化（大氣科學）',
+        icon: '🌪️',
+        accent: 'sky',
+        badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300',
+        borderClass: 'border-sky-200 dark:border-sky-800/60',
+        bannerImg: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1200&q=80',
+        bannerCaption: '對流層積雨雲發展、大氣環流與鋒面天氣系統',
+        topics: [
+          {
+            id: 'u4-t1',
+            title: '4-1 大氣垂直結構、輻射平衡與溫室效應',
+            coreSummary: '太陽輻射以短波（可見光為主）穿透大氣加熱地表；地表放射長波（紅外線）被溫室氣體吸收再輻射回地面，維持地球均溫約 15°C。',
+            formulas: [
+              '太陽輻射 ＝ 短波輻射（紫外線、可見光）；地球與大氣輻射 ＝ 長波輻射（紅外線）',
+              '主要溫室氣體貢獻度：水氣 (H₂O) > 二氧化碳 (CO₂) > 甲烷 (CH₄) > 一氧化二氮 (N₂O)'
+            ],
+            details: [
+              '<strong>大氣窗（Atmospheric Window）：</strong>波長約 8~12 μm 的紅外線波段幾乎不被水氣與二氧化碳吸收，可直接散逸至外太空；但人造的氟氯碳化物（CFCs）與臭氧卻會吸收此波段，加劇暖化。',
+              '<strong>臭氧層位置：</strong>約 90% 的臭氧集中於平流層（20~30 km 處濃度最高），吸收太陽有害紫外線（UV-B、UV-C）並使平流層溫度隨高度上升。'
+            ],
+            examTrap: '「臭氧層破洞」與「全球暖化（溫室效應增強）」是兩個不同的環境議題！臭氧破洞主因是氟氯碳化物（CFCs）破壞平流層臭氧導致紫外線增加；全球暖化主因是燃燒化石燃料排放過多 CO₂ 等溫室氣體吸收地表長波輻射。'
+          },
+          {
+            id: 'u4-t2',
+            title: '4-2 空氣塊絕熱升降、成雲致雨與焚風',
+            coreSummary: '空氣塊上升時因外界氣壓降低而膨脹冷卻（絕熱冷卻）；達露點溫度後水氣凝結成雲，釋放潛熱使降溫速率變慢。',
+            formulas: [
+              '乾絕熱直減率（未飽和空氣升降）：10°C / km（每 100 公尺變化 1°C）',
+              '濕絕熱直減率（已飽和空氣上升）：約 6°C / km（每 100 公尺降溫 0.6°C）',
+              '相對濕度 RH = (實際水氣壓 / 飽和水氣壓) × 100%（氣溫下降會使飽和水氣壓降低，進而使 RH 升高）'
+            ],
+            details: [
+              '<strong>成雲致雨兩大條件：</strong>①水氣達到飽和（通常透過「空氣塊上升絕熱膨脹冷卻」達成，如地形抬升、鋒面抬升、對流上升、輻合上升）；②大氣中存在「凝結核」（如海鹽微粒、塵埃、煙塵）。',
+              '<strong>焚風（Foehn）成因：</strong>潮濕空氣迎風面爬升，超過凝結高度後以濕絕熱（6°C/km）緩慢降溫並降雨，水氣流失；越過山脊後在背風面下沉，全程以乾絕熱（10°C/km）快速增溫，導致背風面出現高溫、低濕的乾燥熱風（如臺灣臺東焚風）。'
+            ],
+            examTrap: '空氣塊上升變冷的原因是「體積膨脹對外作功（絕熱冷卻）」，<strong>並不是</strong>因為高空環境氣溫低而傳導熱量給環境！'
+          },
+          {
+            id: 'u4-t3',
+            title: '4-3 大氣環流、風向判讀與臺灣四季天氣',
+            coreSummary: '風由高壓吹向低壓，受地球自轉科氏力偏向（北半球向右偏、南半球向左偏）；地面風受摩擦力影響會斜穿等壓線吹向低壓中心。',
+            formulas: [
+              '高空地轉風：氣壓梯度力 ＝ 科氏力（風向平行等壓線，北半球背風而立，高壓在右、低壓在左）',
+              '地面風：氣壓梯度力 ＋ 科氏力 ＋ 摩擦力 三力平衡（北半球低壓逆時針向內旋入，高壓順時針向外旋出）'
+            ],
+            details: [
+              '<strong>臺灣四季典型天氣系統：</strong>①春季（2~4月）：春雨、濃霧（暖濕南風吹過冷海面形成平流霧）；②梅雨季（5~6月）：北方冷氣團與太平洋暖氣團勢力相當形成「滯留鋒」，伴隨中尺度對流系統帶來豪雨；③夏季（7~9月）：太平洋高壓籠罩、午後雷陣雨、颱風（熱帶氣旋中心風速 ≥ 17.2 m/s）；④秋冬（10~翌年2月）：大陸冷高壓南下，東北季風迎風面（基隆、宜蘭）陰雨，背風面（中南部）晴朗乾燥；強烈冷氣團使臺北低溫 ≤ 10°C 稱為「寒流（寒潮）」。'
+            ],
+            examTrap: '「赤道無風帶」與「颱風無法在赤道上生成」的共同關鍵原因是：<strong>赤道處科氏力為零（Coriolis force = 0）</strong>，空氣無法產生旋轉氣流！'
+          }
+        ]
+      },
+      {
+        id: 'u5',
+        code: '單元五',
+        title: '海洋與海氣交互作用（海洋學）',
+        icon: '🌊',
+        accent: 'teal',
+        badgeClass: 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300',
+        borderClass: 'border-teal-200 dark:border-teal-800/60',
+        bannerImg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+        bannerCaption: '表層風吹洋流、海洋垂直分層與海氣交互作用',
+        topics: [
+          {
+            id: 'u5-t1',
+            title: '5-1 海水鹽度分布與海洋垂直分層',
+            coreSummary: '全球表層海水平均鹽度約 35‰；副熱帶海域（南北緯 20°~30°）蒸發遠大於降水，鹽度最高；赤道多雨、高緯度融冰且蒸發弱，鹽度較低。',
+            formulas: [
+              '海水鹽類組成固定比例（定比定律）：Cl⁻ (55%) > Na⁺ (30.6%) > SO₄²⁻ > Mg²⁺（氯化鈉占總鹽分約 85%）',
+              '海洋垂直三層結構：表層混合層（水溫均勻）→ 斜溫層/斜密層（水溫急降、密度急升，阻隔上下對流）→ 深水層（低溫高壓約 2~4°C）'
+            ],
+            details: [
+              '<strong>不同緯度的垂直水溫剖面差異：</strong>①低緯度（熱帶）：表層受陽光強烈加熱，斜溫層最明顯且水溫梯度最大；②中緯度：具有明顯季節變化（夏季斜溫層淺而強，冬季風浪大混合層變深）；③高緯度（極區）：表層水溫本就接近 0~2°C，從表層到底部水溫幾乎一致，<strong>沒有斜溫層</strong>。'
+            ],
+            examTrap: '表層海水鹽度最高的地方「不是赤道」，而是「副熱帶高壓帶（約南北緯 20°~30°）」！因為赤道雖然溫度高蒸發強，但對流雨極為豐沛（降水量 > 蒸發量），反而稀釋了表層鹽度。'
+          },
+          {
+            id: 'u5-t2',
+            title: '5-2 洋流系統、黑潮與湧升流漁場',
+            coreSummary: '表層洋流主要受行星風系吹拂驅動，受科氏力與陸地阻擋形成「北半球順時針、南半球逆時針」的副熱帶大洋環流圈。',
+            formulas: [
+              '臺灣周邊三大洋流：黑潮（終年向北暖流，流經東部外海）、中國沿岸流（冬季東北季風驅動向南冷流）、南海海流（夏季西南季風驅動向北暖流）'
+            ],
+            details: [
+              '<strong>湧升流（Upwelling）機制：</strong>當盛行風平行海岸吹拂（配合艾克曼傳輸使表層海水離岸）或表層海水輻散時，底層低溫、富含硝酸鹽與磷酸鹽等「營養鹽」的深層海水向上補充，促進浮游植物大量繁殖，形成世界級漁場（如秘魯外海、臺灣東北部龜山島附近與西南海域）。',
+              '<strong>深層溫鹽環流（輸送帶）：</strong>高緯度（如北大西洋格陵蘭外海）海水因低溫且結冰析出鹽分使「密度變大」而下沉，驅動全球尺度的深層海洋循環，週期約需 1000 年。'
+            ],
+            examTrap: '冬季臺灣海峽的表層流向並非單純只有向南！冬季東北季風盛行時，海峽西側為向南流的「中國沿岸流」（冷而低鹽），海峽東側澎湖水道仍有向北流的「黑潮支流」（暖而高鹽），兩者交會形成烏魚漁場！'
+          },
+          {
+            id: 'u5-t3',
+            title: '5-3 潮汐成因與聖嬰／反聖嬰現象',
+            coreSummary: '潮汐主要由月球與太陽引潮力造成（月球引潮力約為太陽的 2.2 倍）；聖嬰現象是赤道東風減弱引發的太平洋大規模海氣異常。',
+            formulas: [
+              '大潮（Spring Tide）：農曆初一（朔）、十五（望），日、地、月成一直線，引潮力疊加，潮差最大',
+              '小潮（Neap Tide）：農曆初七八（上弦）、廿二廿三（下弦），日、地、月成 90° 直角，引潮力相抵，潮差最小',
+              '潮汐週期：同一地點每日兩次滿潮間隔約 12 小時 25 分（因月球公轉，每日滿潮時間約延遲 50 分鐘）'
+            ],
+            details: [
+              '<strong>聖嬰現象（El Niño）全球連鎖反應：</strong>赤道東南信風減弱 → 西太平洋暖水向東回流 → 東太平洋秘魯外海海溫異常偏高、斜溫層變深、湧升流減弱（漁獲銳減、秘魯沿岸豪雨成災）→ 西太平洋印尼、澳洲轉為高壓下沉（乾旱、森林大火）；臺灣冬季易出現暖冬、隔年春雨偏多。反聖嬰年（La Niña）則為正常年現象的加強版。'
+            ],
+            examTrap: '大潮與小潮是由「農曆日期（朔望 vs 上下弦）」決定，並非「夏天潮水比冬天大」！只要是農曆初一或十五，不論春夏秋冬都會發生大潮。'
+          }
+        ]
+      },
+      {
+        id: 'u6',
+        code: '單元六',
+        title: '氣候變遷與永續發展（環境與探究實作）',
+        icon: '🌱',
+        accent: 'emerald',
+        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
+        borderClass: 'border-emerald-200 dark:border-emerald-800/60',
+        bannerImg: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80',
+        bannerCaption: '地球氣候系統、冰芯古氣候紀錄與淨零永續發展',
+        topics: [
+          {
+            id: 'u6-t1',
+            title: '6-1 多重時間尺度氣候變遷與古氣候指標',
+            coreSummary: '地球氣候在數億年（板塊分布）、數萬年（米蘭科維奇循環）至數百年（太陽黑子、火山、人為碳排）尺度下不斷波動。',
+            formulas: [
+              '米蘭科維奇循環三週期：軌道偏心率 (~10萬年) ＋ 地軸傾角 22.1°~24.5° (~4.1萬年) ＋ 歲差/進動 (~2.3萬年)',
+              '冰芯氧同位素指標：冰川時期陸地冰層儲存大量輕氧 (¹⁶O)，導致海洋與有孔蟲殼體中「重氧比例 (δ¹⁸O) 偏高」'
+            ],
+            details: [
+              '<strong>古氣候重建四大代理指標（Proxies）：</strong>①南極與格陵蘭冰芯（氣泡直接封存數十萬年前大氣 CO₂ 與 CH₄ 濃度，冰層氫氧同位素推算氣溫）；②深海沉積物有孔蟲殼體（δ¹⁸O 反映全球冰川體積與海水溫度）；③樹木年輪（寬度與密度反映近數千年溫濕度）；④珊瑚生長紋層（反映熱帶表層海水溫度）。',
+              '<strong>正回饋機制（Positive Feedback）加速暖化：</strong>①<strong>冰雪反照率回饋</strong>：暖化使極地海冰融化 → 暴露出深色海水（反照率由 0.8 降至 0.06）→ 吸收更多太陽輻射 → 進一步加速暖化；②<strong>水氣回饋</strong>：氣溫升高使海洋蒸發更多水氣（強效溫室氣體）→ 進一步加劇溫室效應。'
+            ],
+            examTrap: '判讀有孔蟲殼體 δ¹⁸O 曲線時務必小心：<strong>有孔蟲殼體的 δ¹⁸O 值越高（偏重氧），代表當時氣溫越冷（冰期）</strong>；相反地，冰芯本身的 δ¹⁸O 值越低（偏輕氧），代表當時氣溫越冷！'
+          },
+          {
+            id: 'u6-t2',
+            title: '6-2 減緩與調適策略、科學探究與實作',
+            coreSummary: '面對全球暖化需雙管齊下：「減緩（Mitigation）」從源頭減少溫室氣體排放；「調適（Adaptation）」調整環境與社會結構以降低氣候衝擊。',
+            formulas: [
+              '探究與實作三變因：操縱變因（人為改變的唯一條件）、應變變因（隨之改變並測量的結果）、控制變因（維持不變的條件）'
+            ],
+            details: [
+              '<strong>減緩（治本）vs 調適（治標/因應）：</strong>①減緩策略：發展太陽能與離岸風電、提升能源效率、碳捕捉與封存（CCS）、森林碳匯、推動碳稅與淨零排放；②調適策略：加高沿海防潮堤防、都市海綿透水鋪面與滯洪池、培育耐旱耐熱農作物品種、強化極端降雨預警系統。',
+              '<strong>學測探究題解題四步驟：</strong>①確認圖表橫軸（常為操縱變因或時間）與縱軸（應變變因）及其單位；②檢視趨勢與轉折點（正相關、負相關或週期性）；③判斷「相關性（Correlation）」不等於「因果關係（Causation）」；④結合地科核心原理提出合理推論。'
+            ],
+            examTrap: '「海綿城市滯洪池」與「培育抗旱水稻」屬於<strong>調適（Adaptation）</strong>而非減緩，因為它們並未減少大氣中的溫室氣體濃度，而是降低極端氣候帶來的災害損失！'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 11 組學測必考「易混淆考點比較表格大全」資料
+    // =========================================================================
+    const COMPARISONS_DATA = [
+      {
+        id: 'comp-1',
+        cat: 'astro',
+        catLabel: '天文宇宙',
+        title: '1. 類地行星（Terrestrial）vs 類木行星（Jovian）完整比較表',
+        headers: ['比較項目', '類地行星（水、金、地、火）', '類木行星（木、土、天王、海王）'],
+        rows: [
+          ['距離太陽位置', '內側（小行星帶以內，高溫區）', '外側（小行星帶以外，低溫區）'],
+          ['主要組成物質', '岩石與金屬（高熔點物質為主）', '氫、氦氣體與冰物質（水、氨、甲烷冰）'],
+          ['體積與質量', '體積小、質量小（地球最大）', '體積巨大、質量大（木星最大）'],
+          ['平均密度', '高密度（約 3.9 ~ 5.5 g/cm³）', '低密度（約 0.7 ~ 1.6 g/cm³，土星 < 1）'],
+          ['自轉速度與扁率', '自轉較慢（地球24h、金星243天）、扁率小', '自轉極快（木星約10小時）、赤道明顯隆起'],
+          ['衛星數量與行星環', '衛星少（0~2顆）、無行星環', '衛星眾多（數十至上百顆）、皆具有行星環']
+        ]
+      },
+      {
+        id: 'comp-2',
+        cat: 'geo',
+        catLabel: '固體地球',
+        title: '2. 地球內部「化學分層」vs「物理（力學）分層」比較表',
+        headers: ['分層依據', '分層名稱', '深度範圍', '物質狀態與核心特徵'],
+        rows: [
+          ['化學分層（依元素組成）', '地殼 (Crust)', '0 ~ 7~35 km', '固態矽酸鹽（大陸花岡岩質、海洋玄武岩質）'],
+          ['化學分層（依元素組成）', '地函 (Mantle)', '35 ~ 2900 km', '富鐵鎂矽酸鹽（橄欖岩質），占地球體積最大'],
+          ['化學分層（依元素組成）', '地核 (Core)', '2900 ~ 6371 km', '高密度鐵、鎳金屬合金（密度約 10~13 g/cm³）'],
+          ['物理分層（依力學強度）', '岩石圈 (Lithosphere)', '0 ~ 約100 km', '包含全部地殼＋最上部地函頂部，剛硬具脆性'],
+          ['物理分層（依力學強度）', '軟流圈 (Asthenosphere)', '約100 ~ 250 km', '局部熔融（1~5%）具可塑性，S波波速減慢'],
+          ['物理分層（依力學強度）', '中氣層 (Mesosphere)', '250 ~ 2900 km', '高壓下維持堅硬固態之下部地函'],
+          ['物理分層（依力學強度）', '外核 / 內核', '2900~5150 / 5150~6371', '外核為「液態」（S波消失、產生地球磁場）；內核為「固態」']
+        ]
+      },
+      {
+        id: 'comp-3',
+        cat: 'geo',
+        catLabel: '固體地球',
+        title: '3. 三大岩類（火成岩、沉積岩、變質岩）成因與特徵比較表',
+        headers: ['岩石類別', '形成作用', '典型結構特徵', '常見代表岩石'],
+        rows: [
+          ['火成岩 (Igneous)', '岩漿冷卻結晶而成（深成岩慢冷、火山岩快冷）', '無層理、無化石；深成岩顆粒粗大互鎖，火山岩顆粒細小或具氣孔', '花岡岩（金門）、安山岩（大屯山）、玄武岩（澎湖）'],
+          ['沉積岩 (Sedimentary)', '風化侵蝕碎屑經搬運、沉積、壓密與膠結', '常具明顯「層理」、可保存「化石」、顆粒圓潤有膠結物', '砂岩、頁岩、石灰岩（墾丁高位珊瑚礁）、礫岩'],
+          ['變質岩 (Metamorphic)', '原岩受高溫、高壓或熱液作用發生重結晶（未熔融）', '常具「葉理（片理）」排列，礦物結晶緊密硬度高', '板岩、片岩、片麻岩、大理岩（太魯閣，石灰岩變質）']
+        ]
+      },
+      {
+        id: 'comp-4',
+        cat: 'geo',
+        catLabel: '固體地球',
+        title: '4. 三大板塊邊界應力、地形、岩漿與地震深度比較表',
+        headers: ['板塊邊界類型', '主要應力與斷層', '典型地形特徵', '岩漿成分與火山', '地震深度分布'],
+        rows: [
+          ['張裂型邊界（中洋脊、東非大裂谷）', '張力（拉張）｜正斷層為主', '中洋脊、中央裂谷、大陸裂谷', '基性（玄武岩質）岩漿，寧靜式裂隙噴發', '僅有「淺源地震」（< 70 km）'],
+          ['聚合型：海陸 / 海海隱沒帶', '壓力（擠壓）｜逆斷層為主', '海溝、火山島弧（日本）、陸緣弧（安第斯山）', '中性（安山岩質）岩漿，爆發性強', '淺、中、深源地震皆有（沿班氏帶傾斜分布）'],
+          ['聚合型：陸陸碰撞帶（喜馬拉雅、臺灣）', '強烈擠壓｜逆斷層、褶皺山脈', '高聳褶皺山脈（無海溝）', '幾乎「無火山活動」（地殼增厚無隱沒熔融）', '以淺源及中源地震為主'],
+          ['錯動型邊界（聖安德烈斯斷層）', '剪力（水平錯動）｜平移斷層', '線狀斷層谷、錯移河道', '無岩漿生成、無火山活動', '僅有「淺源地震」']
+        ]
+      },
+      {
+        id: 'comp-5',
+        cat: 'geo',
+        catLabel: '固體地球',
+        title: '5. 地震規模（Magnitude）vs 地震震度（Intensity）比較表',
+        headers: ['比較維度', '地震規模 (M_L / M_w)', '地震震度 (CWA 0~7 級新制)'],
+        rows: [
+          ['物理定義', '地震斷層錯動所釋放的「總能量大小」', '地震波傳到各地地表時造成的「搖晃與破壞程度」'],
+          ['數值表示法', '取至小數點第一位（如 6.8），無單位', '整數分級：0、1、2、3、4、5弱、5強、6弱、6強、7 級'],
+          ['一場地震的數值數量', '全宇宙只有「一個」確定數值', '隨地點不同而有「多個」不同數值'],
+          ['主要影響因素', '斷層錯動面積、滑移量與岩石剛性', '震央距、震源深度、地盤軟硬（盆地效應）']
+        ]
+      },
+      {
+        id: 'comp-6',
+        cat: 'astro',
+        catLabel: '天文宇宙',
+        title: '6. 視星等（m）vs 絕對星等（M）比較表',
+        headers: ['比較項目', '視星等 (Apparent Magnitude, m)', '絕對星等 (Absolute Magnitude, M)'],
+        rows: [
+          ['定義', '觀測者在地球上實際看到的「視亮度」', '假設將恆星統一置於距離「10 秒差距 (32.6光年)」處的視星等'],
+          ['反映的物理量', '視亮度（同時受本身發光能力與距離遠近影響）', '恆星真實的「總輻射功率（光度 Luminosity）」'],
+          ['數值大小意義', '數字越小越亮（太陽 m = -26.7，滿月 -12.7，天狼星 -1.46）', '數字越小代表真實光度越強（太陽 M = +4.83）'],
+          ['距離判別公式', '若觀測到某星 m < M，代表它距離地球「小於 10 pc」', '若 m > M，代表它距離地球「大於 10 pc」']
+        ]
+      },
+      {
+        id: 'comp-7',
+        cat: 'astro',
+        catLabel: '天文宇宙',
+        title: '7. 日食（日全食/日環食）vs 月食（月全食/月偏食）比較表',
+        headers: ['比較項目', '日食 (Solar Eclipse)', '月食 (Lunar Eclipse)'],
+        rows: [
+          ['發生農曆日期與月相', '農曆初一（朔 / 新月）', '農曆十五或十六（望 / 滿月）'],
+          ['三體相對位置', '太陽 — 月球 — 地球（月球影子投射到地球上）', '太陽 — 地球 — 月球（月球進入地球本影區）'],
+          ['可見範圍與持續時間', '僅月球本影／偽本影掃過的狹窄帶狀區可見；全食最長約 7.5 分鐘', '只要當時處於「夜晚」的半個地球皆可看見；全食可長達 100 分鐘以上'],
+          ['特殊現象與顏色', '日全食可見日冕與貝利珠；月球在遠地點時形成「日環食」', '月全食時月球呈暗紅色（紅月亮），因地球大氣折射紅光至本影區']
+        ]
+      },
+      {
+        id: 'comp-8',
+        cat: 'atmo',
+        catLabel: '大氣海洋',
+        title: '8. 四大鋒面（冷鋒、暖鋒、滯留鋒、囚錮鋒）完整比較表',
+        headers: ['鋒面類型', '氣團移動關係', '鋒面坡度與雲系', '降雨特徵與過境前後變化'],
+        rows: [
+          ['冷鋒 (Cold Front)', '冷氣團主動推進，鏟起暖氣團', '坡度較陡（約 1/50~1/100），易發展垂直對流「積雨雲」', '雨區集中在「鋒面附近與鋒後」，雨勢急促猛烈；過境後氣溫驟降、氣壓回升、轉偏北風'],
+          ['暖鋒 (Warm Front)', '暖氣團主動推進，沿冷氣團上方緩慢爬升', '坡度平緩（約 1/200），依序出現卷雲→卷層雲→高層雲→雨層雲', '雨區寬廣位於「鋒面前方」，持續性綿綿細雨；過境後氣溫回升、氣壓下降'],
+          ['滯留鋒 (Stationary Front)', '冷、暖氣團勢力相當，鋒面幾乎停滯擺動', '雲帶呈東西向綿延數千公里', '形成連續性陰雨與豪雨（如臺灣 5~6 月梅雨季）'],
+          ['囚錮鋒 (Occluded Front)', '移動較快的冷鋒追上暖鋒，將暖空氣完全抬離地面', '混合冷鋒與暖鋒的複雜雲系', '溫帶氣旋發展至成熟衰老期的標誌，過境後氣旋逐漸減弱消散']
+        ]
+      },
+      {
+        id: 'comp-9',
+        cat: 'atmo',
+        catLabel: '大氣海洋',
+        title: '9. 高氣壓（反氣旋）vs 低氣壓（氣旋）氣象特徵比較表',
+        headers: ['比較項目', '高氣壓中心 (High / 反氣旋)', '低氣壓中心 (Low / 氣旋)'],
+        rows: [
+          ['北半球地面水平氣流', '順時針方向向外輻散（流出）', '逆時針方向向內輻合（流入）'],
+          ['南半球地面水平氣流', '逆時針方向向外輻散', '順時針方向向內輻合'],
+          ['中心垂直氣流運動', '高空空氣下沉補充（絕熱壓縮增溫）', '地面空氣輻合被迫上升（絕熱膨脹冷卻）'],
+          ['雲量與天氣狀況', '水氣不易凝結，通常「晴朗乾燥、日夜溫差大」', '水氣易凝結成雲，通常「陰雨、風浪較大」']
+        ]
+      },
+      {
+        id: 'comp-10',
+        cat: 'atmo',
+        catLabel: '大氣海洋',
+        title: '10. 正常年 vs 聖嬰年 vs 反聖嬰年 太平洋海氣特徵比較表',
+        headers: ['觀測指標', '正常年 (Normal)', '聖嬰年 (El Niño)', '反聖嬰年 (La Niña)'],
+        rows: [
+          ['赤道東南信風強度', '穩定吹送（東風）', '明顯減弱（甚至出現西風異常）', '異常增強（東風更強勁）'],
+          ['東太平洋（秘魯）海溫', '偏冷（湧升流旺盛）', '異常偏高（暖水東移、湧升流減弱）', '異常偏低（湧升流更旺盛）'],
+          ['太平洋斜溫層傾斜度', '西深東淺', '東西趨於平緩（西變淺、東變深）', '傾斜更劇烈（西更深、東極淺）'],
+          ['東太平洋（秘魯）天氣與漁業', '乾燥少雨；營養鹽豐富漁獲豐收', '豪雨成災；營養鹽銳減漁獲大減', '極度乾旱；漁獲豐收'],
+          ['西太平洋（印尼/澳洲）天氣', '低壓對流旺盛、多雨', '高壓下沉、乾旱與森林大火', '對流更旺盛、易發生洪澇']
+        ]
+      },
+      {
+        id: 'comp-11',
+        cat: 'climate',
+        catLabel: '氣候永續',
+        title: '11. 氣候行動：減緩（Mitigation）vs 調適（Adaptation）比較表',
+        headers: ['比較維度', '減緩 (Mitigation)', '調適 (Adaptation)'],
+        rows: [
+          ['核心目標', '從源頭減少溫室氣體排放或增加碳匯（治本）', '調整自然與人類系統以降低氣候變遷衝擊（治標/韌性）'],
+          ['作用時間尺度', '全球性、長期效益（數十年後顯現氣候減暖效果）', '區域性、即時或中期防災效益'],
+          ['能源與工程實例', '太陽能/風力發電、電動車、節能建築、碳捕捉封存 (CCS)', '加高海堤、都市海綿滯洪池、高架化電力設施'],
+          ['農林與政策實例', '造林增加森林碳匯、實施碳費/碳交易、減少食物浪費', '培育耐旱耐熱農作物、建立極端熱浪與豪雨預警系統']
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 18 題精選學測水準模擬題庫 (每大單元各 3 題，附完整詳解與對應章節)
+    // =========================================================================
+    const QUIZ_DATA = [
+      // 單元一 (3題)
+      {
+        id: 'q1', unit: 'u1', unitName: '單元一：地球歷史',
+        question: '科學家分析某花岡岩岩脈中的鋯石晶體，測得其中放射性母元素 U-235（半衰期約 7 億年）與其穩定子元素 Pb-207 的原子個數比為 1 : 7。若該岩脈切穿一層含有三葉蟲化石的頁岩層，下列推論何者最合理？',
+        options: [
+          'A. 該花岡岩岩脈的結晶年齡約為 21 億年，且頁岩層比岩脈更年輕',
+          'B. 該花岡岩岩脈的結晶年齡約為 21 億年，但與含有三葉蟲化石的地質年代矛盾',
+          'C. 該花岡岩岩脈的結晶年齡約為 49 億年，代表前寒武紀岩漿活動',
+          'D. 該花岡岩岩脈的結晶年齡約為 14 億年，且頁岩層形成於中生代'
+        ],
+        answer: 1,
+        explanation: '母元素與子元素個數比為 1 : 7，代表母元素剩餘比例為 1/(1+7) = 1/8 = (1/2)³，即經過了 3 個半衰期（3 × 7億年 = 21億年）。依據截切定律，岩脈切穿頁岩代表頁岩比岩脈更老（>21億年），但三葉蟲生存在古生代（約5.4~2.5億年前），兩者地質年代明顯矛盾，故選 B。'
+      },
+      {
+        id: 'q2', unit: 'u1', unitName: '單元一：地球歷史',
+        question: '關於地球大氣成分演變的敘述，下列何者符合目前的地球科學證據？',
+        options: [
+          'A. 地球原始大氣中的氫氣與氦氣主要因早期植物光合作用而被消耗殆盡',
+          'B. 次生大氣中的大量二氧化碳主要透過溶於原始海洋並形成碳酸鹽岩而大幅減少',
+          'C. 藍綠菌行光合作用一出現，大氣中的氧氣濃度便立即上升至現代的 21%',
+          'D. 臭氧層在冥古宙即已形成，保護最早期的原始海洋生命免受紫外線傷害'
+        ],
+        answer: 1,
+        explanation: '原始大氣的氫與氦因地球初期重力不足及太陽風吹拂而逸散；次生大氣來自火山噴發，其中大量 CO₂ 溶入原始海洋並沉澱成碳酸鹽岩（石灰岩）；早期光合作用產生的氧氣先氧化海水中二價鐵形成帶狀鐵礦層，直到約 24 億年前大氣氧氣才顯著累積並形成臭氧層。'
+      },
+      {
+        id: 'q3', unit: 'u1', unitName: '單元一：地球歷史',
+        question: '地質學家在某一未受構造倒轉的沉積岩露頭中，由下而上依序發現四個岩層：甲層含三葉蟲化石、乙層含菊石化石、丙層為玄武岩熔岩流、丁層含貨幣蟲化石。下列關於該地質剖面的敘述何者正確？',
+        options: [
+          'A. 甲層形成於中生代，當時陸地上已有大型恐龍活動',
+          'B. 乙層形成於古生代，當時海洋無脊椎動物最為繁盛',
+          'C. 丙層的火山噴發事件發生於中生代與新生代之間',
+          'D. 丁層形成於前寒武紀，當時大氣中幾乎沒有游離氧'
+        ],
+        answer: 2,
+        explanation: '未倒轉地層由下而上愈年輕：甲層（三葉蟲＝古生代）、乙層（菊石＝中生代）、丙層（介於乙與丁之間的熔岩流）、丁層（貨幣蟲＝新生代）。因此丙層火山噴發介於中生代與新生代之間，選 C。'
+      },
+
+      // 單元二 (3題)
+      {
+        id: 'q4', unit: 'u2', unitName: '單元二：天文宇宙',
+        question: '已知天狼星的視星等約為 -1.5 等，絕對星等約為 +1.4 等；織女星的視星等約為 0.0 等，絕對星等約為 +0.6 等。僅根據以上數據，下列推論何者正確？',
+        options: [
+          'A. 織女星真實的發光能力（光度）比天狼星更強，且兩者距離地球皆小於 10 秒差距',
+          'B. 天狼星真實的光度比織女星更強，且天狼星距離地球大於 10 秒差距',
+          'C. 在地球夜空中看起來，織女星比天狼星亮約 4 倍',
+          'D. 天狼星的表面溫度一定比織女星高'
+        ],
+        answer: 0,
+        explanation: '比較真實光度看「絕對星等 M」（數字越小越亮）：織女星 M = +0.6 < 天狼星 M = +1.4，故織女星真實光度較強。又兩顆星的視星等 m 皆小於絕對星等 M（m - M < 0），代表它們在實際位置比放在 10 pc 處更亮，因此距離皆小於 10 秒差距（天狼星約 2.6 pc，織女星約 7.7 pc），故選 A。'
+      },
+      {
+        id: 'q5', unit: 'u2', unitName: '單元二：天文宇宙',
+        question: '某天文社團在臺灣嘉義（北緯 23.5°）於夏至當天正午時分進行日影觀測，並於當晚晴朗夜空尋找北極星。下列觀測紀錄何者最符合實際情況？',
+        options: [
+          'A. 夏至正午垂直立竿幾乎無影，且當晚北極星仰角約為 66.5°',
+          'B. 夏至正午垂直立竿幾乎無影，且當晚北極星仰角約為 23.5°',
+          'C. 夏至正午太陽位於正北方天空仰角 43°，且北極星位於天頂',
+          'D. 夏至當天太陽由正東方升起、正西方落下，晝夜等長'
+        ],
+        answer: 1,
+        explanation: '夏至太陽直射北回歸線（23.5°N），嘉義恰位於北回歸線上，正午太陽位於天頂（仰角 90°）故立竿幾乎無影；北半球觀測北極星仰角等於當地地理緯度，即 23.5°，故選 B。'
+      },
+      {
+        id: 'q6', unit: 'u2', unitName: '單元二：天文宇宙',
+        question: '在赫羅圖（H-R Diagram）中，若比較一顆位於右上方的「紅超巨星（參宿四）」與一顆位於左下方的「白矮星（天狼星B）」，下列物理性質比較何者正確？',
+        options: [
+          'A. 參宿四表面溫度較高，但因體積小而光度較暗',
+          'B. 天狼星B表面溫度較高，且總光度遠大於參宿四',
+          'C. 參宿四表面溫度較低（偏紅），但因半徑極大而總光度遠大於天狼星B',
+          'D. 兩者目前皆正處於核心穩定進行氫融合反應的主序星階段'
+        ],
+        answer: 2,
+        explanation: '赫羅圖橫軸表面溫度「左高右低」，縱軸光度「上亮下暗」。右上方的紅超巨星表面溫度低（約3500K，偏紅），但半徑可達太陽數百倍，總光度極高；左下方的白矮星表面溫度高（可達1~2萬K），但體積僅地球大小，故總光度極暗。'
+      },
+
+      // 單元三 (3題)
+      {
+        id: 'q7', unit: 'u3', unitName: '單元三：固體地球',
+        question: '地震學家利用全球地震測站記錄到的震波走時曲線推演地球內部結構，發現深度 2900 公里至 5150 公里之間 S 波完全無法通過，且 P 波波速在此界面處大幅驟降。此現象主要證實了下列哪一項事實？',
+        options: [
+          'A. 軟流圈呈完全熔融的液態岩漿海，提供板塊漂浮的浮力',
+          'B. 地球外核主要為液態的鐵鎳合金，而內核受極高壓力影響仍為固態',
+          'C. 地殼與地函之間的莫氏不連續面具有顯著的密度跳躍',
+          'D. 海洋地殼主要由高密度的玄武岩組成，大陸地殼則為花岡岩'
+        ],
+        answer: 1,
+        explanation: 'S波（橫波）只能在固體中傳播，無法通過液體。在 2900 km（古氏不連續面）S 波消失、5150 km（雷氏不連續面）S 波重新出現，直接證明外核為液態、內核為固態，選 B。'
+      },
+      {
+        id: 'q8', unit: 'u3', unitName: '單元三：固體地球',
+        question: '關於臺灣板塊構造與地質特徵的敘述，下列何者正確？',
+        options: [
+          'A. 花東縱谷是歐亞板塊與太平洋板塊的聚合碰撞縫合線',
+          'B. 海岸山脈屬於歐亞板塊前緣的褶皺山脈，主要由板岩與大理岩構成',
+          'C. 臺灣東北外海為菲律賓海板塊向北隱沒到歐亞板塊之下，形成琉球海溝與大屯火山群',
+          'D. 澎湖群島與蘭嶼皆屬於張裂型板塊邊界噴發形成的玄武岩火山島'
+        ],
+        answer: 2,
+        explanation: '臺灣是歐亞板塊與「菲律賓海板塊」聚合碰撞（非太平洋板塊）；海岸山脈位於菲律賓海板塊上（火山島弧安山岩/集塊岩為主），中央山脈才是歐亞板塊上的變質岩山脈；臺灣東北方菲律賓海板塊向北隱沒形成琉球海溝與大屯火山群，選 C。'
+      },
+      {
+        id: 'q9', unit: 'u3', unitName: '單元三：固體地球',
+        question: '2024 年花蓮外海發生規模 7.2 地震時，距離震央約 150 公里的臺北市部分區域測得震度 5 弱，而距離更近的某些堅硬岩盤區震度反而只有 4 級。造成此現象的主要原因為何？',
+        options: [
+          'A. 地震波在傳遞過程中能量會隨距離增加而自動放大',
+          'B. 臺北盆地厚層鬆軟沖積層產生「場址效應（盆地效應）」，使地震波振幅放大且搖晃時間延長',
+          'C. 臺北市測得的地震規模大於花蓮測得的地震規模',
+          'D. 只有 S 波能夠傳遞到臺北盆地，P 波在中央山脈即已完全吸收'
+        ],
+        answer: 1,
+        explanation: '一次地震的「規模」全臺相同，但各地「震度」受地質條件影響極大。鬆軟沉積盆地（如臺北盆地）會降低波速並使震波能量集中放大（場址效應/盆地效應），導致局部震度偏高，選 B。'
+      },
+
+      // 單元四 (3題)
+      {
+        id: 'q10', unit: 'u4', unitName: '單元四：大氣科學',
+        question: '一團未飽和空氣塊位於海平面高度，氣溫為 28°C，受地形阻擋沿著高度 3500 公尺的高山迎風面爬升。已知該空氣塊在上升至 1000 公尺高度時水氣達到飽和並開始成雲降雨，若不考慮與周圍環境熱交換，則此空氣塊越過山頂後下沉至背風面海平面時，氣溫約為多少？',
+        options: [
+          'A. 28.0°C',
+          'B. 33.0°C',
+          'C. 38.0°C',
+          'D. 42.0°C'
+        ],
+        answer: 2,
+        explanation: '① 0→1000m（1km）未飽和乾絕熱上升：28 - 10×1 = 18°C；② 1000→3500m（2.5km）飽和濕絕熱上升：18 - 6×2.5 = 3°C（山頂溫度）；③ 3500→0m（3.5km）背風面乾絕熱下沉：3 + 10×3.5 = 38.0°C！選 C。'
+      },
+      {
+        id: 'q11', unit: 'u4', unitName: '單元四：大氣科學',
+        question: '在北半球高空約 5500 公尺處（無地表摩擦力影響），某觀測員背對著風站立（風從背後吹來）。依據地轉風平衡原理，該高度的等壓線分布應為下列何者？',
+        options: [
+          'A. 高氣壓在觀測員的右側，低氣壓在觀測員的左側',
+          'B. 高氣壓在觀測員的左側，低氣壓在觀測員的右側',
+          'C. 高氣壓在觀測員的正前方，低氣壓在正後方',
+          'D. 風向會直接垂直穿過等壓線由高壓吹向低壓'
+        ],
+        answer: 0,
+        explanation: '高空地轉風達到「氣壓梯度力（高壓指向低壓）」與「科氏力（北半球指向風向右側）」大小相等、方向相反的平衡，風向平行等壓線。背風而立時，右側為科氏力方向（即低壓指向高壓的方向），故「高壓在右、低壓在左」，選 A。'
+      },
+      {
+        id: 'q12', unit: 'u4', unitName: '單元四：大氣科學',
+        question: '每年 5 至 6 月是臺灣的梅雨季節，氣象局常發布豪雨特報。下列關於臺灣梅雨成因與天氣特徵的敘述何者正確？',
+        options: [
+          'A. 梅雨是由強烈冷鋒快速通過所引起，雨勢通常在 1 小時內即完全放晴',
+          'B. 北方大陸冷氣團與太平洋暖濕氣團勢力相當，在臺灣附近形成東西向的「滯留鋒」',
+          'C. 梅雨鋒面期間，臺灣上空受強烈高氣壓下沉氣流籠罩，大氣極為穩定',
+          'D. 梅雨季的降雨完全來自颱風外圍環流引進的西南氣流'
+        ],
+        answer: 1,
+        explanation: '5~6月北方冷氣團減弱、太平洋暖氣團增強，兩者勢力相當交會於華南至臺灣一帶形成「滯留鋒」，常伴隨中尺度對流系統造成持續性豪雨，選 B。'
+      },
+
+      // 單元五 (3題)
+      {
+        id: 'q13', unit: 'u5', unitName: '單元五：海洋學',
+        question: '比較全球大洋「赤道海域」與「副熱帶海域（約南北緯 25°）」的表層海水性質，下列敘述何者正確？',
+        options: [
+          'A. 赤道海域日照最強、蒸發最旺盛，因此表層海水鹽度為全球最高',
+          'B. 副熱帶海域受高氣壓下沉氣流影響，蒸發量遠大於降水量，表層海水鹽度最高',
+          'C. 高緯度極區海域因結冰析出鹽分，表層海水全年平均鹽度高於副熱帶海域',
+          'D. 兩者皆缺乏斜溫層，表層至深海的水溫幾乎維持固定不變'
+        ],
+        answer: 1,
+        explanation: '表層海水鹽度主要由「蒸發量減降水量（E - P）」決定。副熱帶高壓帶晴朗少雨、蒸發遠大於降水，故表層鹽度最高（可達 36~37‰）；赤道雖蒸發強但對流雨極豐沛，鹽度反而較低（約 34.5‰），選 B。'
+      },
+      {
+        id: 'q14', unit: 'u5', unitName: '單元五：海洋學',
+        question: '當太平洋發生強烈的「聖嬰現象（El Niño）」時，下列哪一項海洋與大氣異常現象最可能發生？',
+        options: [
+          'A. 赤道東南信風異常增強，將更多表層暖水推向印尼與澳洲外海',
+          'B. 東太平洋秘魯沿岸湧升流變得更加旺盛，漁獲量創下歷史新高',
+          'C. 東太平洋赤道海域表層水溫異常偏高、斜溫層變深，秘魯沿岸出現豪雨水災',
+          'D. 西太平洋印尼與澳洲一帶對流雲系異常旺盛，發生嚴重洪患'
+        ],
+        answer: 2,
+        explanation: '聖嬰年時赤道東風減弱，西太平洋暖水向東回流，導致東太平洋秘魯外海海溫異常偏高、斜溫層變深、湧升流減弱（漁獲銳減）且低壓對流旺盛帶來豪雨；西太平洋印尼、澳洲則轉為高壓乾旱，選 C。'
+      },
+      {
+        id: 'q15', unit: 'u5', unitName: '單元五：海洋學',
+        question: '某漁港在農曆初一早上 06:00 測得當日第一次滿潮，若不考慮氣象與地形特殊干擾，則該漁港當天第二次滿潮以及隔天（農曆初二）第一次滿潮的時間大約分別為何？',
+        options: [
+          'A. 當天 18:00；隔天 06:00',
+          'B. 當天 18:25；隔天 06:50',
+          'C. 當天 12:25；隔天 00:50',
+          'D. 當天 17:35；隔天 05:10'
+        ],
+        answer: 1,
+        explanation: '月球繞地球公轉使地球每天需多自轉約 50 分鐘才能再次對準月球，因此太陰日為 24 小時 50 分。兩次滿潮間隔約 12 小時 25 分，故當天第二次滿潮約在 06:00 + 12h25m = 18:25；隔天第一次滿潮延遲約 50 分鐘，即 06:50，選 B。'
+      },
+
+      // 單元六 (3題)
+      {
+        id: 'q16', unit: 'u6', unitName: '單元六：氣候與永續',
+        question: '古氣候學家鑽取深海沉積物岩心，分析底棲性「有孔蟲」碳酸鈣殼體中的氧同位素比值（δ¹⁸O）。當某一段岩心測得有孔蟲殼體的 δ¹⁸O 值顯著偏高（重氧 ¹⁸O 比例增加）時，代表當時全球處於何種氣候狀態？',
+        options: [
+          'A. 全球處於溫暖的間冰期，極地冰蓋幾乎完全融化流入海洋',
+          'B. 全球處於寒冷的冰期，大量含有輕氧（¹⁶O）的水氣降雪堆積形成大陸冰川',
+          'C. 當時大氣中的二氧化碳濃度高達工業革命前的 5 倍以上',
+          'D. 當時海水鹽度大幅下降，蒸發作用幾乎完全停止'
+        ],
+        answer: 1,
+        explanation: '含輕氧（H₂¹⁶O）的水分子較易蒸發；在寒冷冰期時，蒸發出的輕氧水氣在陸地降雪並長期封存於大陸冰川中無法流回海洋，導致海洋中剩餘海水與有孔蟲殼體的「重氧比例（δ¹⁸O）顯著偏高」，選 B。'
+      },
+      {
+        id: 'q17', unit: 'u6', unitName: '單元六：氣候與永續',
+        question: '北極海冰面積因全球暖化而逐年縮減，海冰融化後暴露出原本被覆蓋的深色海洋表面，使極區吸收更多太陽輻射並進一步加速氣溫上升。此現象在氣候系統中稱為什麼機制？',
+        options: [
+          'A. 負回饋機制（Negative Feedback），有助於自動冷卻地球系統',
+          'B. 冰雪反照率正回饋機制（Positive Feedback），會放大初始暖化趨勢',
+          'C. 米蘭科維奇歲差週期效應，每 2.3 萬年自動反轉一次',
+          'D. 溫鹽環流加速機制，將熱帶暖水完全阻隔在赤道'
+        ],
+        answer: 1,
+        explanation: '白色冰雪反照率高（約 0.8），深色海水反照率極低（約 0.06）。暖化→海冰減少→反照率降低→吸收更多太陽能→進一步加劇暖化，屬於放大原始變化的「正回饋機制」，選 B。'
+      },
+      {
+        id: 'q18', unit: 'u6', unitName: '單元六：氣候與永續',
+        question: '因應全球氣候變遷，各國政府同時推動「減緩（Mitigation）」與「調適（Adaptation）」兩大策略。下列哪一項措施屬於「減緩」策略？',
+        options: [
+          'A. 在沿海低窪地區加高防潮堤防以抵禦暴潮與海平面上升',
+          'B. 農業改良場研發抗高溫、耐乾旱的新品種水稻',
+          'C. 推動離岸風力發電與太陽光電取代燃煤火力發電，並導入碳捕捉封存技術',
+          'D. 都市規劃廣設雨水花園、透水鋪面與地下滯洪池以降低短延時強降雨淹水風險'
+        ],
+        answer: 2,
+        explanation: '「減緩」是從源頭減少溫室氣體排放或增加碳匯（如再生能源替代化石燃料、碳捕捉封存）；A、B、D 皆是為了降低極端氣候衝擊而做的環境與產業調整，屬於「調適（Adaptation）」，選 C。'
+      }
+    ];
+
+    // =========================================================================
+    // 4. 狀態管理與初始化 (localStorage 持久化)
+    // =========================================================================
+    let appState = {
+      activeTab: 'knowledge',
+      unitFilter: 'all',
+      compFilter: 'all',
+      quizFilter: 'all',
+      cramMode: false,
+      masteredTopics: JSON.parse(localStorage.getItem('gsat_es_mastered') || '[]'),
+      quizAnswers: JSON.parse(localStorage.getItem('gsat_es_quiz') || '{}'),
+      earthLayerMode: 'chemical',
+      earthDepth: 650,
+      ensoState: 'normal',
+      plateMode: 'taiwan'
+    };
+
+    // 初始化深色模式 (預設跟隨系統或儲存偏好)
+    function initTheme() {
+      const savedTheme = localStorage.getItem('gsat_es_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+        updateThemeUI(true);
+      } else {
+        document.documentElement.classList.remove('dark');
+        updateThemeUI(false);
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('gsat_es_theme', isDark ? 'dark' : 'light');
+      updateThemeUI(isDark);
+      showToast(isDark ? '🌙 已切換至深色天文台模式' : '☀️ 已切換至淺色教科書模式');
+    }
+
+    function updateThemeUI(isDark) {
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = isDark ? '教科書淺色' : '天文台深色';
+    }
+
+    function toggleCramMode() {
+      appState.cramMode = !appState.cramMode;
+      document.body.classList.toggle('cram-mode', appState.cramMode);
+      const icon = document.getElementById('cramIcon');
+      const label = document.getElementById('cramLabel');
+      const btn = document.getElementById('cramModeBtn');
+      if (appState.cramMode) {
+        icon.textContent = '⚡';
+        label.textContent = '考前衝刺中';
+        btn.classList.add('ring-2', 'ring-amber-400');
+        showToast('⚡ 已開啟考前衝刺模式：僅顯示核心結論、公式與考試陷阱');
+      } else {
+        icon.textContent = '📖';
+        label.textContent = '完整精讀';
+        btn.classList.remove('ring-2', 'ring-amber-400');
+        showToast('📖 已切換回完整精讀模式');
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMsg');
+      text.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 5. 分頁切換與手機抽屜導航
+    // =========================================================================
+    function switchMainTab(tabId) {
+      appState.activeTab = tabId;
+      document.querySelectorAll('.main-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      document.getElementById(`section-${tabId}`).classList.remove('hidden');
+
+      // 更新電腦版分頁按鈕樣式
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabId;
+        btn.className = isTarget
+          ? 'main-tab-btn px-4 py-1.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 bg-sky-600 text-white shadow-sm'
+          : 'main-tab-btn px-4 py-1.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800';
+      });
+
+      // 更新手機版底部導航按鈕樣式
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isTarget = btn.dataset.mobileTab === tabId;
+        btn.className = isTarget
+          ? 'mobile-nav-btn flex flex-col items-center justify-center gap-1 text-sky-600 dark:text-sky-400 font-bold'
+          : 'mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      const overlay = document.getElementById('mobileDrawerOverlay');
+      const isClosed = drawer.classList.contains('-translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 6. 渲染六大單元知識卡片與學習進度追蹤
+    // =========================================================================
+    function renderUnitSidebars() {
+      const desktopList = document.getElementById('desktopUnitNavList');
+      const mobileList = document.getElementById('mobileUnitNavList');
+      let html = '';
+
+      UNITS_DATA.forEach(u => {
+        const total = u.topics.length;
+        const done = u.topics.filter(t => appState.masteredTopics.includes(t.id)).length;
+        html += `
+          <button onclick="jumpToUnit('${u.id}')"
+            class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center justify-between gap-2 group">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-base shrink-0">${u.icon}</span>
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate group-hover:text-sky-600 dark:group-hover:text-sky-400">
+                ${u.code}：${u.title.split('（')[0]}
+              </span>
+            </div>
+            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full ${done === total ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'}">
+              ${done}/${total}
+            </span>
+          </button>
+        `;
+      });
+
+      desktopList.innerHTML = html;
+      mobileList.innerHTML = html;
+      updateGlobalProgressBar();
+    }
+
+    function jumpToUnit(unitId) {
+      switchMainTab('knowledge');
+      filterUnit('all');
+      const drawer = document.getElementById('mobileDrawer');
+      if (!drawer.classList.contains('-translate-x-full')) {
+        toggleMobileDrawer();
+      }
+      setTimeout(() => {
+        const el = document.getElementById(`unit-block-${unitId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function filterUnit(unitId) {
+      appState.unitFilter = unitId;
+      document.querySelectorAll('.unit-filter-pill').forEach(btn => {
+        const active = btn.dataset.unitFilter === unitId;
+        if (active) {
+          btn.className = 'unit-filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs transition';
+        } else {
+          btn.className = 'unit-filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition';
+        }
+      });
+
+      document.querySelectorAll('.unit-block').forEach(block => {
+        if (unitId === 'all' || block.dataset.unitId === unitId) {
+          block.classList.remove('hidden');
+        } else {
+          block.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderKnowledge() {
+      const container = document.getElementById('knowledgeContainer');
+      container.innerHTML = UNITS_DATA.map(unit => {
+        const topicsHtml = unit.topics.map(topic => {
+          const isMastered = appState.masteredTopics.includes(topic.id);
+          return `
+            <article id="${topic.id}" data-searchable="true"
+              class="topic-card rounded-2xl p-4 sm:p-5 bg-slate-50/80 dark:bg-slate-800/40 border ${isMastered ? 'border-emerald-400/70 dark:border-emerald-600/60' : 'border-slate-200/80 dark:border-slate-800'} transition">
+              
+              <!-- 知識點標題與已精熟勾選框 -->
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug">
+                  ${topic.title}
+                </h3>
+                <button onclick="toggleTopicMastered('${topic.id}')"
+                  class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                    isMastered
+                      ? 'bg-emerald-600 text-white shadow-xs'
+                      : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500'
+                  }">
+                  <span>${isMastered ? '✓ 已精熟' : '○ 標記精熟'}</span>
+                </button>
+              </div>
+
+              <!-- 核心必背結論 (考前衝刺模式永久保留) -->
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border-l-4 border-sky-500 shadow-2xs mb-3">
+                <div class="text-[11px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">
+                  ⚡ 核心必背結論
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
+                  ${topic.coreSummary}
+                </p>
+              </div>
+
+              <!-- 關鍵公式與記憶法則 -->
+              ${topic.formulas && topic.formulas.length ? `
+                <div class="mb-3 space-y-1.5">
+                  ${topic.formulas.map(f => `
+                    <div class="math-box px-3 py-2 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/50 text-xs sm:text-[13px] font-bold text-indigo-950 dark:text-indigo-200">
+                      📐 ${f}
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <!-- 深入機制解析 (完整精讀模式顯示，考前衝刺模式自動摺疊) -->
+              <div class="detail-block space-y-2 mb-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${topic.details.map(d => `<p class="pl-3 border-l-2 border-slate-300 dark:border-slate-700">${d}</p>`).join('')}
+              </div>
+
+              <!-- 學測高頻陷阱提醒 -->
+              <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200/80 dark:border-rose-800/60 text-xs sm:text-[13px] text-rose-950 dark:text-rose-200 leading-relaxed">
+                <strong class="font-black text-rose-600 dark:text-rose-400">⚠️ 學測考題陷阱：</strong>${topic.examTrap}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <div id="unit-block-${unit.id}" data-unit-id="${unit.id}"
+            class="unit-block bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border ${unit.borderClass} shadow-sm scroll-mt-32">
+            
+            <!-- 單元高畫質科普橫幅圖卡 -->
+            <div class="relative h-36 sm:h-44 overflow-hidden bg-slate-900">
+              <img src="${unit.bannerImg}" alt="${unit.title}" loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/1200x400/0f172a/38bdf8?text=${encodeURIComponent(unit.title)}';"
+                class="w-full h-full object-cover opacity-55" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent"></div>
+              <div class="absolute bottom-3 sm:bottom-4 left-4 sm:left-6 right-4 flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-black ${unit.badgeClass} mb-1.5">
+                    ${unit.icon} ${unit.code}
+                  </span>
+                  <h2 class="text-lg sm:text-2xl font-black text-white tracking-tight">
+                    ${unit.title}
+                  </h2>
+                </div>
+                <span class="text-[11px] text-slate-300 bg-black/40 backdrop-blur-xs px-2.5 py-1 rounded-lg">
+                  ${unit.bannerCaption}
+                </span>
+              </div>
+            </div>
+
+            <!-- 單元內各知識點列表 -->
+            <div class="p-4 sm:p-6 space-y-4">
+              ${topicsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTopicMastered(topicId) {
+      const idx = appState.masteredTopics.indexOf(topicId);
+      if (idx === -1) {
+        appState.masteredTopics.push(topicId);
+        showToast('✅ 已標記為精熟！繼續保持！');
+      } else {
+        appState.masteredTopics.splice(idx, 1);
+        showToast('已取消精熟標記');
+      }
+      localStorage.setItem('gsat_es_mastered', JSON.stringify(appState.masteredTopics));
+      renderKnowledge();
+      filterUnit(appState.unitFilter);
+      renderUnitSidebars();
+    }
+
+    function updateGlobalProgressBar() {
+      const totalTopics = UNITS_DATA.reduce((acc, u) => acc + u.topics.length, 0);
+      const doneCount = appState.masteredTopics.length;
+      const pct = totalTopics ? Math.round((doneCount / totalTopics) * 100) : 0;
+
+      document.getElementById('desktopProgressBar').style.width = `${pct}%`;
+      document.getElementById('desktopProgressText').textContent = `${pct}% (${doneCount}/${totalTopics})`;
+      document.getElementById('mobileProgressBar').style.width = `${pct}%`;
+      document.getElementById('mobileProgressText').textContent = `${pct}% (${doneCount}/${totalTopics})`;
+    }
+
+    function resetProgress() {
+      appState.masteredTopics = [];
+      localStorage.removeItem('gsat_es_mastered');
+      renderKnowledge();
+      renderUnitSidebars();
+      showToast('已重置所有學習進度');
+    }
+
+    // =========================================================================
+    // 7. 渲染 11 組易混淆考點比較表格大全
+    // =========================================================================
+    function renderComparisons() {
+      const container = document.getElementById('comparisonsContainer');
+      container.innerHTML = COMPARISONS_DATA.map(comp => {
+        const ths = comp.headers.map((h, i) => `
+          <th class="px-3.5 py-3 text-left text-xs font-black uppercase tracking-wider ${i === 0 ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 sticky left-0 z-10' : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100'} whitespace-nowrap">
+            ${h}
+          </th>
+        `).join('');
+
+        const trs = comp.rows.map(row => `
+          <tr class="border-t border-slate-200/80 dark:border-slate-800 hover:bg-sky-50/50 dark:hover:bg-slate-800/40 transition">
+            ${row.map((cell, idx) => `
+              <td class="px-3.5 py-3 text-xs sm:text-sm leading-relaxed ${
+                idx === 0
+                  ? 'font-bold text-slate-900 dark:text-white bg-white dark:bg-slate-900 sticky left-0 z-10 border-r border-slate-100 dark:border-slate-800 min-w-[120px]'
+                  : 'text-slate-700 dark:text-slate-300 min-w-[180px]'
+              }">
+                ${cell}
+              </td>
+            `).join('')}
+          </tr>
+        `).join('');
+
+        return `
+          <div data-comp-cat="${comp.cat}" data-searchable="true"
+            class="comp-card bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+                ${comp.title}
+              </h3>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+                ${comp.catLabel}
+              </span>
+            </div>
+            <div class="text-[11px] text-slate-400 sm:hidden mb-1.5">← 左右滑動表格檢視完整對照欄位 →</div>
+            <div class="table-scroll-wrapper rounded-2xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full border-collapse">
+                <thead><tr>${ths}</tr></thead>
+                <tbody>${trs}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterComparisons(cat) {
+      appState.compFilter = cat;
+      document.querySelectorAll('.comp-cat-btn').forEach(btn => {
+        const active = btn.dataset.compCat === cat;
+        btn.className = active
+          ? 'comp-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white'
+          : 'comp-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      });
+      document.querySelectorAll('.comp-card').forEach(card => {
+        card.classList.toggle('hidden', cat !== 'all' && card.dataset.compCat !== cat);
+      });
+    }
+
+    // =========================================================================
+    // 8. 互動式科學圖表與動態模擬器引擎 (7組互動邏輯)
+    // =========================================================================
+
+    // 【圖解1】地球內部構造與震波波速分析器
+    function setEarthLayerMode(mode) {
+      appState.earthLayerMode = mode;
+      const btnChem = document.getElementById('earthModeChem');
+      const btnPhys = document.getElementById('earthModePhys');
+      if (mode === 'chemical') {
+        btnChem.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-xs transition';
+        btnPhys.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      } else {
+        btnPhys.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-xs transition';
+        btnChem.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      }
+      drawEarthZones();
+      updateEarthSeismic(appState.earthDepth);
+    }
+
+    function drawEarthZones() {
+      const g = document.getElementById('earthLayerZones');
+      // x 映射: 0km -> 65, 6371km -> 605 (寬度 540)
+      const mapX = d => 65 + (d / 6371) * 540;
+      if (appState.earthLayerMode === 'chemical') {
+        g.innerHTML = `
+          <rect x="${mapX(0)}" y="30" width="${mapX(35)-mapX(0)}" height="265" fill="#94a3b8" fill-opacity="0.35"/>
+          <rect x="${mapX(35)}" y="30" width="${mapX(2900)-mapX(35)}" height="265" fill="#d97706" fill-opacity="0.18"/>
+          <rect x="${mapX(2900)}" y="30" width="${mapX(6371)-mapX(2900)}" height="265" fill="url(#coreGrad)"/>
+          <text x="${mapX(1450)}" y="275" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">地函 (Mantle)</text>
+          <text x="${mapX(4600)}" y="275" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">地核 (Core)</text>
+        `;
+      } else {
+        g.innerHTML = `
+          <rect x="${mapX(0)}" y="30" width="${mapX(100)-mapX(0)}" height="265" fill="#38bdf8" fill-opacity="0.3"/>
+          <rect x="${mapX(100)}" y="30" width="${mapX(250)-mapX(100)}" height="265" fill="#f43f5e" fill-opacity="0.32"/>
+          <rect x="${mapX(250)}" y="30" width="${mapX(2900)-mapX(250)}" height="265" fill="#d97706" fill-opacity="0.16"/>
+          <rect x="${mapX(2900)}" y="30" width="${mapX(5150)-mapX(2900)}" height="265" fill="#ef4444" fill-opacity="0.28"/>
+          <rect x="${mapX(5150)}" y="30" width="${mapX(6371)-mapX(5150)}" height="265" fill="#f59e0b" fill-opacity="0.38"/>
+          <text x="${mapX(175)}" y="260" fill="#fda4af" font-size="10" font-weight="bold" text-anchor="middle">軟流圈</text>
+          <text x="${mapX(1550)}" y="275" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">中氣層</text>
+          <text x="${mapX(4025)}" y="275" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">液態外核</text>
+          <text x="${mapX(5760)}" y="275" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">固態內核</text>
+        `;
+      }
+    }
+
+    function setEarthDepth(val) {
+      document.getElementById('earthDepthSlider').value = val;
+      updateEarthSeismic(val);
+    }
+
+    function updateEarthSeismic(depthVal) {
+      const d = Number(depthVal);
+      appState.earthDepth = d;
+      document.getElementById('earthDepthVal').textContent = d;
+
+      const x = 65 + (d / 6371) * 540;
+      document.getElementById('seismicCursorLine').setAttribute('x1', x);
+      document.getElementById('seismicCursorLine').setAttribute('x2', x);
+
+      let vp = 8.0, vs = 4.5, title = '', desc = '', state = '固態 (Solid)', comp = '';
+      if (d <= 35) {
+        vp = (6.0 + (d / 35) * 1.0).toFixed(1);
+        vs = (3.5 + (d / 35) * 0.5).toFixed(1);
+        title = appState.earthLayerMode === 'chemical' ? '地殼 (Crust)' : '岩石圈上部 (地殼部分)';
+        desc = '地球最外層薄殼，大陸地殼平均厚約 35 km（花岡岩質），海洋地殼約 7 km（玄武岩質）。底部為莫氏不連續面。';
+        comp = '富矽鋁/鐵鎂矽酸鹽';
+      } else if (d <= 100) {
+        vp = (8.0 + ((d - 35) / 65) * 0.2).toFixed(1);
+        vs = (4.5 + ((d - 35) / 65) * 0.1).toFixed(1);
+        title = appState.earthLayerMode === 'chemical' ? '上部地函 (Upper Mantle)' : '岩石圈下部 (最上部地函)';
+        desc = '與地殼共同組成剛硬具脆性的「岩石圈」，分裂為大小板塊漂浮於軟流圈之上。';
+        comp = '橄欖岩質 (富鐵鎂)';
+      } else if (d <= 250) {
+        vp = (7.8 + ((d - 100) / 150) * 0.4).toFixed(1);
+        vs = (4.3 + ((d - 100) / 150) * 0.2).toFixed(1);
+        title = appState.earthLayerMode === 'chemical' ? '上部地函 (含低速帶)' : '軟流圈 (Asthenosphere)';
+        desc = '高溫使岩石達局部熔融（約 1~5%）具可塑性，導致震波波速略微下降（低速帶），並發生緩慢的地函熱對流。';
+        state = '局部熔融可塑性固態';
+        comp = '橄欖岩質 (富鐵鎂)';
+      } else if (d < 2900) {
+        const ratio = (d - 250) / 2650;
+        vp = (8.5 + ratio * 5.2).toFixed(1);
+        vs = (4.7 + ratio * 2.6).toFixed(1);
+        title = appState.earthLayerMode === 'chemical' ? '地函 (Mantle)' : '中氣層 (Mesosphere)';
+        desc = '深度 250 至 2900 km 之間，高壓抑制熔融使岩石維持堅硬固態，P波與S波波速皆隨深度穩定遞增。';
+        comp = '高壓矽酸鹽礦物';
+      } else if (d < 5150) {
+        const ratio = (d - 2900) / 2250;
+        vp = (8.1 + ratio * 2.2).toFixed(1);
+        vs = 0;
+        title = appState.earthLayerMode === 'chemical' ? '地核 — 外核 (Outer Core)' : '液態外核 (Liquid Outer Core)';
+        desc = '越過 2900 km 古氏不連續面後進入液態鐵鎳外核，S波（橫波）完全消失！液態鐵鎳對流產生地球磁場。';
+        state = '液態 (Liquid) — S波消失';
+        comp = '液態鐵、鎳合金';
+      } else {
+        const ratio = (d - 5150) / 1221;
+        vp = (11.1 + ratio * 0.2).toFixed(1);
+        vs = (3.5 + ratio * 0.2).toFixed(1);
+        title = appState.earthLayerMode === 'chemical' ? '地核 — 內核 (Inner Core)' : '固態內核 (Solid Inner Core)';
+        desc = '越過 5150 km 雷氏不連續面，雖溫度高達 5000°C 以上，但因超過 300 萬大氣壓的極端壓力而呈固態，S波重新出現。';
+        state = '高壓固態 (Solid)';
+        comp = '固態鐵、鎳結晶';
+      }
+
+      const py = 295 - (vp / 14) * 265;
+      const sy = 295 - (vs / 14) * 265;
+      document.getElementById('seismicPPoint').setAttribute('cx', x);
+      document.getElementById('seismicPPoint').setAttribute('cy', py);
+      document.getElementById('seismicSPoint').setAttribute('cx', x);
+      document.getElementById('seismicSPoint').setAttribute('cy', sy);
+
+      document.getElementById('earthLayerTitle').textContent = title;
+      document.getElementById('earthLayerDesc').textContent = desc;
+      document.getElementById('earthVpVal').textContent = `${vp} km/s`;
+      document.getElementById('earthVsVal').textContent = vs === 0 ? '0 km/s (消失)' : `${vs} km/s`;
+      document.getElementById('earthStateVal').textContent = state;
+      document.getElementById('earthCompVal').textContent = comp;
+    }
+
+    // 【圖解2】大氣垂直溫度分層切換
+    const ATMO_INFO = {
+      tropo: {
+        title: '對流層 (Troposphere)',
+        alt: '0 ~ 11 km',
+        trend: '溫度趨勢：隨高度增加而遞減（平均每上升 1 km 下降 6.5°C）',
+        reason: '<strong>主要熱源：</strong>地表吸收太陽短波輻射後放出的「長波輻射」，因此離地面越遠氣溫越低。對流層集中約 90% 水氣與 75% 大氣質量，對流旺盛，所有風雲雨雪天氣現象皆發生於此層。'
+      },
+      strato: {
+        title: '平流層 (Stratosphere)',
+        alt: '11 ~ 50 km',
+        trend: '溫度趨勢：隨高度增加而上升（頂部回升至約 0°C）',
+        reason: '<strong>主要熱源：</strong>20~30 km 處的「臭氧層」強烈吸收太陽紫外線（UV）使空氣增溫。由於下冷上熱、垂直對流極弱，氣流水平流動平穩，適合長程民航客機巡航飛行。'
+      },
+      meso: {
+        title: '中氣層 (Mesosphere)',
+        alt: '50 ~ 85 km',
+        trend: '溫度趨勢：隨高度增加而遞減（頂部降至約 -90°C，為大氣最低溫處）',
+        reason: '<strong>物理機制：</strong>遠離臭氧層的紫外線加熱，空氣極為稀薄，溫度再度隨高度下降。太空隕石闖入地球大氣時，多在此層與空氣劇烈摩擦燃燒形成「流星」。'
+      },
+      thermo: {
+        title: '增溫層 (Thermosphere)',
+        alt: '85 km 以上',
+        trend: '溫度趨勢：隨高度增加而急劇升高（可達數百至上千 °C）',
+        reason: '<strong>主要熱源：</strong>稀薄的氧原子與氮分子直接吸收太陽高能極紫外線與 X 射線而游離（形成「電離層」，可反射短波無線電通訊），太陽風高能粒子撞擊極區大氣亦在此層產生絢麗「極光」。'
+      }
+    };
+
+    function selectAtmoLayer(key) {
+      const info = ATMO_INFO[key];
+      document.getElementById('atmoTitle').textContent = info.title;
+      document.getElementById('atmoAlt').textContent = info.alt;
+      document.getElementById('atmoTempTrend').textContent = info.trend;
+      document.getElementById('atmoReason').innerHTML = info.reason;
+    }
+
+    // 【圖解3】赫羅圖 (H-R Diagram) 互動星等與光譜分析儀
+    const HR_STARS = [
+      { id: 's1', name: '☀️ 太陽 (Sun)', cat: 'main', x: 375, y: 225, r: 7, color: '#fde047', stage: '主序星 (Main Sequence)', spec: 'G2V 型（黃白色）', temp: '約 5,778 K', mag: '+4.83 等', note: '核心正進行穩定的氫融合反應（質子-質子鏈），主序星質量越大，光度越強、溫度越高，但壽命越短！' },
+      { id: 's2', name: '✨ 天狼星 A (Sirius A)', cat: 'main', x: 245, y: 155, r: 8, color: '#f8fafc', stage: '主序星 (Main Sequence)', spec: 'A1V 型（白色）', temp: '約 9,940 K', mag: '+1.42 等', note: '夜空中視星等最亮的恆星（m = -1.46），質量約太陽 2 倍，溫度與光度皆高於太陽。' },
+      { id: 's3', name: '💎 織女星 (Vega)', cat: 'main', x: 235, y: 142, r: 8, color: '#e0f2fe', stage: '主序星 (Main Sequence)', spec: 'A0V 型（藍白色）', temp: '約 9,600 K', mag: '+0.58 等', note: '天文學星等系統的零點基準星之一，位於天琴座，表面溫度接近 10,000 K。' },
+      { id: 's4', name: '🔥 參宿七 (Rigel)', cat: 'giant', x: 155, y: 52, r: 11, color: '#93c5fd', stage: '藍超巨星 (Blue Supergiant)', spec: 'B8Ia 型（藍白色）', temp: '約 12,100 K', mag: '-7.84 等', note: '獵戶座最亮星，質量約太陽 21 倍，光度高達太陽 12 萬倍，已離開主序帶進入超巨星階段。' },
+      { id: 's5', name: '🔴 參宿四 (Betelgeuse)', cat: 'giant', x: 505, y: 58, r: 13, color: '#ef4444', stage: '紅超巨星 (Red Supergiant)', spec: 'M1Ia 型（紅色）', temp: '約 3,500 K', mag: '-5.85 等', note: '獵戶座左肩紅超巨星，表面溫度雖低但半徑約太陽 700 倍，體積龐大使其總光度極強，未來將以超新星爆炸結束一生。' },
+      { id: 's6', name: '🟠 大角星 (Arcturus)', cat: 'giant', x: 450, y: 120, r: 10, color: '#fb923c', stage: '紅巨星 (Red Giant)', spec: 'K1.5III 型（橙紅色）', temp: '約 4,286 K', mag: '-0.30 等', note: '牧夫座主星，中低質量恆星耗盡核心氫燃料後外殼膨脹冷卻演化而成的紅巨星，也是太陽約 50 億年後的未來寫照。' },
+      { id: 's7', name: '⚪ 天狼星 B (Sirius B)', cat: 'dwarf', x: 185, y: 272, r: 5, color: '#bae6fd', stage: '白矮星 (White Dwarf)', spec: 'DA2 型（藍白色）', temp: '約 25,200 K', mag: '+11.18 等', note: '中低質量恆星演化的最終殘骸，內部已無核融合反應，表面溫度極高但體積僅與地球相當，因此光度非常微弱。' },
+      { id: 's8', name: '🌟 比鄰星 (Proxima Centauri)', cat: 'main', x: 525, y: 282, r: 5, color: '#f87171', stage: '紅矮星 (主序星下端)', spec: 'M5.5Ve 型（紅色）', temp: '約 3,042 K', mag: '+15.60 等', note: '距離太陽最近的恆星（約 4.24 光年），質量僅太陽 12%，核融合極為緩慢，壽命可達數兆年！' }
+    ];
+
+    function renderHRStars(filterCat = 'all') {
+      const group = document.getElementById('hrStarsGroup');
+      group.innerHTML = HR_STARS.filter(s => filterCat === 'all' || s.cat === filterCat).map(s => `
+        <g onclick="selectHRStar('${s.id}')" class="interactive-node">
+          <circle cx="${s.x}" cy="${s.y}" r="${s.r + 5}" fill="${s.color}" fill-opacity="0.22"/>
+          <circle cx="${s.x}" cy="${s.y}" r="${s.r}" fill="${s.color}" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="${s.x}" y="${s.y - s.r - 4}" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">
+            ${s.name.split(' ')[1]}
+          </text>
+        </g>
+      `).join('');
+    }
+
+    function filterHR(cat) {
+      document.querySelectorAll('.hr-filter-btn').forEach(btn => {
+        btn.className = 'hr-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      });
+      event.target.className = 'hr-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white';
+      renderHRStars(cat);
+    }
+
+    function selectHRStar(id) {
+      const s = HR_STARS.find(item => item.id === id);
+      if (!s) return;
+      document.getElementById('hrStarName').textContent = s.name;
+      document.getElementById('hrStarStage').textContent = s.stage;
+      document.getElementById('hrStarSpec').textContent = s.spec;
+      document.getElementById('hrStarTemp').textContent = s.temp;
+      document.getElementById('hrStarMag').textContent = s.mag;
+      document.getElementById('hrStarNote').textContent = s.note;
+    }
+
+    // 【圖解4】聖嬰 / 正常年 / 反聖嬰 動態模擬器
+    function setEnsoState(state) {
+      appState.ensoState = state;
+      ['normal', 'elnino', 'lanina'].forEach(k => {
+        const btn = document.getElementById(`enso-btn-${k}`);
+        btn.className = k === state
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      });
+
+      const warmWater = document.getElementById('ensoWarmWater');
+      const thermo = document.getElementById('ensoThermocline');
+      const windLabel = document.getElementById('ensoWindLabel');
+      const cloud = document.getElementById('ensoWestCloud');
+      const upwell = document.getElementById('ensoUpwelling');
+      const title = document.getElementById('ensoStateTitle');
+      const bullets = document.getElementById('ensoBullets');
+
+      if (state === 'normal') {
+        warmWater.setAttribute('points', '55,160 565,160 565,182 55,245');
+        thermo.setAttribute('y1', '245');
+        thermo.setAttribute('y2', '182');
+        windLabel.textContent = '← 東南信風吹送暖水向西堆積';
+        cloud.setAttribute('transform', 'translate(95, 65)');
+        upwell.setAttribute('opacity', '1');
+        title.textContent = '正常年 (Normal Year)';
+        bullets.innerHTML = `
+          <li>• <strong>信風與表層海流：</strong>赤道東風（信風）穩定將表層暖水吹向西太平洋。</li>
+          <li>• <strong>斜溫層與海面高度：</strong>西岸暖水層厚、海面較高；東岸（秘魯）斜溫層淺、湧升流旺盛，形成世界著名秘魯漁場。</li>
+          <li>• <strong>天氣與氣候：</strong>西太平洋印尼一帶低壓多雨；東太平洋秘魯沿岸高壓乾燥少雨。</li>
+        `;
+      } else if (state === 'elnino') {
+        warmWater.setAttribute('points', '55,160 565,160 565,222 55,215');
+        thermo.setAttribute('y1', '215');
+        thermo.setAttribute('y2', '222');
+        windLabel.textContent = '⚠ 赤道信風減弱，暖水向東回流';
+        cloud.setAttribute('transform', 'translate(460, 65)');
+        upwell.setAttribute('opacity', '0.18');
+        title.textContent = '🔥 聖嬰年 (El Niño)';
+        bullets.innerHTML = `
+          <li>• <strong>信風異常減弱：</strong>赤道東風減弱（甚至出現西風異常），西太平洋暖水向東太平洋回流堆積。</li>
+          <li>• <strong>東太平洋劇變：</strong>秘魯外海海溫異常升高、斜溫層變深、<strong>湧升流受阻（漁獲銳減）</strong>，低壓對流帶東移造成秘魯沿岸豪雨水災。</li>
+          <li>• <strong>西太平洋乾旱：</strong>印尼、澳洲一帶轉為高壓下沉氣流，發生嚴重乾旱與森林大火；臺灣易出現暖冬。</li>
+        `;
+      } else {
+        warmWater.setAttribute('points', '55,160 565,160 565,168 55,268');
+        thermo.setAttribute('y1', '268');
+        thermo.setAttribute('y2', '168');
+        windLabel.textContent = '💨 東南信風異常增強，暖水強烈西堆';
+        cloud.setAttribute('transform', 'translate(85, 60)');
+        upwell.setAttribute('opacity', '1');
+        title.textContent = '❄️ 反聖嬰年 (La Niña)';
+        bullets.innerHTML = `
+          <li>• <strong>信風異常增強：</strong>赤道東風比正常年更強勁，把更多表層暖水推向西太平洋。</li>
+          <li>• <strong>斜溫層傾斜更劇烈：</strong>東太平洋秘魯外海海溫異常偏低、湧升流更旺盛、氣候極度乾旱。</li>
+          <li>• <strong>西太平洋洪澇：</strong>印尼、澳洲對流更旺盛、暴雨成災；夏季西太平洋颱風生成位置偏西，臺灣夏季受影響機率增加、冬季偏冷。</li>
+        `;
+      }
+    }
+
+    // 【圖解5】焚風效應與絕熱升降計算器
+    function calcFoehn() {
+      const H_m = Number(document.getElementById('foehnHInput').value);
+      const T0 = Number(document.getElementById('foehnT0Input').value);
+      let LCL_m = Number(document.getElementById('foehnLclInput').value);
+      if (LCL_m >= H_m) {
+        LCL_m = H_m - 500;
+        document.getElementById('foehnLclInput').value = LCL_m;
+      }
+
+      const H_km = H_m / 1000;
+      const LCL_km = LCL_m / 1000;
+      const wetRise_km = H_km - LCL_km;
+
+      const T_lcl = T0 - 10 * LCL_km;
+      const T_top = T_lcl - 6 * wetRise_km;
+      const T_end = T_top + 10 * H_km;
+
+      document.getElementById('foehnHText').textContent = `${H_m} m (${H_km.toFixed(1)} km)`;
+      document.getElementById('foehnT0Text').textContent = `${T0} °C`;
+      document.getElementById('foehnLclText').textContent = `${LCL_m} m (${LCL_km.toFixed(1)} km)`;
+
+      document.getElementById('foehnTStartSvg').textContent = `起點: ${T0.toFixed(1)}°C`;
+      document.getElementById('foehnTLclSvg').textContent = `LCL: ${T_lcl.toFixed(1)}°C`;
+      document.getElementById('foehnTTopSvg').textContent = `山頂: ${T_top.toFixed(1)}°C`;
+      document.getElementById('foehnTEndSvg').textContent = `焚風: ${T_end.toFixed(1)}°C`;
+      document.getElementById('foehnLclLabel').textContent = `凝結高度 LCL: ${LCL_m}m`;
+
+      document.getElementById('foehnStep1').innerHTML = `① 未飽和乾絕熱爬升 (0→${LCL_km.toFixed(1)}km)：${T0} - 10×${LCL_km.toFixed(1)} = <strong>${T_lcl.toFixed(1)}°C</strong>`;
+      document.getElementById('foehnStep2').innerHTML = `② 飽和濕絕熱爬升 (${LCL_km.toFixed(1)}→${H_km.toFixed(1)}km)：${T_lcl.toFixed(1)} - 6×${wetRise_km.toFixed(1)} = <strong>${T_top.toFixed(1)}°C</strong>`;
+      document.getElementById('foehnStep3').innerHTML = `③ 背風面乾絕熱下沉 (${H_km.toFixed(1)}→0km)：${T_top.toFixed(1)} + 10×${H_km.toFixed(1)} = <strong class="text-orange-600 dark:text-orange-400 text-sm">${T_end.toFixed(1)}°C</strong>（比迎風面增溫 ${(T_end - T0).toFixed(1)}°C！）`;
+    }
+
+    // 【圖解6】板塊邊界與臺灣碰撞剖面互動切換
+    function setPlateMode(mode) {
+      appState.plateMode = mode;
+      ['taiwan', 'divergent', 'subduction'].forEach(k => {
+        const btn = document.getElementById(`plate-btn-${k}`);
+        btn.className = k === mode
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      });
+
+      const svg = document.getElementById('plateSvg');
+      const title = document.getElementById('plateTitle');
+      const bullets = document.getElementById('plateBullets');
+
+      if (mode === 'taiwan') {
+        svg.innerHTML = `
+          <rect x="20" y="135" width="560" height="145" fill="#451a03" rx="6"/>
+          <!-- 歐亞板塊 (西側) -->
+          <polygon points="30,135 230,135 265,75 310,135 320,195 30,195" fill="#d97706"/>
+          <text x="140" y="168" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">歐亞板塊 (大陸地殼)</text>
+          <text x="265" y="65" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">中央山脈 (變質岩)</text>
+
+          <!-- 菲律賓海板塊 (東側) -->
+          <polygon points="315,135 365,98 400,135 570,135 570,185 325,185" fill="#0284c7"/>
+          <text x="465" y="165" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">菲律賓海板塊</text>
+          <text x="375" y="88" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">海岸山脈 (火山島弧)</text>
+
+          <!-- 花東縱谷縫合線 -->
+          <line x1="312" y1="125" x2="328" y2="215" stroke="#f43f5e" stroke-width="3.5" stroke-dasharray="5 3"/>
+          <text x="312" y="114" fill="#fda4af" font-size="11" font-weight="bold" text-anchor="middle">花東縱谷(縫合線)</text>
+
+          <!-- 擠壓箭頭 -->
+          <text x="120" y="118" fill="#fcd34d" font-size="14" font-weight="bold">擠壓方向 →</text>
+          <text x="480" y="118" fill="#38bdf8" font-size="14" font-weight="bold">← NW方向推擠</text>
+        `;
+        title.textContent = '🇹🇼 臺灣東西向板塊構造剖面（花東縱谷）';
+        bullets.innerHTML = `
+          <li>• <strong>板塊縫合線：</strong><strong>花東縱谷</strong>為歐亞板塊與菲律賓海板塊的陸上交界線（聚合型邊界）。</li>
+          <li>• <strong>地形對應：</strong>西側為歐亞板塊受擠壓隆起的<strong>中央山脈</strong>（變質岩為主）；東側為菲律賓海板塊上的<strong>海岸山脈</strong>（火山島弧岩層）。</li>
+          <li>• <strong>隱沒方向反轉（學測必考）：</strong>臺灣東北外海（琉球海溝）是菲律賓海板塊向北隱沒；臺灣南方（馬尼拉海溝）則是歐亞板塊向東隱沒！</li>
+        `;
+      } else if (mode === 'divergent') {
+        svg.innerHTML = `
+          <rect x="20" y="70" width="560" height="75" fill="#0c4a6e" rx="4"/>
+          <rect x="20" y="145" width="560" height="135" fill="#7f1d1d" rx="6"/>
+          <!-- 兩側海洋岩石圈 -->
+          <polygon points="30,145 275,115 292,135 292,180 30,180" fill="#334155"/>
+          <polygon points="570,145 325,115 308,135 308,180 570,180" fill="#334155"/>
+          <!-- 中洋脊岩漿上湧 -->
+          <polygon points="292,265 308,265 305,132 295,132" fill="#f97316"/>
+          <text x="300" y="102" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">中洋脊與中央裂谷 (玄武岩質岩漿)</text>
+          <text x="160" y="166" fill="#e2e8f0" font-size="12" font-weight="bold" text-anchor="middle">← 向左拉張 (正斷層)</text>
+          <text x="440" y="166" fill="#e2e8f0" font-size="12" font-weight="bold" text-anchor="middle">向右拉張 (正斷層) →</text>
+          <circle cx="300" cy="148" r="5" fill="#ef4444" stroke="#fff"/>
+          <text x="300" y="205" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">僅有淺源地震 (<70km)｜新海洋地殼生成處</text>
+        `;
+        title.textContent = '🌋 張裂型板塊邊界（中洋脊與裂谷）';
+        bullets.innerHTML = `
+          <li>• <strong>地質作用：</strong>地函熱對流上升處，軟流圈減壓熔融產生基性（玄武岩質）岩漿湧出冷卻，形成<strong>最年輕的海洋地殼</strong>。</li>
+          <li>• <strong>海洋地殼年齡規律：</strong>距離中洋脊越遠，海洋地殼年齡越老、沉積物越厚。</li>
+          <li>• <strong>斷層與地震：</strong>主要受張力作用形成「正斷層」，因岩石圈較薄，僅發生「淺源地震」。</li>
+        `;
+      } else {
+        svg.innerHTML = `
+          <rect x="20" y="75" width="330" height="65" fill="#0c4a6e"/>
+          <rect x="20" y="140" width="560" height="140" fill="#451a03" rx="6"/>
+          <!-- 海洋板塊隱沒 -->
+          <polygon points="30,140 280,140 430,275 385,275 260,170 30,170" fill="#0284c7"/>
+          <!-- 大陸板塊與火山弧 -->
+          <polygon points="285,140 365,140 390,90 415,140 570,140 570,190 315,190" fill="#d97706"/>
+          <!-- 岩漿房與火山 -->
+          <polygon points="382,190 398,190 390,90" fill="#ef4444"/>
+          <text x="275" y="130" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">海溝 (Trench)</text>
+          <text x="415" y="82" fill="#fde047" font-size="12" font-weight="bold" text-anchor="start">陸緣火山弧 (安山岩質)</text>
+          <!-- 班氏帶震源 -->
+          <circle cx="290" cy="155" r="4" fill="#fde047"/>
+          <circle cx="335" cy="195" r="4" fill="#fb923c"/>
+          <circle cx="385" cy="240" r="4" fill="#ef4444"/>
+          <text x="260" y="235" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="end">班氏帶：淺→中→深源地震皆有</text>
+        `;
+        title.textContent = '⛰️ 聚合型板塊邊界（海陸隱沒帶）';
+        bullets.innerHTML = `
+          <li>• <strong>隱沒機制：</strong>密度較大的海洋板塊隱沒至密度較小的大陸板塊之下，交界處形成深邃的<strong>海溝</strong>（如馬里亞納海溝）。</li>
+          <li>• <strong>火山作用：</strong>隱沒板塊帶入水分降低地函熔點，產生中性（安山岩質）岩漿噴發形成「火山島弧」或「陸緣弧」。</li>
+          <li>• <strong>震源深度規律：</strong>沿隱沒帶（班氏帶）由海溝向大陸一側，震源深度呈現「淺 → 中 → 深源地震」依序變深！</li>
+        `;
+      }
+    }
+
+    // 【圖解7】放射性半衰期衰變模擬器
+    function updateHalfLife(nVal) {
+      const n = Number(nVal);
+      document.getElementById('hlNDisplay').textContent = n.toFixed(1);
+
+      const parentFrac = Math.pow(0.5, n);
+      const daughterFrac = 1 - parentFrac;
+
+      document.getElementById('hlParentPct').textContent = `${(parentFrac * 100).toFixed(2)}%`;
+      document.getElementById('hlDaughterPct').textContent = `${(daughterFrac * 100).toFixed(2)}%`;
+
+      const x = 65 + (n / 5) * 500;
+      const py = 245 - parentFrac * 220;
+      const dy = 245 - daughterFrac * 220;
+
+      document.getElementById('hlCursorLine').setAttribute('x1', x);
+      document.getElementById('hlCursorLine').setAttribute('x2', x);
+      document.getElementById('hlParentDot').setAttribute('cx', x);
+      document.getElementById('hlParentDot').setAttribute('cy', py);
+      document.getElementById('hlDaughterDot').setAttribute('cx', x);
+      document.getElementById('hlDaughterDot').setAttribute('cy', dy);
+
+      if (n === 0) {
+        document.getElementById('hlRatioText').textContent = '1 : 0 (全為母元素)';
+      } else {
+        const denom = Math.pow(2, n) - 1;
+        document.getElementById('hlRatioText').textContent = Number.isInteger(denom) ? `1 : ${denom}` : `1 : ${denom.toFixed(2)}`;
+      }
+      document.getElementById('hlAgeText').textContent = `${Math.round(n * 5730).toLocaleString()} 年`;
+    }
+
+    // =========================================================================
+    // 9. 學測素養模擬題庫與弱點診斷系統 (18題)
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quizListContainer');
+      const filter = appState.quizFilter;
+
+      const filtered = QUIZ_DATA.filter(q => {
+        if (filter === 'all') return true;
+        if (filter === 'wrong') {
+          const userAns = appState.quizAnswers[q.id];
+          return userAns !== undefined && userAns !== q.answer;
+        }
+        return q.unit === filter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800">
+            <div class="text-3xl mb-2">🎉</div>
+            <div class="font-bold text-slate-800 dark:text-slate-100">目前沒有符合此篩選條件的題目！</div>
+            <p class="text-xs text-slate-500 mt-1">若您正在檢視錯題回顧，代表目前尚未有答錯的題目。</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = filtered.map((q, idx) => {
+          const userAns = appState.quizAnswers[q.id];
+          const isAnswered = userAns !== undefined;
+          const isCorrect = userAns === q.answer;
+
+          const optionsHtml = q.options.map((opt, optIdx) => {
+            let btnClass = 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-sky-500 text-slate-800 dark:text-slate-200';
+            if (isAnswered) {
+              if (optIdx === q.answer) {
+                btnClass = 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+              } else if (optIdx === userAns && userAns !== q.answer) {
+                btnClass = 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-900 dark:text-rose-200';
+              } else {
+                btnClass = 'bg-slate-50/50 dark:bg-slate-800/30 border-slate-200/50 dark:border-slate-800 text-slate-400';
+              }
+            }
+            return `
+              <button onclick="answerQuiz('${q.id}', ${optIdx})"
+                class="w-full text-left p-3.5 rounded-2xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${btnClass}">
+                <span class="flex-1 leading-relaxed">${opt}</span>
+                ${isAnswered && optIdx === q.answer ? '<span class="shrink-0 text-emerald-600 dark:text-emerald-400 font-black">✓ 正解</span>' : ''}
+                ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="shrink-0 text-rose-600 dark:text-rose-400 font-black">✕ 你的選擇</span>' : ''}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div data-searchable="true" class="quiz-card bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">
+                  第 ${QUIZ_DATA.indexOf(q) + 1} 題｜${q.unitName}
+                </span>
+                ${isAnswered ? `
+                  <span class="text-xs font-black ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                    ${isCorrect ? '🎯 答對了！' : '💡 觀念待加強'}
+                  </span>
+                ` : ''}
+              </div>
+              <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed mb-4">
+                ${q.question}
+              </p>
+              <div class="space-y-2.5">
+                ${optionsHtml}
+              </div>
+              ${isAnswered ? `
+                <div class="mt-4 p-4 rounded-2xl bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  <div class="font-black text-sky-800 dark:text-sky-300 mb-1">📖 學測詳解剖析：</div>
+                  ${q.explanation}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      updateQuizStats();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      localStorage.setItem('gsat_es_quiz', JSON.stringify(appState.quizAnswers));
+      renderQuiz();
+    }
+
+    function filterQuiz(filterKey) {
+      appState.quizFilter = filterKey;
+      document.querySelectorAll('.quiz-filter-btn').forEach(btn => {
+        const active = btn.dataset.quizFilter === filterKey;
+        if (active) {
+          btn.className = 'quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white';
+        } else if (btn.dataset.quizFilter === 'wrong') {
+          btn.className = 'quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+        } else {
+          btn.className = 'quiz-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        }
+      });
+      renderQuiz();
+    }
+
+    function updateQuizStats() {
+      const answeredIds = Object.keys(appState.quizAnswers);
+      const total = QUIZ_DATA.length;
+      let correctTotal = 0;
+
+      QUIZ_DATA.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.answer) correctTotal++;
+      });
+
+      document.getElementById('quizAnsweredStat').textContent = `${answeredIds.length} / ${total}`;
+      document.getElementById('quizAccuracyStat').textContent = answeredIds.length
+        ? `${Math.round((correctTotal / answeredIds.length) * 100)} %`
+        : '-- %';
+
+      // 六大單元答對率弱點分析格
+      const weakGrid = document.getElementById('quizWeaknessGrid');
+      weakGrid.innerHTML = UNITS_DATA.map(u => {
+        const uQs = QUIZ_DATA.filter(q => q.unit === u.id);
+        const uAnswered = uQs.filter(q => appState.quizAnswers[q.id] !== undefined);
+        const uCorrect = uQs.filter(q => appState.quizAnswers[q.id] === q.answer);
+        const rate = uAnswered.length ? Math.round((uCorrect.length / uAnswered.length) * 100) : null;
+
+        let statusColor = 'text-slate-400';
+        if (rate !== null) {
+          statusColor = rate >= 80 ? 'text-emerald-600 dark:text-emerald-400' : rate >= 50 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400';
+        }
+
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate">${u.icon} ${u.code}</div>
+            <div class="text-sm font-black font-mono mt-0.5 ${statusColor}">
+              ${rate !== null ? `${rate}% (${uCorrect.length}/${uAnswered.length})` : '尚未作答'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetQuiz() {
+      appState.quizAnswers = {};
+      localStorage.removeItem('gsat_es_quiz');
+      renderQuiz();
+      showToast('已清除測驗紀錄，可重新練習！');
+    }
+
+    // =========================================================================
+    // 10. 全域即時搜尋引擎 (跨知識點、比較表格與題庫)
+    // =========================================================================
+    const searchInput = document.getElementById('globalSearchInput');
+    searchInput.addEventListener('input', function () {
+      const kw = this.value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const banner = document.getElementById('searchBanner');
+
+      if (!kw) {
+        clearSearch();
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      banner.classList.remove('hidden');
+      document.getElementById('searchKeywordDisplay').textContent = this.value.trim();
+
+      // 展開所有區塊以便跨區檢視搜尋命中項
+      document.querySelectorAll('.main-section').forEach(sec => sec.classList.remove('hidden'));
+      document.querySelectorAll('.unit-block').forEach(b => b.classList.remove('hidden'));
+
+      let matchCount = 0;
+      document.querySelectorAll('[data-searchable="true"]').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(kw)) {
+          card.classList.remove('hidden');
+          matchCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      // 若某單元內所有知識點都被過濾掉，則隱藏該單元外框
+      document.querySelectorAll('.unit-block').forEach(unitBlock => {
+        const visibleTopics = unitBlock.querySelectorAll('.topic-card:not(.hidden)');
+        unitBlock.classList.toggle('hidden', visibleTopics.length === 0);
+      });
+
+      document.getElementById('searchCountDisplay').textContent = matchCount;
+    });
+
+    function clearSearch() {
+      searchInput.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('searchBanner').classList.add('hidden');
+      document.querySelectorAll('[data-searchable="true"]').forEach(el => el.classList.remove('hidden'));
+      document.querySelectorAll('.unit-block').forEach(b => b.classList.remove('hidden'));
+      filterUnit(appState.unitFilter);
+      filterComparisons(appState.compFilter);
+      switchMainTab(appState.activeTab);
+    }
+
+    // =========================================================================
+    // 11. 頁面啟動初始化
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderKnowledge();
+      renderUnitSidebars();
+      renderComparisons();
+      renderQuiz();
+
+      // 初始化 7 組互動科學圖解
+      drawEarthZones();
+      updateEarthSeismic(650);
+      renderHRStars('all');
+      setEnsoState('normal');
+      calcFoehn();
+      setPlateMode('taiwan');
+      updateHalfLife(1);
+    });
+  </script>
+</body>
+</html>
