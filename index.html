@@ -69,8 +69,19 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   transition: background 0.2s, color 0.2s;
+  /* 禁止全站文字反白、拖曳選取與行動裝置長按彈出選單 */
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
 }
 button, input, select { font-family: inherit; color: inherit; }
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
 button { cursor: pointer; border: none; background: none; }
 
 /* Scrollbar */
@@ -265,24 +276,24 @@ body.mode-quick .mini-win.deep-only { display: none; }
   background: var(--surface);
 }
 .mw-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.mw-dots { display: inline-flex; gap: 4px; flex-shrink: 0; }
-.mw-dots span { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.mw-dots {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  padding: 6px 8px; margin: -6px -4px -6px -6px; border-radius: 8px;
+  cursor: pointer; transition: background 0.15s, transform 0.15s;
+}
+.mw-dots:hover { background: var(--surface-3); transform: scale(1.06); }
+.mw-dots:active { transform: scale(0.95); }
+.mw-dots span { width: 9px; height: 9px; border-radius: 50%; display: block; transition: transform 0.15s; }
 .mw-dots .d1 { background: #ef4444; }
 .mw-dots .d2 { background: #f59e0b; }
 .mw-dots .d3 { background: #10b981; }
-
-.mw-badge {
-  font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 7px;
-  white-space: nowrap;
-}
-.mw-badge.core { background: var(--primary-soft); color: var(--primary); }
-.mw-badge.mech { background: var(--indigo-soft); color: var(--indigo); }
-.mw-badge.form { background: var(--purple-soft); color: var(--purple); }
-.mw-badge.trap { background: var(--rose-soft); color: var(--rose); }
-.mw-badge.tw { background: var(--emerald-soft); color: var(--emerald); }
-
-.mw-zoom-btn {
-  font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 7px;
+/* 小視窗簡化（僅保留標題）狀態樣式 */
+.mini-win.simplified .mw-dots { background: var(--primary-soft); }
+.mini-win.simplified .mw-dots span { transform: scale(0.88); }
+.mini-win.simplified .mw-colon,
+.mini-win.simplified .mw-desc { display: none; }
+.mini-win.simplified .mw-item { padding: 7px 10px; align-items: center; }
+.mini-win.simplified .mw-idx { margin-top: 0; }
   background: var(--surface-2); border: 1px solid var(--border-soft); color: var(--text-2);
   white-space: nowrap; transition: 0.15s; flex-shrink: 0;
 }
@@ -1211,7 +1222,8 @@ let state = {
   simId: 0,
   search: '',
   mastered: {},       // { 'u1-1': true }
-  quizAns: {}         // { 'q1': 1 }
+  quizAns: {},        // { 'q1': 1 }
+  simplifiedWins: {}  // { 'u1-1-0': true } 記錄已簡化為純標題的小視窗
 };
 
 function loadState() {
@@ -1419,11 +1431,13 @@ function renderKnowledge() {
               <div class="mw-grid">
                 ${t.windows.map((w, wi) => {
                   const meta = WIN_META[w.type];
+                  const winKey = `${t.id}-${wi}`;
+                  const isSimp = !!state.simplifiedWins[winKey];
                   return `
-                    <div class="mini-win ${meta.deepOnly ? 'deep-only' : ''}">
+                    <div id="mw-${winKey}" class="mini-win ${meta.deepOnly ? 'deep-only' : ''} ${isSimp ? 'simplified' : ''}">
                       <div class="mw-bar">
                         <div class="mw-bar-left">
-                          <div class="mw-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+                          <button type="button" class="mw-dots" onclick="toggleWinSimplify('${winKey}')" title="點擊切換簡化標題／完整內容" aria-label="切換簡化標題模式"><span class="d1"></span><span class="d2"></span><span class="d3"></span></button>
                           <span class="mw-badge ${w.type}">${meta.label}</span>
                         </div>
                         <button class="mw-zoom-btn" onclick="zoomWindow('${t.id}',${wi})">🔍 放大檢視</button>
@@ -1432,7 +1446,7 @@ function renderKnowledge() {
                         ${w.items.map((it, idx) => `
                           <div class="mw-item ${meta.itemCls}">
                             <span class="mw-idx">${idx + 1}</span>
-                            <div class="mw-text"><strong>${it[0]}：</strong>${it[1]}</div>
+                            <div class="mw-text"><strong>${it[0]}</strong><span class="mw-colon">：</span><span class="mw-desc">${it[1]}</span></div>
                           </div>
                         `).join('')}
                       </div>
@@ -1447,6 +1461,13 @@ function renderKnowledge() {
     `;
   });
   root.innerHTML = html || `<div class="topic-card" style="text-align:center;color:var(--text-3);">找不到符合「${state.search}」的知識內容，請嘗試其他關鍵字。</div>`;
+}
+
+// 點擊小視窗左上角三點，切換「僅顯示標題」與「完整內文」
+function toggleWinSimplify(winKey) {
+  state.simplifiedWins[winKey] = !state.simplifiedWins[winKey];
+  const el = document.getElementById('mw-' + winKey);
+  if (el) el.classList.toggle('simplified', !!state.simplifiedWins[winKey]);
 }
 
 function zoomWindow(topicId, winIdx) {
@@ -2650,6 +2671,13 @@ function renderQuiz() {
 // ============================================================================
 document.getElementById('searchInput').addEventListener('input', e => handleSearch(e.target.value));
 document.getElementById('mobileSearchInput').addEventListener('input', e => handleSearch(e.target.value));
+
+// 全站防護：禁止文字拖曳反白、長按選單與複製（搜尋輸入框與滑桿除外）
+['selectstart', 'copy', 'cut', 'contextmenu', 'dragstart'].forEach(evtName => {
+  document.addEventListener(evtName, e => {
+    if (!e.target.closest('input, textarea')) e.preventDefault();
+  });
+});
 
 window.addEventListener('DOMContentLoaded', () => {
   loadState();
