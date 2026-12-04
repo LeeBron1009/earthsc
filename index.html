@@ -45,17 +45,17 @@ html.dark {
   --border: #334155;
   --border-soft: #1e293b;
   --primary: #38bdf8;
-  --primary-soft: rgba(56, 189, 248, 0.15);
+  --primary-soft: rgba(56, 189, 248, 0.16);
   --indigo: #818cf8;
-  --indigo-soft: rgba(129, 140, 248, 0.16);
+  --indigo-soft: rgba(129, 140, 248, 0.18);
   --emerald: #34d399;
-  --emerald-soft: rgba(52, 211, 153, 0.15);
+  --emerald-soft: rgba(52, 211, 153, 0.16);
   --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.15);
+  --amber-soft: rgba(251, 191, 36, 0.16);
   --rose: #fb7185;
-  --rose-soft: rgba(251, 113, 133, 0.15);
+  --rose-soft: rgba(251, 113, 133, 0.16);
   --purple: #c084fc;
-  --purple-soft: rgba(192, 132, 252, 0.15);
+  --purple-soft: rgba(192, 132, 252, 0.16);
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
 }
@@ -272,7 +272,7 @@ body.mode-quick .mini-win.deep-only { display: none; }
 
 .mw-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 8px 12px; border-bottom: 1px solid var(--border-soft);
+  padding: 9px 12px; border-bottom: 1px solid var(--border-soft);
   background: var(--surface);
 }
 .mw-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -287,6 +287,7 @@ body.mode-quick .mini-win.deep-only { display: none; }
 .mw-dots .d1 { background: #ef4444; }
 .mw-dots .d2 { background: #f59e0b; }
 .mw-dots .d3 { background: #10b981; }
+
 /* 小視窗簡化（僅保留標題）狀態樣式 */
 .mini-win.simplified .mw-dots { background: var(--primary-soft); }
 .mini-win.simplified .mw-dots span { transform: scale(0.88); }
@@ -294,8 +295,24 @@ body.mode-quick .mini-win.deep-only { display: none; }
 .mini-win.simplified .mw-desc { display: none; }
 .mini-win.simplified .mw-item { padding: 7px 10px; align-items: center; }
 .mini-win.simplified .mw-idx { margin-top: 0; }
+
+/* 小視窗分類圓角膠囊徽章 & 放大檢視按鈕 */
+.mw-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 800;
+  white-space: nowrap; letter-spacing: 0.02em; line-height: 1.25;
+}
+.mw-badge.core { background: var(--primary-soft); color: var(--primary); }
+.mw-badge.mech { background: var(--indigo-soft); color: var(--indigo); }
+.mw-badge.form { background: var(--purple-soft); color: var(--purple); }
+.mw-badge.trap { background: var(--rose-soft); color: var(--rose); }
+.mw-badge.tw   { background: var(--emerald-soft); color: var(--emerald); }
+
+.mw-zoom-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 9px; font-size: 12px; font-weight: 700;
   background: var(--surface-2); border: 1px solid var(--border-soft); color: var(--text-2);
-  white-space: nowrap; transition: 0.15s; flex-shrink: 0;
+  white-space: nowrap; transition: 0.15s; flex-shrink: 0; line-height: 1.25;
 }
 .mw-zoom-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
@@ -416,7 +433,7 @@ body.mode-quick .mini-win.deep-only { display: none; }
 .comp-table tr:last-child td { border-bottom: none; }
 
 /* =========================================================
-   MODULE 4: 24 QUIZ & WEAKNESS DIAGNOSTICS
+   MODULE 4: 60-QUESTION PRACTICE CENTER (3 ZONES)
    ========================================================= */
 .diag-card {
   background: var(--surface); border: 1px solid var(--border-soft);
@@ -442,6 +459,68 @@ body.mode-quick .mini-win.deep-only { display: none; }
 .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
 .quiz-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); font-weight: 800; }
 .quiz-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+.quiz-opt.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 800; }
+
+.q-subtabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  background: var(--surface); border: 1px solid var(--border-soft);
+  border-radius: 14px; padding: 6px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.q-subtab {
+  padding: 9px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
+  color: var(--text-2); transition: 0.18s; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.q-subtab:hover { background: var(--surface-2); }
+.q-subtab.active { background: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(2,132,199,0.28); }
+.q-subtab small { font-size: 10.5px; font-weight: 600; opacity: 0.85; }
+
+.passage-card {
+  background: var(--surface); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 16px; margin-bottom: 18px; box-shadow: var(--shadow);
+}
+.passage-box {
+  background: var(--surface-2); border-left: 4px solid var(--indigo);
+  border-radius: 10px; padding: 12px 14px; margin: 10px 0 14px;
+  font-size: 13.5px; line-height: 1.7; color: var(--text-2);
+}
+.subq-block {
+  border-top: 1px dashed var(--border); padding-top: 14px; margin-top: 14px;
+}
+.diff-tag {
+  font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px;
+  background: var(--surface-2); border: 1px solid var(--border-soft); color: var(--text-3);
+}
+.diff-tag.adv { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+.mock-hero {
+  background: linear-gradient(135deg, #0f172a, #1d4ed8);
+  color: #fff; border-radius: var(--radius); padding: 22px 18px; margin-bottom: 16px;
+}
+.mock-topbar {
+  position: sticky; top: 64px; z-index: 20;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.mock-timer {
+  font-size: 16px; font-weight: 900; color: var(--rose);
+  background: var(--rose-soft); padding: 4px 12px; border-radius: 99px;
+}
+.mock-nav-grid {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; width: 100%;
+}
+.mock-dot {
+  width: 30px; height: 30px; border-radius: 8px; font-size: 12px; font-weight: 800;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.mock-dot.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+.mock-dot.res-ok { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.mock-dot.res-bad { background: var(--rose); color: #fff; border-color: var(--rose); }
+.mock-score-box {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0;
+}
 
 /* Mobile Drawer & Bottom Nav */
 .drawer-overlay {
@@ -480,6 +559,8 @@ body.mode-quick .mini-win.deep-only { display: none; }
   .mw-grid { grid-template-columns: repeat(2, 1fr); }
   .diag-bars { grid-template-columns: repeat(3, 1fr); }
   .sim-grid { grid-template-columns: 7fr 5fr; }
+  .q-subtab { flex-direction: row; justify-content: center; gap: 6px; font-size: 13.5px; }
+  .mock-score-box { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 1024px) {
   .desktop-subnav { display: block; }
@@ -533,12 +614,12 @@ body.mode-quick .mini-win.deep-only { display: none; }
         <button class="nav-tab active" data-tab="knowledge" onclick="switchTab('knowledge')">📚 知識全覽 (18講)</button>
         <button class="nav-tab" data-tab="simulators" onclick="switchTab('simulators')">📊 互動模擬器 (12組)</button>
         <button class="nav-tab" data-tab="comparisons" onclick="switchTab('comparisons')">⚖️ 易混淆比較 (18組)</button>
-        <button class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">✍️ 學測題庫 (24題)</button>
+        <button class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">✍️ 實戰題庫 (60題)</button>
       </nav>
       <div class="progress-inline">
         <span>精熟進度</span>
         <div class="pbar"><div id="deskPbar" class="pbar-fill"></div></div>
-        <span id="deskPtext">0/18</span>
+        <span id="deskPtext">0/18 (0%)</span>
       </div>
     </div>
   </div>
@@ -553,7 +634,7 @@ body.mode-quick .mini-win.deep-only { display: none; }
   </div>
   <div style="padding:12px;border-bottom:1px solid var(--border-soft);background:var(--surface-2);">
     <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px;">
-      <span>全冊精熟進度</span><span id="mobPtext">0/18</span>
+      <span>全冊精熟進度</span><span id="mobPtext">0/18 (0%)</span>
     </div>
     <div class="pbar" style="width:100%;"><div id="mobPbar" class="pbar-fill"></div></div>
   </div>
@@ -566,7 +647,7 @@ body.mode-quick .mini-win.deep-only { display: none; }
 <!-- MAIN CONTAINER -->
 <main class="container">
   <div id="modeBanner" class="status-banner">
-    <span id="modeBannerText">📖 深度詳讀版：完整顯示核心必背、機制解析、關鍵公式、學測陷阱與臺灣實例小視窗</span>
+    <span id="modeBannerText">📖 深度詳讀版：完整顯示核心必背、機制解析、關鍵公式、學測陷阱與臺灣實例小視窗（點擊小視窗左上角三色圓點可收合為純標題背誦）</span>
     <button class="btn-pill" onclick="toggleMode()">切換模式</button>
   </div>
 
@@ -606,23 +687,61 @@ body.mode-quick .mini-win.deep-only { display: none; }
     <div id="compRoot"></div>
   </section>
 
-  <!-- MODULE 4: 24 QUIZ -->
+  <!-- MODULE 4: 60-QUESTION PRACTICE CENTER (3 ZONES) -->
   <section id="sec-quiz" class="hidden">
-    <div class="diag-card">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <h2 style="font-size:17px;font-weight:900;">✍️ 學測素養模擬題庫與六大單元弱點診斷</h2>
-          <p style="font-size:12px;color:var(--text-3);">點選選項即刻批改，並以獨立列點小視窗解析正解與干擾項錯因</p>
+    <div class="q-subtabs" role="tablist">
+      <button id="qsub-drill" class="q-subtab active" onclick="switchQuizSubtab('drill')">
+        <span>🎯 單元刷題庫</span><small>48 題單選＋弱點診斷</small>
+      </button>
+      <button id="qsub-sets" class="q-subtab" onclick="switchQuizSubtab('sets')">
+        <span>📑 素養題組＆多選</span><small>3 情境題組＋3 多選</small>
+      </button>
+      <button id="qsub-mock" class="q-subtab" onclick="switchQuizSubtab('mock')">
+        <span>⏱️ 限時模擬考</span><small>15 題隨機抽考計時</small>
+      </button>
+    </div>
+
+    <!-- Zone 1: 48 Unit Drill + Diagnostics -->
+    <div id="qzone-drill">
+      <div class="diag-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:900;">🎯 學測六大單元刷題庫與弱點診斷 (48題)</h2>
+            <p style="font-size:12px;color:var(--text-3);">每單元精選 8 題（含基礎必考與進階素養），點選選項即刻批改並呈現列點詳解小視窗</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span id="quizSummaryBadge" class="mw-badge core" style="font-size:13px;padding:5px 10px;">已答 0/48｜正確率 --%</span>
+            <button class="btn-pill" onclick="resetQuiz()">重置刷題紀錄</button>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <span id="quizSummaryBadge" class="mw-badge core" style="font-size:13px;padding:5px 10px;">已答 0/24｜正確率 --%</span>
-          <button class="btn-pill" onclick="resetQuiz()">重置題庫</button>
+        <div id="diagBars" class="diag-bars"></div>
+      </div>
+      <div id="quizChips" class="chip-row"></div>
+      <div id="quizDiffChips" class="chip-row" style="margin-top:-6px;"></div>
+      <div id="quizRoot"></div>
+    </div>
+
+    <!-- Zone 2: Reading Passage Sets + Multi-select -->
+    <div id="qzone-sets" class="hidden">
+      <div class="diag-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:900;">📑 學測素養閱讀題組 ＆ 五選多挑戰區 (12題)</h2>
+            <p style="font-size:12px;color:var(--text-3);">完整還原 108 課綱學測自然科高分關鍵：情境長文閱讀題組（9題）與跨單元多選題（3題）</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span id="setsSummaryBadge" class="mw-badge mech" style="font-size:13px;padding:5px 10px;">已完成 0/12</span>
+            <button class="btn-pill" onclick="resetSetsAndMulti()">重置本區作答</button>
+          </div>
         </div>
       </div>
-      <div id="diagBars" class="diag-bars"></div>
+      <div id="setsRoot"></div>
     </div>
-    <div id="quizChips" class="chip-row"></div>
-    <div id="quizRoot"></div>
+
+    <!-- Zone 3: Timed Mock Exam -->
+    <div id="qzone-mock" class="hidden">
+      <div id="mockRoot"></div>
+    </div>
   </section>
 </main>
 
@@ -648,7 +767,6 @@ body.mode-quick .mini-win.deep-only { display: none; }
 <script>
 // ============================================================================
 // 1. DATA: 6 UNITS × 3 SUBTOPICS = 18 SUBTOPICS (Mini-Window Data-Driven)
-// types: core(📌 核心必背), mech(⚙️ 機制解析), form(📐 關鍵公式), trap(⚠️ 學測陷阱), tw(🇹🇼 臺灣實例)
 // ============================================================================
 const WIN_META = {
   core: { label: '📌 核心必背', deepOnly: false, itemCls: '' },
@@ -1125,105 +1243,307 @@ const COMPARISONS = [
 ];
 
 // ============================================================================
-// 3. DATA: 24 GSAT LITERACY QUIZ QUESTIONS (4 per Unit)
+// 3. DATA: 48 UNIT SINGLE-CHOICE + 3 READING SETS (9) + 3 MULTI-SELECT = 60 QUESTIONS
 // ============================================================================
 const QUIZ = [
-  // U1
-  { id:'q1', u:'u1', q:'測得某花岡岩脈中 U-235(半衰期7億年)與子核 Pb-207 原子個數比為 1:7，且該岩脈切穿含三葉蟲化石的頁岩。下列推論何者正確？',
+  // U1 (8題: q1-q4 + q25-q28)
+  { id:'q1', u:'u1', diff:'adv', q:'測得某花岡岩脈中 U-235(半衰期7億年)與子核 Pb-207 原子個數比為 1:7，且該岩脈切穿含三葉蟲化石的頁岩。下列推論何者正確？',
     opts:['A. 岩脈年齡21億年，且頁岩比岩脈年輕','B. 岩脈年齡21億年，但與三葉蟲生存在古生代的年代矛盾','C. 岩脈年齡49億年，代表前寒武紀岩漿活動','D. 岩脈年齡14億年，頁岩形成於中生代'], ans:1,
     exp:['母子比1:7代表母核剩 1/8=(1/2)³，歷經3個半衰期＝21億年。','截切定律指出被切的頁岩應更老(>21億年)，但三葉蟲生於古生代(5.4~2.5億年前)，年代明顯矛盾，故選B。']},
-  { id:'q2', u:'u1', q:'關於地球大氣演化與「帶狀鐵礦層(BIF)」的關係，下列敘述何者正確？',
+  { id:'q2', u:'u1', diff:'basic', q:'關於地球大氣演化與「帶狀鐵礦層(BIF)」的關係，下列敘述何者正確？',
     opts:['A. 原始大氣的氫氦經光合作用轉化為帶狀鐵礦','B. 藍綠菌初期產生的氧氣先氧化海水二價鐵形成帶狀鐵礦，之後大氣氧氣才大幅累積','C. 現代大氣中二氧化碳是含量第三高的氣體','D. 臭氧層在冥古宙即已形成並阻擋紫外線'], ans:1,
     exp:['藍綠菌初期產氧全數消耗於氧化海水 Fe²⁺ 沉澱為帶狀鐵礦，約24億年前大氣氧氣才快速累積(B正確)。','現代大氣第三高氣體是氬氣(Ar 0.93%)，非CO₂(C錯)。']},
-  { id:'q3', u:'u1', q:'未倒轉地層由下而上為：甲層(三葉蟲)、乙層(菊石)、丙層(玄武岩熔岩流)、丁層(貨幣蟲)。則丙層火山噴發最可能發生於何時？',
+  { id:'q3', u:'u1', diff:'basic', q:'未倒轉地層由下而上為：甲層(三葉蟲)、乙層(菊石)、丙層(玄武岩熔岩流)、丁層(貨幣蟲)。則丙層火山噴發最可能發生於何時？',
     opts:['A. 前寒武紀與古生代之間','B. 古生代與中生代之間','C. 中生代與新生代之間','D. 新生代第四紀冰期之後'], ans:2,
     exp:['依疊置定律由下而上愈年輕：甲(古生代)→乙(中生代)→丙(熔岩流)→丁(新生代)。','丙層夾於中生代與新生代之間，故選C。']},
-  { id:'q4', u:'u1', q:'關於地球史上五次生物大滅絕，下列敘述何者正確？',
+  { id:'q4', u:'u1', diff:'basic', q:'關於地球史上五次生物大滅絕，下列敘述何者正確？',
     opts:['A. 白堊紀末大滅絕是地球史上物種滅絕比例最高的一次','B. 二疊紀末大滅絕主因西伯利亞超級火山噴發，造成逾90%海洋物種滅絕','C. 恐龍滅絕後，鳥類與哺乳類才首次在新生代演化出現','D. 全球白堊紀末黏土層富含鐵元素，證實火山噴發假說'], ans:1,
     exp:['規模最大的是古生代末「二疊紀末」大滅絕(B正確，A錯)。','鳥類與早期哺乳類在中生代即已出現(C錯)；白堊紀末黏土層富含的是外太空「銥(Ir)」元素(D錯)。']},
-  // U2
-  { id:'q5', u:'u2', q:'已知天狼星視星等 -1.5、絕對星等 +1.4；織女星視星等 0.0、絕對星等 +0.6。僅由數據判斷下列何者正確？',
+  { id:'q25', u:'u1', diff:'basic', q:'地球早期形成「核、函、殼」同心圓分層構造的「熔融分異作用」，其主要物理機制為何？',
+    opts:['A. 太陽風將較輕的鐵鎳吹至外層，較重的矽酸鹽留在地心','B. 早期地球呈高溫熔融態，密度較大的鐵鎳受重力下沉成地核，較輕矽酸鹽上浮成地函與地殼','C. 海洋形成後將鐵鎳溶解並搬運至地底深處沉澱','D. 板塊隱沒作用將所有海洋地殼直接壓縮成地核'], ans:1,
+    exp:['早期地球因微行星撞擊熱、放射性衰變與重力收縮處於熔融岩漿海狀態。','高密度金屬鐵、鎳下沉聚集為地核，低密度矽酸鹽礦物上浮冷卻成地函與地殼(B正確)。']},
+  { id:'q26', u:'u1', diff:'adv', q:'地質學家想測定某頁岩層中剛發現的新物種化石的絕對年代，卻不直接對頁岩中的石英砂粒做放射性定年，而去尋找夾在頁岩上下層之間的「火山灰層」。原因為何？',
+    opts:['A. 頁岩完全不含任何放射性元素','B. 沉積岩碎屑來自不同古老母岩，測得的是「母岩結晶年齡」而非沉積時間；火山灰噴發冷卻時間即與沉積同時','C. 火山灰層只含碳-14，精確度遠高於鈾-238','D. 石英砂粒會隨埋藏溫度升高而改變半衰期'], ans:1,
+    exp:['沉積岩由各地風化搬運來的碎屑混合而成，直接定年只會測出原本母岩的年齡，無法代表沉積年代。','火山灰在噴發後迅速沉降並與當時地層同時埋藏，對其鋯石定年即可精準界定上下頁岩年代(B正確)。']},
+  { id:'q27', u:'u1', diff:'basic', q:'考古隊在臺南遺址挖掘出一塊古代木炭，測得其碳-14(半衰期5730年)含量僅剩現代活體植物的 25%。此外，學界能否用碳-14測定中生代恐龍骨骼年齡？',
+    opts:['A. 木炭約 11,460 年前；可以測恐龍骨骼','B. 木炭約 11,460 年前；不能測恐龍骨骼，因超過約 5 萬年後剩餘碳-14過少無法精準偵測','C. 木炭約 22,920 年前；不能測恐龍骨骼','D. 木炭約 5,730 年前；可藉由加熱延長半衰期來測恐龍'], ans:1,
+    exp:['剩餘 25% = 1/4 = (1/2)²，經過 2 個半衰期 = 5730 × 2 = 11,460 年。','碳-14半衰期僅5730年，超過約5萬年含量低於儀器偵測極限，且恐龍化石已礦化，無法用碳-14定年(B正確)。']},
+  { id:'q28', u:'u1', diff:'adv', q:'關於臺灣本島的地質歷史與代表化石，下列敘述何者正確？',
+    opts:['A. 臺灣本島出露最古老的岩層為前寒武紀的玄武岩','B. 臺南左鎮發現更新世猛獁象與犀牛化石，證實冰河期海平面下降時臺灣海峽曾形成陸橋','C. 臺灣本島地層中蘊藏豐富的中生代大型恐龍化石','D. 臺灣造山運動早在古生代二疊紀即已全部結束'], ans:1,
+    exp:['臺灣本島最老岩層是古生代晚期二疊紀「大南澳片岩」，無前寒武紀岩層也尚未發現恐龍化石(A、C錯)。','末次冰期海平面下降約120m，古生物由歐亞大陸經陸橋遷徙至臺灣，留下左鎮化石群(B正確)。']},
+
+  // U2 (8題: q5-q8 + q29-q32)
+  { id:'q5', u:'u2', diff:'adv', q:'已知天狼星視星等 -1.5、絕對星等 +1.4；織女星視星等 0.0、絕對星等 +0.6。僅由數據判斷下列何者正確？',
     opts:['A. 織女星真實光度較強，且兩者距地球皆小於10秒差距','B. 天狼星真實光度較強，且距離大於10秒差距','C. 在地球看織女星比天狼星亮','D. 兩者表面溫度必完全相同'], ans:0,
     exp:['真實光度看絕對星等M(越小越亮)：織女星(+0.6)亮於天狼星(+1.4)。','兩者皆滿足 m - M < 0，代表距離皆小於 10 pc(32.6光年)，故選A。']},
-  { id:'q6', u:'u2', q:'在嘉義(23.5°N)夏至正午立竿測影，並於當晚觀測北極星，下列紀錄何者最合理？',
+  { id:'q6', u:'u2', diff:'basic', q:'在嘉義(23.5°N)夏至正午立竿測影，並於當晚觀測北極星，下列紀錄何者最合理？',
     opts:['A. 正午幾乎無影，北極星仰角約66.5°','B. 正午幾乎無影，北極星仰角約23.5°','C. 正午影長最長，北極星位於天頂','D. 太陽正東升正西落，晝夜等長'], ans:1,
     exp:['夏至太陽直射23.5°N，嘉義正午太陽仰角90°故幾乎無影。','北半球北極星仰角等於當地地理緯度23.5°，故選B。']},
-  { id:'q7', u:'u2', q:'在赫羅圖上比較右上方的紅超巨星(參宿四)與左下方的白矮星(天狼星B)，何者正確？',
+  { id:'q7', u:'u2', diff:'basic', q:'在赫羅圖上比較右上方的紅超巨星(參宿四)與左下方的白矮星(天狼星B)，何者正確？',
     opts:['A. 參宿四表面溫度較高但體積較小','B. 天狼星B表面溫度較高且總光度遠大於參宿四','C. 參宿四表面溫度較低，但因半徑極大故總光度遠大於天狼星B','D. 兩者皆正處於核心氫融合的主序星階段'], ans:2,
     exp:['赫羅圖左熱右冷、上亮下暗。參宿四偏紅低溫但體積龐大，總光度極高；白矮星高溫但僅地球大小故極暗(C正確)。']},
-  { id:'q8', u:'u2', q:'哈伯觀測遙遠星系發現光譜普遍紅移且退行速度與距離成正比(v = H₀d)。此發現最主要支持下列何者？',
+  { id:'q8', u:'u2', diff:'basic', q:'哈伯觀測遙遠星系發現光譜普遍紅移且退行速度與距離成正比(v = H₀d)。此發現最主要支持下列何者？',
     opts:['A. 銀河系是宇宙幾何中心','B. 宇宙星系間的空間本身正在均勻膨脹，支持大霹靂理論','C. 遙遠星系恆星溫度皆偏低呈紅色','D. 仙女座星系也必定呈現紅移'], ans:1,
     exp:['哈伯定律證實宇宙空間本身均勻膨脹(無中心點)，是大霹靂三大證據之一(B正確)。','鄰近的仙女座星系受局部重力吸引呈藍移(D錯)。']},
-  // U3
-  { id:'q9', u:'u3', q:'震波探測顯示深度 2900~5150 km 間 S波完全消失、P波波速驟降，此現象直接證實什麼？',
+  { id:'q29', u:'u2', diff:'basic', q:'天文學家耗資將「韋伯太空望遠鏡(JWST，主打紅外線)」與「錢卓拉 X 射線望遠鏡」送入太空，而大型「無線電波望遠鏡」卻建在地球表面，主要原因為何？',
+    opts:['A. 無線電波太重無法用火箭載上太空','B. 地球大氣僅對可見光與無線電波幾乎透明(大氣視窗)，多數紅外線與全部 X 射線會被大氣水氣、CO₂與高層大氣吸收','C. 太空中的可見光強度太弱無法觀測','D. X 射線只存在於地球大氣層內部'], ans:1,
+    exp:['地球大氣存在「光學視窗(可見光)」與「無線電波視窗」，此二波段可在地面觀測。','X射線、伽瑪射線、紫外線及大部分紅外線會被地球大氣強烈吸收，必須發射太空望遠鏡至大氣層外觀測(B正確)。']},
+  { id:'q30', u:'u2', diff:'adv', q:'夜空中甲星視星等為 -1 等，乙星視星等為 +4 等，丙星視星等為 +9 等。關於三者在地球上所見「視亮度」的倍數關係，何者正確？',
+    opts:['A. 甲星比乙星亮 5 倍，乙星比丙星亮 5 倍','B. 甲星比乙星亮 100 倍，甲星比丙星亮 10,000 倍','C. 丙星比甲星亮 100 倍','D. 甲星比丙星亮 200 倍'], ans:1,
+    exp:['星等每差 5 等，亮度相差 100 倍（數值越小越亮）。','甲(-1)與乙(+4)差5等 ⟹ 亮100倍；甲(-1)與丙(+9)差10等 ⟹ 亮 100 × 100 = 10,000 倍(B正確)。']},
+  { id:'q31', u:'u2', diff:'adv', q:'在主序帶上，甲星光譜型為 B 型(質量約太陽 10 倍)，乙星為 G 型(太陽)，丙星為 M 型紅矮星(質量約太陽 0.2 倍)。三者在主序帶停留的「壽命」由長到短排序為何？',
+    opts:['A. 甲 > 乙 > 丙','B. 丙 > 乙 > 甲','C. 乙 > 甲 > 丙','D. 三者皆為 100 億年'], ans:1,
+    exp:['主序星質量越大，核心壓力與溫度越高，核融合速率呈幾何級數暴增，雖然燃料多但消耗極快，壽命反而最短！','故壽命由長到短為：低質量紅矮星(丙) > 太陽(乙) > 大質量藍白星(甲)，選B。']},
+  { id:'q32', u:'u2', diff:'basic', q:'小明生日在 8 月 10 日(獅子座)，他在生日當天深夜來到合歡山觀星，能否在夜空中看見獅子座？又地球四季變化的主因為何？',
+    opts:['A. 看得見獅子座高掛天頂；四季主因日地距離遠近','B. 看不見獅子座(與太陽同方向白天升落)；四季主因地軸傾斜23.5°公轉改變太陽直射緯度','C. 看不見獅子座；四季主因太陽黑子11年週期','D. 看得見獅子座；四季主因地球自轉速率改變'], ans:1,
+    exp:['生日星座是指當天「太陽在背景星空所處的黃道星座」，故與太陽同升同落，生日當天夜晚完全看不見。','四季變換源於地軸傾斜23.5°且指向不變繞日公轉(B正確)。']},
+
+  // U3 (8題: q9-q12 + q33-q36)
+  { id:'q9', u:'u3', diff:'basic', q:'震波探測顯示深度 2900~5150 km 間 S波完全消失、P波波速驟降，此現象直接證實什麼？',
     opts:['A. 軟流圈為完全液態岩漿海','B. 地球外核為液態鐵鎳合金，內核受高壓維持固態','C. 莫氏不連續面具有劇烈密度跳躍','D. 海洋地殼主要由花岡岩構成'], ans:1,
     exp:['S波僅能通過固體，2900km(古騰堡面)S波消失、5150km(雷曼面)重現，證實外核液態、內核固態(B正確)。']},
-  { id:'q10', u:'u3', q:'關於臺灣三段板塊互動與地質分區，下列敘述何者正確？',
+  { id:'q10', u:'u3', diff:'basic', q:'關於臺灣三段板塊互動與地質分區，下列敘述何者正確？',
     opts:['A. 花東縱谷是歐亞板塊與太平洋板塊的縫合線','B. 海岸山脈屬菲律賓海板塊，中央山脈屬歐亞板塊','C. 臺灣東北方為歐亞板塊向北隱沒至菲律賓海板塊下','D. 臺灣南方為菲律賓海板塊向東隱沒至歐亞板塊下'], ans:1,
     exp:['臺灣由歐亞與「菲律賓海板塊」互動形成(A錯)；海岸山脈屬菲律賓海板塊，中央山脈屬歐亞板塊(B正確)。','東北方是菲向北隱入歐，南方是歐向東隱入菲(C、D皆寫反)。']},
-  { id:'q11', u:'u3', q:'花蓮外海發生規模7.2強震，距震央150公里的臺北盆地局部震度達5弱，比更近的堅硬岩盤區震度還高，主因為何？',
+  { id:'q11', u:'u3', diff:'basic', q:'花蓮外海發生規模7.2強震，距震央150公里的臺北盆地局部震度達5弱，比更近的堅硬岩盤區震度還高，主因為何？',
     opts:['A. 臺北市測得的地震規模較大','B. 臺北盆地鬆軟厚層沖積層產生「場址效應(盆地效應)」放大震波','C. 地震波能量會隨傳播距離自動增加','D. 只有P波能抵達臺北盆地'], ans:1,
     exp:['一次地震僅有一個規模(A錯)；鬆軟沖積盆地會降低波速並放大震波振幅、延長搖晃時間(場址效應，B正確)。']},
-  { id:'q12', u:'u3', q:'關於三大岩類與地質災害，下列配對何者完全正確？',
+  { id:'q12', u:'u3', diff:'basic', q:'關於三大岩類與地質災害，下列配對何者完全正確？',
     opts:['A. 太魯閣大理岩：沉積岩；土壤液化需低地下水位','B. 澎湖玄武岩：火成岩；土壤液化需疏鬆砂土＋高地下水位＋強震','C. 野柳砂岩：變質岩；地層下陷主因海水倒灌','D. 金門花岡岩：變質岩；土石流僅發生於坡度60°以上峭壁'], ans:1,
     exp:['澎湖玄武岩為火山岩(火成岩)，且土壤液化三要素為疏鬆砂土、高地下水位、強震(B正確)。','大理岩為變質岩、野柳砂岩為沉積岩、金門花岡岩為深成火成岩。']},
-  // U4
-  { id:'q13', u:'u4', q:'海平面28°C未飽和空氣塊越過3500m高山，在1000m達飽和成雲降雨。依乾絕熱10°C/km、濕絕熱6°C/km估算，背風面海平面焚風氣溫約為？',
+  { id:'q33', u:'u3', diff:'adv', q:'太平洋夏威夷群島是一條位於板塊內部的火山島鏈，測年顯示最東南端的夏威夷大島有活火山(年齡近0)，往西北方向島嶼年齡依序遞增。據此可推斷太平洋板塊移動方向為何？',
+    opts:['A. 由西北向東南移動','B. 由東南向西北移動','C. 該處位於張裂型中洋脊正上方','D. 熱點本身高速向東南移動而板塊靜止'], ans:1,
+    exp:['熱點(地函熱柱)位置相對固定，最早噴發的老火山島已被板塊載往西北方，最新火山在東南端。','因此太平洋板塊正朝「西北方」移動(B正確)。']},
+  { id:'q34', u:'u3', diff:'adv', q:'某地發生規模 7.0 地震，隔天發生規模 5.0 餘震。關於兩者釋放能量比值與測站記錄到的 S-P 波走時差，何者正確？',
+    opts:['A. 規模7.0能量約為規模5.0的 64 倍；S-P 走時差越大代表測站離震源越近','B. 規模7.0能量約為規模5.0的 1,000 倍；S-P 走時差越大代表測站離震源越遠','C. 規模7.0能量為規模5.0的 100 倍；僅需兩個測站即可唯一決定震央位置','D. 兩者釋放總能量相同，僅震度不同'], ans:1,
+    exp:['規模每差 1.0 能量差約 32 倍，差 2.0 能量差約 32 × 32 ≈ 1,000 倍。','P波快、S波慢，傳播越遠兩者拉開的「S-P 走時差」越大，且至少需三個不同方位測站畫圓交會才能鎖定震央(B正確)。']},
+  { id:'q35', u:'u3', diff:'basic', q:'比較「金門花岡岩」與「澎湖玄武岩」兩種火成岩的礦物顆粒大小與顏色，下列何者正確？',
+    opts:['A. 花岡岩在地表快冷故顆粒細小、色深；玄武岩在地下慢冷故顆粒粗大、色淺','B. 花岡岩屬地下深處慢冷的酸性深成岩(顆粒粗大、色淺)；玄武岩屬地表快冷的基性火山岩(顆粒細小、色深)','C. 兩者皆含明顯層理與貝類化石','D. 兩者皆因高溫高壓變質而產生明顯葉理'], ans:1,
+    exp:['冷卻越慢(深成岩)礦物結晶越粗大；酸性岩(SiO₂多、長石石英為主)色淺，基性岩(鐵鎂礦物多)色深(B正確)。']},
+  { id:'q36', u:'u3', diff:'adv', q:'中央氣象署於 2020 年實施「新制地震震度分級」，將 5 級與 6 級細分為 5弱、5強、6弱、6強，並改採何種物理量作為 5 級以上的分級標準？原因為何？',
+    opts:['A. 改採地震規模，因規模越大搖晃越久','B. 改採「最大地動速度 (PGV)」，因瞬間高頻加速度(PGA)不一定造成建築倒塌，PGV更能真實反映建築破壞程度','C. 改採地溫變化，反映地熱釋放','D. 改採潮汐高度，反映海嘯風險'], ans:1,
+    exp:['舊制全採最大地動加速度(PGA)，常出現短促高頻尖波卻無災情卻報高震度的狀況。','新制在5弱以上改以「最大地動速度(PGV)」分級，與實際結構破壞高度相關(B正確)。']},
+
+  // U4 (8題: q13-q16 + q37-q40)
+  { id:'q13', u:'u4', diff:'adv', q:'海平面28°C未飽和空氣塊越過3500m高山，在1000m達飽和成雲降雨。依乾絕熱10°C/km、濕絕熱6°C/km估算，背風面海平面焚風氣溫約為？',
     opts:['A. 28°C','B. 33°C','C. 38°C','D. 42°C'], ans:2,
     exp:['0→1km乾絕熱：28 - 10 = 18°C；1→3.5km濕絕熱：18 - 6×2.5 = 3°C(山頂)。','背風面3.5→0km全程乾絕熱下沉：3 + 10×3.5 = 38°C，故選C。']},
-  { id:'q14', u:'u4', q:'關於大氣垂直分層與臭氧層，下列敘述何者正確？',
+  { id:'q14', u:'u4', diff:'basic', q:'關於大氣垂直分層與臭氧層，下列敘述何者正確？',
     opts:['A. 平流層因臭氧吸收紫外線，溫度隨高度遞增，且臭氧濃度最高處約在20~30 km','B. 對流層頂高度在兩極最高、赤道最低','C. 中氣層因吸收太陽X射線而成為大氣溫度最高層','D. 出現下冷上熱的逆溫層時，最有利於近地面空氣汙染物向上擴散'], ans:0,
     exp:['平流層20~30km臭氧濃度最高並吸收UV增溫(A正確)。','對流層頂赤道最高(17km)兩極最低(8km)(B錯)；中氣層為最低溫(-90°C)(C錯)；逆溫層會阻礙擴散(D錯)。']},
-  { id:'q15', u:'u4', q:'在北半球地面天氣圖上，某地受強大「低氣壓(氣旋)」中心控制，其水平氣流旋轉方向與中心垂直運動分別為何？',
+  { id:'q15', u:'u4', diff:'basic', q:'在北半球地面天氣圖上，某地受強大「低氣壓(氣旋)」中心控制，其水平氣流旋轉方向與中心垂直運動分別為何？',
     opts:['A. 順時針向外輻散、氣流下沉晴朗','B. 逆時針向內輻合、氣流上升陰雨','C. 順時針向內輻合、氣流上升陰雨','D. 平行等壓線流動、無垂直運動'], ans:1,
     exp:['北半球近地面受摩擦力影響，低氣壓呈「逆時針向內輻合」並伴隨中心氣流上升成雲致雨(B正確)。']},
-  { id:'q16', u:'u4', q:'關於冷鋒與颱風的敘述，下列何者正確？',
+  { id:'q16', u:'u4', diff:'basic', q:'關於冷鋒與颱風的敘述，下列何者正確？',
     opts:['A. 赤道海溫最高，故為全球颱風生成最頻繁的緯度帶','B. 颱風眼內風雨最劇烈且氣壓最高','C. 冷鋒過境後，當地通常氣溫驟降、氣壓回升並轉偏北風','D. 秋颱共伴效應是指颱風與夏季西南季風輻合'], ans:2,
     exp:['冷鋒過境後受冷氣團控制，氣溫驟降、氣壓升高、轉偏北風(C正確)。','赤道科氏力為0無颱風(A錯)；颱風眼氣壓最低且無風雨(B錯)；秋颱共伴是與東北季風輻合(D錯)。']},
-  // U5
-  { id:'q17', u:'u5', q:'全球大洋表層海水鹽度最高的海域通常位於何處？原因為何？',
+  { id:'q37', u:'u4', diff:'adv', q:'清晨至中午期間，某密閉溫室內空氣的「實際水氣含量維持不變」，但氣溫由 20°C 上升至 30°C。此過程中溫室內「相對濕度(RH)」與「露點溫度(Td)」如何變化？',
+    opts:['A. 相對濕度上升、露點溫度上升','B. 相對濕度下降、露點溫度維持不變','C. 相對濕度不變、露點溫度下降','D. 相對濕度與露點溫度皆下降'], ans:1,
+    exp:['實際水氣壓 e 不變 ⟹ 露點溫度 Td 維持不變！','但氣溫升高會使「飽和水氣壓 e_s」大幅上升，故 RH = (e / e_s) × 100% 明顯下降(B正確)。']},
+  { id:'q38', u:'u4', diff:'adv', q:'關於大氣運動中的「科氏力(Coriolis Force)」與高空地轉風，下列敘述何者正確？',
+    opts:['A. 科氏力可使靜止的空氣開始流動並不斷加速','B. 在北半球高空平直等壓線中，氣壓梯度力向北指，則達成地轉平衡時吹「西風」(由西向東吹)','C. 赤道地區因地球自轉線速度最快，故科氏力最大','D. 地面風因有摩擦力，風向會嚴格平行於等壓線'], ans:1,
+    exp:['北半球高空，氣壓梯度力(PGF)向北，空氣運動後受科氏力向右偏90°，最終達成「由西向東吹(西風)」與等壓線平行(B正確)。','科氏力(2mvΩsinφ)在赤道為0且不改變風速大小(A、C錯)；地面風斜穿等壓線(D錯)。']},
+  { id:'q39', u:'u4', diff:'basic', q:'臺灣 5～6 月梅雨季節常出現連日豪雨，其主要天氣系統與降雨成因為何？',
+    opts:['A. 強烈冷鋒快速南下搭配東北季風','B. 北方冷氣團與南方太平洋暖濕氣團勢力相當形成「滯留鋒」，搭配西南氣流輸送大量水氣','C. 副熱帶太平洋高壓籠罩下沉氣流','D. 冬季蒙古大陸高壓南下形成寒潮'], ans:1,
+    exp:['梅雨是春夏交替時冷暖氣團勢力相當在臺灣上空形成東西向「滯留鋒」，若配合南海北上的強勁「西南氣流」常致致災性豪雨(B正確)。']},
+  { id:'q40', u:'u4', diff:'adv', q:'某強烈颱風中心由東向西通過「臺灣北部基隆與彭佳嶼之間的海面」(典型西北颱路徑)。此時臺灣北部地區常發生嚴重災情，原因為何？',
+    opts:['A. 颱風中心直接撞擊中央山脈被完全破壞','B. 颱風逆時針環流在北臺灣引進強勁「西北風」，不受山脈阻擋直灌淡水河口，若逢大潮極易引發海水倒灌與淹水','C. 臺灣北部剛好位於颱風前進方向的左側危險半圓','D. 西北颱會使全臺氣溫驟降至 10°C 以下'], ans:1,
+    exp:['西北颱從北部近海通過，結構未被中央山脈破壞，且逆時針氣流在臺灣北部吹強勁西北風直吹河口，配合暴潮與滿潮易淹水(B正確)。','北半球颱風前進方向「右側」才是風速疊加的危險半圓(C錯)。']},
+
+  // U5 (8題: q17-q20 + q41-q44)
+  { id:'q17', u:'u5', diff:'basic', q:'全球大洋表層海水鹽度最高的海域通常位於何處？原因為何？',
     opts:['A. 赤道海域，因水溫最高','B. 南北緯20°~30°副熱帶海域，因高壓乾燥蒸發量遠大於降水量','C. 兩極海域，因終年低溫','D. 河口近岸區，因陸地帶來大量泥沙'], ans:1,
     exp:['副熱帶高壓帶晴朗少雨、蒸發量遠大於降水量，造成表層鹽度呈「副熱帶雙峰最高」(B正確)。','赤道終年多對流雨稀釋鹽度，故非最高。']},
-  { id:'q18', u:'u5', q:'當海面波浪從深海傳遞進入近岸淺水區並逐漸破碎時，下列哪一組物理量變化完全正確？',
+  { id:'q18', u:'u5', diff:'basic', q:'當海面波浪從深海傳遞進入近岸淺水區並逐漸破碎時，下列哪一組物理量變化完全正確？',
     opts:['A. 波速變快、波長變長、波高變小、週期變短','B. 波速變慢、波長變短、波高變大、週期不變','C. 波速變慢、波長變長、波高變大、週期變長','D. 波速不變、波長變短、波高變大、週期不變'], ans:1,
     exp:['波浪入淺水區受海底摩擦：波速變慢、波長變短、能量集中使波高變大，唯有「週期(T)」維持不變(B正確)。']},
-  { id:'q19', u:'u5', q:'某年太平洋赤道東南信風異常減弱，秘魯外海海溫異常偏高、豪雨成災且鯷魚漁獲驟減。此時最可能發生何種現象？',
+  { id:'q19', u:'u5', diff:'basic', q:'某年太平洋赤道東南信風異常減弱，秘魯外海海溫異常偏高、豪雨成災且鯷魚漁獲驟減。此時最可能發生何種現象？',
     opts:['A. 反聖嬰現象，秘魯湧升流異常增強','B. 聖嬰現象，西太平洋(印尼、澳洲)易發生乾旱與森林大火','C. 正常年沃克環流，斜溫層呈現西淺東深','D. 溫鹽環流完全停擺'], ans:1,
     exp:['東風減弱、暖水東移、秘魯暖雨漁減為典型「聖嬰現象(El Niño)」，此時西太平洋印尼澳洲呈高壓下沉乾旱(B正確)。']},
-  { id:'q20', u:'u5', q:'關於臺灣周邊洋流與潮汐，下列敘述何者正確？',
+  { id:'q20', u:'u5', diff:'basic', q:'關於臺灣周邊洋流與潮汐，下列敘述何者正確？',
     opts:['A. 冬季吹東北季風時，臺灣東部黑潮主軸會反轉向南流','B. 農曆初七、八上弦月時，日地月成直角，會發生潮差最大的「大潮」','C. 每日相鄰兩次滿潮間隔約12小時25分，故每日滿潮時間約延後50分鐘','D. 在海邊遇離岸流時應全力直線向岸邊逆流游回'], ans:2,
     exp:['太陰日24小時50分，半日潮相鄰滿潮間隔12小時25分(C正確)。','黑潮終年向北(A錯)；上下弦為小潮(B錯)；遇離岸流應平行海岸向左右游出(D錯)。']},
-  // U6
-  { id:'q21', u:'u6', q:'古氣候學家同時分析「南極冰芯」與「深海有孔蟲碳酸鈣殼體」的氧同位素比值(δ¹⁸O)。當地球進入寒冷的「冰期」時，兩者的 δ¹⁸O 變化趨勢為何？',
+  { id:'q41', u:'u5', diff:'adv', q:'南美洲西岸的秘魯漁場為全球知名大漁場。依據「艾克曼輸送(Ekman Transport)」原理，南半球東南信風沿海岸向北吹送時，表層海水淨輸送方向為何？',
+    opts:['A. 向風向右側90°(朝陸地堆積)，造成沉降流','B. 向風向左側90°(離岸向西海面輸送)，引發底層冰冷富含營養鹽的海水湧升','C. 與風向完全一致直吹赤道','D. 垂直下沉至4000公尺深海'], ans:1,
+    exp:['南半球科氏力向左偏，艾克曼淨輸送指向風向「左側 90°」。','信風沿南美西岸向北吹，表層海水向左(向西)離岸流走，深層富含營養鹽的冷水上湧補充，孕育龐大漁場(B正確)。']},
+  { id:'q42', u:'u5', diff:'adv', q:'比較「熱帶低緯度」與「極區高緯度」大洋的溫鹽深(CTD)垂直剖面，下列敘述何者正確？',
+    opts:['A. 高緯度海面與深海溫差極大，故斜溫層最明顯','B. 高緯度海面終年接近冰點且結冰時「析鹽增密」，幾乎無斜溫層，表層高密度海水下沉驅動全球溫鹽環流','C. 低緯度海水上下垂直對流交換最為旺盛','D. 海洋深水層(4000m)在赤道水溫約 20°C、兩極約 2°C'], ans:1,
+    exp:['高緯度從表層到深海溫度皆低(約0~2°C)故無明顯斜溫層，且海冰析鹽使密度大增而下沉，成為全球溫鹽輸送帶引擎(B正確)。','全球4000m深海無論緯度皆終年維持約2~4°C(D錯)。']},
+  { id:'q43', u:'u5', diff:'adv', q:'臺灣西岸(如新竹、臺中)的潮差可達 3～4 公尺以上，而東岸(花蓮、臺東)潮差卻常不到 1.5 公尺，最主要原因為何？',
+    opts:['A. 臺灣西岸離月球距離比東岸近得多','B. 臺灣海峽水淺且南北潮波匯聚受地形束縮放大；東岸面臨深邃太平洋無地形聚攏效應','C. 東岸黑潮把潮水全部吸走','D. 西岸海水鹽度比東岸高一倍'], ans:1,
+    exp:['潮差除受天體引潮力外，極度受海岸地形與水深影響。','太平洋潮波由南北兩端繞入狹窄且淺的臺灣海峽後能量匯聚束縮，使中部西岸(臺中、新竹)潮差顯著放大(B正確)。']},
+  { id:'q44', u:'u5', diff:'basic', q:'每年冬至前後，大量烏魚群隨冷水團洄游至臺灣西南海域形成「烏魚汛」。此冷水團最主要是由哪一支季節性洋流所帶入？',
+    opts:['A. 終年向北流的黑潮主軸','B. 冬季受東北季風驅動南下的「中國沿岸流」(低溫、低鹽)','C. 夏季受西南季風驅動北上的南海海流','D. 來自南極的深層底層流'], ans:1,
+    exp:['冬季強烈東北季風推動大陸沿岸低溫、低鹽(受長江等河川稀釋)的「中國沿岸流」沿臺灣海峽西側南下，帶來喜冷水的烏魚群(B正確)。']},
+
+  // U6 (8題: q21-q24 + q45-q48)
+  { id:'q21', u:'u6', diff:'adv', q:'古氣候學家同時分析「南極冰芯」與「深海有孔蟲碳酸鈣殼體」的氧同位素比值(δ¹⁸O)。當地球進入寒冷的「冰期」時，兩者的 δ¹⁸O 變化趨勢為何？',
     opts:['A. 冰芯 δ¹⁸O 偏高，有孔蟲 δ¹⁸O 偏高','B. 冰芯 δ¹⁸O 偏低，有孔蟲 δ¹⁸O 偏高','C. 冰芯 δ¹⁸O 偏高，有孔蟲 δ¹⁸O 偏低','D. 兩者皆維持不變'], ans:1,
     exp:['冰期時大量輕氧(¹⁶O)蒸發降雪並鎖在大陸冰川中，故冰芯 δ¹⁸O 偏低；而重氧(¹⁸O)留在海水中，使深海有孔蟲 δ¹⁸O 偏高(B正確，學測必考大魔王！)。']},
-  { id:'q22', u:'u6', q:'下列哪一項敘述屬於氣候系統中的「正回饋(Positive Feedback)」機制？',
+  { id:'q22', u:'u6', diff:'basic', q:'下列哪一項敘述屬於氣候系統中的「正回饋(Positive Feedback)」機制？',
     opts:['A. 地表溫度升高，依史蒂芬波茲曼定律長波輻射散熱大增而抑制升溫','B. 氣溫升高使極區冰雪融化，地表反照率下降吸收更多陽光，導致氣溫進一步升高','C. 政府推動離岸風電與太陽能以減少碳排','D. 都市廣設透水鋪面與滯洪池以因應強降雨'], ans:1,
     exp:['冰雪反照率回饋會「自我放大」初始升溫變動，屬於典型正回饋(B正確)。','A為負回饋；C為減緩策略；D為調適策略。']},
-  { id:'q23', u:'u6', q:'關於全球暖化造成海平面上升與溫室氣體的敘述，下列何者正確？',
+  { id:'q23', u:'u6', diff:'basic', q:'關於全球暖化造成海平面上升與溫室氣體的敘述，下列何者正確？',
     opts:['A. 漂浮在北極海上的海冰融化是造成海平面上升的最大直接主因','B. 海平面上升主要來自「海水受熱膨脹」與「陸地冰川/冰蓋融水流入海洋」','C. 大氣中含量最多的氮氣(N₂)是貢獻最大的溫室氣體','D. 臭氧層破洞是造成全球暖化的最主要原因'], ans:1,
     exp:['浮冰融化依阿基米德原理不直接升海平面(A錯)；海平面上升主因是海水熱膨脹＋陸地冰川融水(B正確)。','N₂不是溫室氣體(C錯)；臭氧破洞與全球暖化機制不同(D錯)。']},
-  { id:'q24', u:'u6', q:'下列氣候行動中，何者屬於「調適(Adaptation)」而非「減緩(Mitigation)」策略？',
+  { id:'q24', u:'u6', diff:'basic', q:'下列氣候行動中，何者屬於「調適(Adaptation)」而非「減緩(Mitigation)」策略？',
     opts:['A. 發展地熱與離岸風力發電取代燃煤電廠','B. 復育沿海紅樹林與海草床以增加藍碳吸收','C. 培育耐高溫抗旱水稻品種並加高沿海防洪海堤','D. 推動電動車普及與碳捕捉封存技術(CCUS)'], ans:2,
-    exp:['調適(Adaptation)是調整系統以降低災害衝擊、提升韌性(如抗旱作物、防洪海堤，C正確)。','A、B、D皆為減少排放或增加碳匯的「減緩(Mitigation)」策略。']}
+    exp:['調適(Adaptation)是調整系統以降低災害衝擊、提升韌性(如抗旱作物、防洪海堤，C正確)。','A、B、D皆為減少排放或增加碳匯的「減緩(Mitigation)」策略。']},
+  { id:'q45', u:'u6', diff:'basic', q:'關於地球的輻射能量收支與表面「反照率(Albedo)」，下列敘述何者正確？',
+    opts:['A. 深邃海洋表面的反照率遠高於新鮮白雪','B. 若地球完全沒有溫室氣體，地表平均氣溫將由現今 +15°C 驟降至約 -18°C','C. 太陽輻射以長波紅外線為主，地表輻射以短波紫外線為主','D. 地球平均反照率約 70%，只有 30% 陽光被吸收'], ans:1,
+    exp:['自然溫室效應將地表均溫由 -18°C 提升至適居的 +15°C(B正確)。','新雪反照率最高(~0.85)、海洋最低(~0.06)(A錯)；太陽為短波、地表為長波(C錯)；地球平均反照率約 30%(D錯)。']},
+  { id:'q46', u:'u6', diff:'adv', q:'天文學家米蘭科維奇提出地球軌道週期變化是驅動第四紀「冰期與間冰期」數萬年交替的自然主因。下列何者「不屬於」米蘭科維奇循環的三要素？',
+    opts:['A. 地球公轉軌道偏心率(約10萬年週期)','B. 地軸傾斜角度變化 22.1°~24.5°(約4.1萬年週期)','C. 地軸歲差進動(約2.3萬年週期)','D. 太陽黑子數量 11 年週期變化'], ans:3,
+    exp:['米蘭科維奇三要素皆為地球軌道與自轉軸的長期天文幾何變化：偏心率、斜率(傾角)、歲差。','太陽黑子11年週期屬於短期太陽自身活動，非米蘭科維奇循環要素(選D)。']},
+  { id:'q47', u:'u6', diff:'basic', q:'工業革命以來，海洋吸收了約四分之一人類排放的二氧化碳，卻也引發嚴重的「海洋酸化」問題。其化學與生態影響為何？',
+    opts:['A. 海水 pH 值上升成強鹼性，促進珊瑚鈣化','B. 二氧化碳溶於水形成碳酸使海水 pH 值下降，減少碳酸根離子(CO₃²⁻)，阻礙珊瑚礁與貝類形成碳酸鈣骨骼','C. 海洋酸化使海水完全無法溶解氧氣','D. 海洋酸化主要只發生在淡水湖泊'], ans:1,
+    exp:['CO₂ + H₂O → H₂CO₃ 釋放氫離子(H⁺)使海水 pH 值下降(變酸)，H⁺ 與 CO₃²⁻ 結合導致鈣化生物缺乏碳酸根建構骨骼(B正確)。']},
+  { id:'q48', u:'u6', diff:'adv', q:'玉山鹿林山背景站與夏威夷毛納羅亞觀測站的大氣 CO₂ 濃度曲線(基林曲線)，除了長期逐年攀升外，每年還呈現規律的「季節鋸齒狀起伏」。北半球大氣 CO₂ 通常在何時達年度最低點？為何？',
+    opts:['A. 每年 1~2 月冬季，因工廠放寒假停工','B. 每年 9~10 月初秋(歷經整個北半球春夏生長季)，因北半球廣大森林植物光合作用大量吸收 CO₂','C. 每年 4~5 月春季，因海洋結冰吸收 CO₂','D. 鋸齒波動純屬儀器誤差'], ans:1,
+    exp:['北半球陸地與森林面積遠大於南半球。春夏生長季植物旺盛光合作用消耗 CO₂，故至夏末初秋(9~10月)達年度波谷；秋冬落葉腐爛與呼吸作用使濃度回升至春季波峰(B正確)。']}
+];
+
+// 3 READING PASSAGE SETS (3×3 = 9 Questions)
+const READING_SETS = [
+  {
+    id:'set1', u:'u3', title:'題組一｜2024 花蓮強震與臺灣板塊實察（3小題）',
+    passage:'2024年4月3日花蓮近海發生芮氏規模 7.2 淺層強震（震源深度約 15.5 公里），震央位於歐亞板塊與菲律賓海板塊劇烈碰撞帶附近。氣象署強震即時警報於地震發生後十餘秒即送達全臺；觀測顯示花蓮局部震度達 6 強，而遠在百公里外的臺北盆地部分區域震度達 5 弱，高樓搖晃時間明顯長於周邊堅硬山區。',
+    qs:[
+      { id:'s1q1', q:'(1) 強震即時警報(國家級警報)能在破壞性較大的震波抵達臺北前數秒發出預警，主要是利用哪兩種震波的波速差？',
+        opts:['A. 利用傳播最快的 P波偵測定位，搶在破壞力強的 S波與表面波抵達前發送電磁波警報','B. 利用表面波先抵達再通知 P波來襲','C. 利用 S波穿透液態外核折射發出警報','D. 利用聲波傳遞速度大於地震波'], ans:0,
+        exp:['P波最快(約6~7 km/s)但破壞力相對較小；電磁波通訊(光速)遠快於地震波，故測站收到P波即立刻解算並搶在S波與表面波抵達前預警(A正確)。']},
+      { id:'s1q2', q:'(2) 該次地震位於花東縱谷北端附近，下列關於當地斷層應力性質與板塊歸屬的敘述，何者正確？',
+        opts:['A. 受張力作用形成正斷層，海岸山脈屬歐亞板塊','B. 受板塊擠壓壓力形成逆斷層為主，花東縱谷為歐亞板塊與菲律賓海板塊的縫合線','C. 為錯動型邊界，中央山脈屬太平洋板塊','D. 該區為張裂中洋脊，常伴隨玄武岩噴發'], ans:1,
+        exp:['花東縱谷為歐亞與菲律賓海板塊碰撞縫合帶，受強烈水平擠壓力形成逆斷層(常伴隨左移分量)，中央山脈屬歐亞板塊、海岸山脈屬菲律賓海板塊(B正確)。']},
+      { id:'s1q3', q:'(3) 臺北盆地距震央逾百公里，搖晃劇烈程度卻高於距離更近的桃園台地堅硬岩盤，此現象與下列何者最相關？',
+        opts:['A. 地震規模在傳遞至盆地時自動放大','B. 盆地內厚層鬆軟沖積沉積物降低震波速度、放大振幅並產生共振的「場址效應」','C. 臺北盆地正好位於古騰堡不連續面正上方','D. 臺北盆地完全沒有地下水'], ans:1,
+        exp:['鬆軟沖積層會產生「盆地/場址效應」，放大低頻震波並延長搖晃時間，對中高層建築威脅大(B正確)。']}
+    ]
+  },
+  {
+    id:'set2', u:'u5', title:'題組二｜赤道太平洋海溫異常與全球氣候連動（3小題）',
+    passage:'氣象監測中心發現，某年秋冬赤道中東太平洋表層海溫較長期氣候平均值偏高 2.1°C，且赤道東風明顯減弱甚至在西太平洋局部轉為西風。秘魯沿海測站紀錄顯示表層水溫異常偏暖、斜溫層深度由原本 40 公尺驟降至 110 公尺，沿岸出現罕見豪雨，鯷魚捕獲量驟減超過六成；同時間印尼與澳洲東部發生嚴重乾旱與森林野火。',
+    qs:[
+      { id:'s2q1', q:'(1) 依據上述觀測資料，該年赤道太平洋正處於何種海氣交互階段？',
+        opts:['A. 正常年沃克環流','B. 強聖嬰年 (El Niño)','C. 強反聖嬰年 (La Niña)','D. 全球進入小冰期'], ans:1,
+        exp:['東風減弱、東太平洋異常偏暖、斜溫層變深、秘魯豪雨漁減、印尼乾旱，完全符合「強聖嬰現象」(B正確)。']},
+      { id:'s2q2', q:'(2) 該年秘魯外海「鯷魚漁獲驟減」的最直接海洋學機制為何？',
+        opts:['A. 東岸海水鹽度降為零導致魚類死亡','B. 西太平洋暖水向東堆積壓深斜溫層，使秘魯沿岸「湧升流明顯減弱」，底層營養鹽無法補充至表層造成浮游植物銳減','C. 秘魯外海完全結冰阻礙漁船出海','D. 南極溫鹽環流逆轉將魚群帶往北極'], ans:1,
+        exp:['聖嬰年暖水蓋住東岸並壓深斜溫層，湧升流受阻減弱(注意非反向成沉降流)，缺乏營養鹽使基礎生產力崩跌，進而重創漁獲(B正確)。']},
+      { id:'s2q3', q:'(3) 依據長期氣候統計資料，在此類強事件發生的當年冬季與隔年春季，臺灣最可能出現何種氣候異常傾向？',
+        opts:['A. 當年冬季偏暖(暖冬)，隔年春雨偏多','B. 當年冬季極端酷寒，隔年梅雨完全消失','C. 臺灣東部黑潮反轉改向南流','D. 臺灣全年都不會有颱風生成'], ans:0,
+        exp:['長期統計顯示，強聖嬰年透過大氣遙相關影響，臺灣常呈現「暖冬」且隔年「春雨偏多」(A正確)。']}
+    ]
+  },
+  {
+    id:'set3', u:'u6', title:'題組三｜南極冰芯與深海岩芯的古氣候雙軌對比（3小題）',
+    passage:'古氣候研究團隊將「南極東方站冰芯(長度涵蓋40萬年)」與「熱帶深海沉積岩芯有孔蟲化石」的數據並列分析。結果發現在距今約 2 萬年前的「末次冰盛期(LGM)」，全球平均氣溫比現代低約 5~6°C，海平面比現代低約 120 公尺，大氣 CO₂ 濃度降至約 180 ppm，而兩份樣本的氧同位素比值(δ¹⁸O)卻呈現截然相反的極值方向。',
+    qs:[
+      { id:'s3q1', q:'(1) 距今 2 萬年前末次冰盛期時，南極冰芯與深海有孔蟲的 δ¹⁸O 應呈現何種組合？',
+        opts:['A. 南極冰芯 δ¹⁸O 偏低；深海有孔蟲 δ¹⁸O 偏高','B. 南極冰芯 δ¹⁸O 偏高；深海有孔蟲 δ¹⁸O 偏低','C. 兩者皆達到 40 萬年來最高值','D. 兩者皆達到 40 萬年來最低值'], ans:0,
+        exp:['較輕的 H₂¹⁶O 較易蒸發並隨降雪封存在龐大冰蓋中，故冰期冰芯富含輕氧(δ¹⁸O 偏低)，而海水中重氧 ¹⁸O 濃縮使有孔蟲殼體 δ¹⁸O 偏高(A正確)。']},
+      { id:'s3q2', q:'(2) 研究團隊能直接測得 2 萬年前大氣 CO₂ 濃度僅 180 ppm，是透過分析哪一項樣本？',
+        opts:['A. 深海有孔蟲碳酸鈣殼體中的碳原子','B. 南極冰芯冰層中封存的「微小古代氣泡」','C. 樹木年輪寬度換算','D. 火山玄武岩氣孔中的岩漿氣體'], ans:1,
+        exp:['極地降雪壓實成冰時會封存當時的大氣空氣形成微小氣泡，抽氣分析即可「直接」測得古大氣 CO₂ 與 CH₄ 濃度(B正確)。']},
+      { id:'s3q3', q:'(3) 2 萬年前海平面比現代低約 120 公尺，對當時的臺灣與臺灣海峽造成何種最顯著的地理與生態影響？',
+        opts:['A. 臺灣本島完全被海水淹沒','B. 平均水深僅約 60 公尺的臺灣海峽大面積露出海面成為陸橋，華南古生物(如猛獁象、犀牛)得以遷徙來臺','C. 臺灣高山因過於溫暖完全沒有冰河遺跡','D. 黑潮直接貫穿中央山脈'], ans:1,
+        exp:['臺灣海峽平均水深僅約60公尺，海平面下降120公尺使海峽成陸橋，同時雪山圈谷與玉山也發育出冰河地形(B正確)。']}
+    ]
+  }
+];
+
+// 3 GSAT MULTI-SELECT QUESTIONS (應選 2 或 3 項)
+const MULTI_QUIZ = [
+  {
+    id:'m1', u:'u2', need:3,
+    q:'【學測多選・應選3項】關於天文觀測、恆星性質與宇宙學，下列敘述哪些正確？',
+    opts:[
+      'A. 恆星表面顏色由表面溫度決定，藍色恆星表面溫度高於紅色恆星',
+      'B. 若某恆星視星等 m 大於絕對星等 M (m > M)，代表它與地球的距離大於 10 秒差距',
+      'C. 地球大氣層對可見光與 X 射線皆幾乎完全透明，兩者均適合在地面架設望遠鏡觀測',
+      'D. 宇宙微波背景輻射(約 2.7K)與遙遠星系普遍紅移，皆為支持大霹靂理論的關鍵證據',
+      'E. 太陽質量龐大，未來演化末期將會發生超新星爆炸並塌縮成黑洞'
+    ],
+    ans:[0, 1, 3],
+    exp:[
+      'A 正確：依維恩位移定律，高溫恆星輻射峰值偏向短波藍光，低溫偏向紅光(O→M)。',
+      'B 正確：m > M 表示實際看起來比放在 10 pc 處更暗，故距離 > 10 pc(32.6光年)。',
+      'C 錯誤：X 射線會被地球高層大氣完全吸收，大氣視窗是「可見光」與「無線電波」。',
+      'D 正確：星系紅移、2.7K 宇宙微波背景輻射(CMB)與輕元素氫氦比例為大霹靂三大證據。',
+      'E 錯誤：太陽屬中低質量恆星，末期演化為紅巨星 → 行星狀星雲 ＋ 白矮星，不會超新星爆炸。'
+    ]
+  },
+  {
+    id:'m2', u:'u4', need:2,
+    q:'【學測多選・應選2項】關於大氣與海洋的交互現象及臺灣環境特性，下列敘述哪些正確？',
+    opts:[
+      'A. 未飽和空氣塊上升時，因氣壓降低體積膨脹對外作功而冷卻，乾絕熱遞減率約 10°C/km',
+      'B. 北半球高氣壓中心近地面氣流呈逆時針向內輻合，中心氣流上升常造成豪雨',
+      'C. 農曆初一(朔)與十五(望)時，日地月連成一直線，太陽與月球引潮力疊加形成大潮',
+      'D. 冬季東北季風盛行期間，臺灣東部外海的黑潮主軸會反轉改向南流',
+      'E. 颱風眼內因強烈上升氣流而風雨最為劇烈，氣壓亦為整個颱風最高處'
+    ],
+    ans:[0, 2],
+    exp:[
+      'A 正確：絕熱冷卻源於氣壓降低導致膨脹作功消耗內能，未飽和為 10°C/km，飽和因釋放潛熱減緩為約 6°C/km。',
+      'B 錯誤：北半球高壓為「順時針向外輻散、中心下沉晴朗」；低壓才是逆時針輻合上升陰雨。',
+      'C 正確：朔望日地月成直線為大潮，上下弦成直角為小潮。',
+      'D 錯誤：黑潮主軸終年穩定「向北流」，冬季不會反轉。',
+      'E 錯誤：颱風眼氣壓最低、微弱下沉且無風雨；眼牆才是風雨最劇烈處。'
+    ]
+  },
+  {
+    id:'m3', u:'u6', need:3,
+    q:'【學測多選・應選3項】關於地球歷史演化與全球氣候變遷，下列敘述哪些正確？',
+    opts:[
+      'A. 早期藍綠菌行光合作用釋放的氧氣，初期先將海水中的二價鐵氧化沉澱形成帶狀鐵礦(BIF)',
+      'B. 北極漂浮海冰大量融化雖不直接抬升海平面，但會降低地表反照率引發暖化正回饋',
+      'C. 永凍土融解後釋出大量甲烷與二氧化碳進一步加劇暖化，屬於氣候系統中的負回饋',
+      'D. 建造沿海防洪海堤、推廣都市海綿透水鋪面與培育抗旱作物，皆屬於氣候變遷「調適(Adaptation)」策略',
+      'E. 現代大氣中二氧化碳(CO₂)體積比例約 0.93%，位居大氣組成第三位'
+    ],
+    ans:[0, 1, 3],
+    exp:[
+      'A 正確：海水鐵離子消耗殆盡後，約 24 億年前大氣氧氣才快速上升(大氧化事件)。',
+      'B 正確：浮冰融化依阿基米德原理不直接抬升海平面，但深色海面吸熱引發強烈冰雪反照率正回饋。',
+      'C 錯誤：自我放大升溫變動屬於「正回饋」，非負回饋。',
+      'D 正確：調適重在防災與提升韌性；減少碳排或增加碳匯才是「減緩」。',
+      'E 錯誤：占 0.93% 位居第三的是惰性氣體「氬氣(Ar)」，CO₂ 僅約 0.042%。'
+    ]
+  }
 ];
 
 // ============================================================================
 // 4. STATE & LOCALSTORAGE
 // ============================================================================
-const LS_KEY = 'gsat_es_ultimate_v1';
+const LS_KEY = 'gsat_es_ultimate_v2';
 let state = {
   tab: 'knowledge',
   mode: 'deep',       // 'quick' | 'deep'
   theme: 'light',     // 'light' | 'dark'
   unitFilter: 'all',
   compFilter: 'all',
+  quizSubtab: 'drill', // 'drill' | 'sets' | 'mock'
   quizFilter: 'all',
+  quizDiff: 'all',     // 'all' | 'basic' | 'adv' | 'todo'
   simId: 0,
   search: '',
   mastered: {},       // { 'u1-1': true }
   quizAns: {},        // { 'q1': 1 }
-  simplifiedWins: {}  // { 'u1-1-0': true } 記錄已簡化為純標題的小視窗
+  setAns: {},         // { 's1q1': 0 }
+  multiDraft: {},     // { 'm1': [0,1] }
+  multiAns: {},       // { 'm1': [0,1,3] } submitted
+  simplifiedWins: {}  // { 'u1-1-0': true }
+};
+
+let mockState = {
+  active: false,
+  submitted: false,
+  questions: [],
+  answers: {},
+  secondsLeft: 900,
+  totalSeconds: 900,
+  timerId: null
 };
 
 function loadState() {
@@ -1233,13 +1553,16 @@ function loadState() {
     if (saved.theme) state.theme = saved.theme;
     if (saved.mastered) state.mastered = saved.mastered;
     if (saved.quizAns) state.quizAns = saved.quizAns;
+    if (saved.setAns) state.setAns = saved.setAns;
+    if (saved.multiAns) state.multiAns = saved.multiAns;
   } catch (e) {}
 }
 function saveState() {
   try {
     localStorage.setItem(LS_KEY, JSON.stringify({
       mode: state.mode, theme: state.theme,
-      mastered: state.mastered, quizAns: state.quizAns
+      mastered: state.mastered, quizAns: state.quizAns,
+      setAns: state.setAns, multiAns: state.multiAns
     }));
   } catch (e) {}
 }
@@ -1266,7 +1589,7 @@ function setMode(m) {
   banner.classList.toggle('quick-theme', m === 'quick');
   document.getElementById('modeBannerText').textContent = m === 'quick'
     ? '⚡ 快速複習版：僅精簡呈現「📌 核心必背、📐 關鍵公式、⚠️ 學測陷阱」小視窗，適合考前極速掃描！'
-    : '📖 深度詳讀版：完整展開所有「⚙️ 機制解析」與「🇹🇼 臺灣實例」小視窗，徹底打通觀念！';
+    : '📖 深度詳讀版：完整展開所有「⚙️ 機制解析」與「🇹🇼 臺灣實例」小視窗（點擊小視窗左上角三色圓點可收合為純標題背誦）';
   saveState();
 }
 function toggleMode() { setMode(state.mode === 'quick' ? 'deep' : 'quick'); }
@@ -1326,6 +1649,7 @@ function handleSearch(val) {
   renderKnowledge();
   renderComparisons();
   renderQuiz();
+  renderSetsAndMulti();
 }
 function clearSearch() { handleSearch(''); }
 
@@ -1463,7 +1787,6 @@ function renderKnowledge() {
   root.innerHTML = html || `<div class="topic-card" style="text-align:center;color:var(--text-3);">找不到符合「${state.search}」的知識內容，請嘗試其他關鍵字。</div>`;
 }
 
-// 點擊小視窗左上角三點，切換「僅顯示標題」與「完整內文」
 function toggleWinSimplify(winKey) {
   state.simplifiedWins[winKey] = !state.simplifiedWins[winKey];
   const el = document.getElementById('mw-' + winKey);
@@ -2258,38 +2581,39 @@ function updSim8(lat) {
       note:'低緯度日照強烈使表層水溫極高、密度低，與深層冰冷海水形成顯著的永久斜溫層，營養鹽不易補充上來。'
     },
     mid: {
-      t:'夏季~20°C / 冬季~12°C', th:'具明顯季節性變化', d:'中等', mix:'冬季冷卻對流增強',
-      tPts:'350,35 350,72 200,135 135,205 120,255',
-      dPts:'220,35 220,72 375,135 430,205 445,255',
-      sPts:'345,35 340,85 280,145 290,210 295,255',
-      zone:'<rect x="60" y="72" width="440" height="65" fill="#f59e0b" opacity="0.14"/><text x="495" y="108" fill="#fde047" font-size="11" text-anchor="end" font-weight="bold">季節性斜溫層 (夏明顯、冬減弱)</text>',
-      note:'中緯度夏季日照強形成季節性斜溫層；冬季氣溫下降與強風攪拌使混合層加深，上下交換較低緯度佳。'
+      t:'夏季~20°C / 冬季~12°C', th:'具明顯季節性變化', d:'中等 (隨季節升降)', mix:'冬季冷卻對流增強',
+      tPts:'340,35 340,70 185,130 135,200 120,255',
+      dPts:'220,35 220,70 385,130 430,200 445,255',
+      sPts:'360,35 350,75 290,130 285,200 295,255',
+      zone:'<rect x="60" y="70" width="440" height="65" fill="#38bdf8" opacity="0.14"/><text x="495" y="105" fill="#7dd3fc" font-size="11" text-anchor="end" font-weight="bold">季節性斜溫層 (夏強冬弱)</text>',
+      note:'中緯度(如副熱帶海域)表層蒸發大、鹽度最高；夏季斜溫層明顯，冬季冷卻與強風攪拌使混合層加深。'
     },
     high: {
-      t:'約 -1 ~ 2 °C', th:'幾乎「無」斜溫層！', d:'最高 (低溫+結冰析鹽)', mix:'極佳 (驅動深層溫鹽環流)',
-      tPts:'110,35 115,90 122,160 120,255',
-      dPts:'438,35 442,90 444,160 446,255',
-      sPts:'230,35 270,95 290,175 295,255',
-      zone:'<text x="495" y="105" fill="#7dd3fc" font-size="11.5" text-anchor="end" font-weight="bold">表層至深層皆冰冷高密，無明顯斜溫層！</text>',
-      note:'高緯度海面終年接近冰點且結冰時析鹽增密，海水垂直密度幾乎一致，高密表層水直接下沉成為全球溫鹽環流引擎！'
+      t:'約 0~2 °C (接近冰點)', th:'幾乎無斜溫層', d:'極高 (低溫＋海冰析鹽)', mix:'強烈下沉驅動溫鹽環流',
+      tPts:'115,35 115,90 118,160 120,255',
+      dPts:'435,35 438,90 442,160 445,255',
+      sPts:'230,35 255,80 280,150 295,255',
+      zone:'<rect x="60" y="35" width="440" height="220" fill="#6366f1" opacity="0.12"/><text x="495" y="65" fill="#c7d2fe" font-size="11" text-anchor="end" font-weight="bold">無斜溫層：表層高密度冷水下沉引擎</text>',
+      note:'高緯度從海面到深海皆接近冰點(無斜溫層)，且結冰析出鹽分使表層海水密度劇增而下沉，成為全球溫鹽環流引擎！'
     }
   }[lat];
   document.getElementById('s8Svg').innerHTML = `
     <rect x="60" y="35" width="440" height="220" fill="#0f172a" stroke="#334155"/>
     ${d.zone}
-    <polyline fill="none" stroke="#f43f5e" stroke-width="3" points="${d.tPts}"/>
-    <polyline fill="none" stroke="#38bdf8" stroke-width="3" points="${d.dPts}"/>
-    <polyline fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 3" points="${d.sPts}"/>
+    <polyline fill="none" stroke="#f43f5e" stroke-width="3.2" points="${d.tPts}"/>
+    <polyline fill="none" stroke="#38bdf8" stroke-width="3.2" points="${d.dPts}"/>
+    <polyline fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5 3" points="${d.sPts}"/>
     <g font-size="11" font-weight="bold">
-      <text x="85" y="23" fill="#fb7185">━ 溫度 (左低右高)</text>
-      <text x="235" y="23" fill="#38bdf8">━ 密度 (左低右高)</text>
-      <text x="385" y="23" fill="#fbbf24">┅ 鹽度</text>
+      <text x="80" y="23" fill="#f43f5e">━ 水溫 (T)</text>
+      <text x="175" y="23" fill="#38bdf8">━ 密度 (ρ)</text>
+      <text x="270" y="23" fill="#34d399">┅ 鹽度 (S)</text>
     </g>
     <g fill="#94a3b8" font-size="10">
-      <text x="53" y="40" text-anchor="end">0m</text>
-      <text x="53" y="110" text-anchor="end">500m</text>
-      <text x="53" y="175" text-anchor="end">1500m</text>
+      <text x="53" y="42" text-anchor="end">0m</text>
+      <text x="53" y="105" text-anchor="end">500m</text>
+      <text x="53" y="180" text-anchor="end">2000m</text>
       <text x="53" y="255" text-anchor="end">4000m</text>
+      <text x="280" y="274" text-anchor="middle">深水層(4000m)全球皆維持約 2~4°C</text>
     </g>`;
   document.getElementById('s8T').textContent = d.t;
   document.getElementById('s8Th').textContent = d.th;
@@ -2298,43 +2622,30 @@ function updSim8(lat) {
   document.getElementById('s8Note').textContent = d.note;
 }
 
-// SIM 10: 日月地與大潮/小潮互動模擬器
+// SIM 10: 日月地引力與大小潮模擬器
 function initSim9(box) {
   box.innerHTML = `
-    <div class="sim-header"><h2>10. 日月地相對位置與大潮／小潮互動模擬器</h2></div>
+    <div class="sim-header"><h2>10. 日月地相對位置與大潮／小潮引潮力模擬器</h2></div>
     <div class="sim-grid">
       <div class="sim-canvas-box">
-        <svg viewBox="0 0 540 285">
-          <circle cx="520" cy="142" r="46" fill="#f59e0b" opacity="0.9"/>
-          <text x="485" y="146" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">☀️ 太陽</text>
-          <circle cx="220" cy="142" r="95" fill="none" stroke="#334155" stroke-dasharray="4 4"/>
-          <g id="s9Bulge" transform="rotate(0,220,142)">
-            <ellipse id="s9Ell" cx="220" cy="142" rx="56" ry="32" fill="#38bdf8" opacity="0.38" stroke="#7dd3fc" stroke-width="1.5"/>
-          </g>
-          <circle cx="220" cy="142" r="24" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/>
-          <text x="220" y="146" fill="#fff" font-size="10.5" text-anchor="middle" font-weight="bold">地球</text>
-          <circle id="s9Moon" cx="315" cy="142" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
-          <text id="s9MoonLbl" x="315" y="124" fill="#e2e8f0" font-size="11" text-anchor="middle" font-weight="bold">月球</text>
-          <text x="20" y="25" fill="#94a3b8" font-size="11">太陽光平行由右側照射 →</text>
-          <text id="s9TideTag" x="20" y="268" fill="#38bdf8" font-size="13" font-weight="bold">🌊 大潮 (潮差最大)</text>
-        </svg>
+        <svg id="s9Svg" viewBox="0 0 540 285"></svg>
       </div>
       <div class="sim-controls">
         <div class="ctrl-row">
-          <label><span>農曆日期</span><span id="s9DayVal" style="color:var(--primary);">農曆初一 (朔)</span></label>
+          <label><span>農曆日期</span><span id="s9DayVal" style="color:var(--primary);">初一 (朔)</span></label>
           <input id="s9Slider" type="range" min="1" max="30" value="1" oninput="updSim9(this.value)">
         </div>
         <div class="seg-group">
-          <button class="seg-btn" onclick="document.getElementById('s9Slider').value=1;updSim9(1)">初一 (朔/大潮)</button>
-          <button class="seg-btn" onclick="document.getElementById('s9Slider').value=8;updSim9(8)">初八 (上弦/小潮)</button>
-          <button class="seg-btn" onclick="document.getElementById('s9Slider').value=15;updSim9(15)">十五 (望/大潮)</button>
-          <button class="seg-btn" onclick="document.getElementById('s9Slider').value=23;updSim9(23)">廿三 (下弦/小潮)</button>
+          <button class="seg-btn" onclick="document.getElementById('s9Slider').value=1;updSim9(1)">初一 (朔)</button>
+          <button class="seg-btn" onclick="document.getElementById('s9Slider').value=8;updSim9(8)">初八 (上弦)</button>
+          <button class="seg-btn" onclick="document.getElementById('s9Slider').value=15;updSim9(15)">十五 (望)</button>
+          <button class="seg-btn" onclick="document.getElementById('s9Slider').value=23;updSim9(23)">廿三 (下弦)</button>
         </div>
         <div class="stat-grid">
-          <div class="stat-box"><div class="k">月相階段</div><div id="s9Phase" class="v">-</div></div>
-          <div class="stat-box"><div class="k">潮汐型態</div><div id="s9Type" class="v">-</div></div>
-          <div class="stat-box"><div class="k">日地月夾角</div><div id="s9Ang" class="v">-</div></div>
-          <div class="stat-box"><div class="k">相對潮差</div><div id="s9Rng" class="v">-</div></div>
+          <div class="stat-box"><div class="k">月相名稱</div><div id="s9Phase" class="v">-</div></div>
+          <div class="stat-box"><div class="k">潮汐型態</div><div id="s9Tide" class="v">-</div></div>
+          <div class="stat-box"><div class="k">潮差表現</div><div id="s9Range" class="v">-</div></div>
+          <div class="stat-box"><div class="k">相鄰滿潮間隔</div><div class="v">12 時 25 分</div></div>
         </div>
         <div id="s9Note" style="font-size:12.5px;color:var(--text-2);"></div>
       </div>
@@ -2343,180 +2654,162 @@ function initSim9(box) {
 }
 function updSim9(day) {
   day = +day;
-  const deg = ((day - 1) / 29.53) * 360;
-  const rad = -deg * Math.PI / 180;
-  const mx = 220 + 95 * Math.cos(rad);
-  const my = 142 + 95 * Math.sin(rad);
-  document.getElementById('s9Moon').setAttribute('cx', mx);
-  document.getElementById('s9Moon').setAttribute('cy', my);
-  document.getElementById('s9MoonLbl').setAttribute('x', mx);
-  document.getElementById('s9MoonLbl').setAttribute('y', my - 16);
+  const ang = ((day - 1) / 29.53) * Math.PI * 2;
+  const cx = 310, cy = 142, rOrb = 95;
+  const mx = cx - rOrb * Math.cos(ang);
+  const my = cy - rOrb * Math.sin(ang);
+  const align = Math.abs(Math.cos(ang)); // 1 at new/full, 0 at quarters
+  const rx = 44 + align * 28;
+  const ry = 44 - align * 10;
+  const rotDeg = (ang * 180 / Math.PI).toFixed(1);
 
-  const align = Math.abs(Math.cos(rad)); // 1 at new/full, 0 at quarters
-  const rx = 40 + align * 20;
-  const ry = 36 - align * 6;
-  document.getElementById('s9Bulge').setAttribute('transform', `rotate(${-deg},220,142)`);
-  document.getElementById('s9Ell').setAttribute('rx', rx.toFixed(1));
-  document.getElementById('s9Ell').setAttribute('ry', ry.toFixed(1));
+  let phase = '眉月/凸月', tide = '中潮', range = '中等潮差', note = '日、地、月夾角介於0°與90°之間，引潮力部分疊加。';
+  if (day <= 2 || day >= 29) { phase='朔 (新月)'; tide='🔥 大潮 (Spring Tide)'; range='潮差最大(滿潮最高/乾潮最低)'; note='日、月、地連成一直線，太陽與月球引潮力同向疊加，造成滿潮最高、乾潮最低的大潮！'; }
+  else if (day >= 14 && day <= 16) { phase='望 (滿月)'; tide='🔥 大潮 (Spring Tide)'; range='潮差最大(滿潮最高/乾潮最低)'; note='月、地、日連成一直線，兩側引潮力共振疊加，同樣形成潮差最大的大潮！'; }
+  else if (day >= 7 && day <= 9) { phase='上弦月'; tide='💧 小潮 (Neap Tide)'; range='潮差最小'; note='日、地、月連成 90° 直角，太陽與月球引潮力相互抵消部分效應，潮差最小。'; }
+  else if (day >= 22 && day <= 24) { phase='下弦月'; tide='💧 小潮 (Neap Tide)'; range='潮差最小'; note='日、地、月連成 90° 直角，引潮力相互削弱，形成潮差最小的小潮。'; }
 
-  let phase = '眉月/凸月', type = '中潮', note = '月球與太陽引潮力部分疊加，潮差介於大潮與小潮之間。';
-  if (day <= 2 || day >= 29) { phase = '朔 (新月)'; type = '大潮 (Spring Tide)'; note = '日、月、地近乎連成一直線，太陽與月球引潮力方向一致互相加強，潮差達最大！'; }
-  else if (day >= 14 && day <= 17) { phase = '望 (滿月)'; type = '大潮 (Spring Tide)'; note = '日、地、月連成一直線，兩側潮汐隆起互相疊加，滿潮最高、乾潮最低，潮差最大！'; }
-  else if (day >= 7 && day <= 9) { phase = '上弦月'; type = '小潮 (Neap Tide)'; note = '日地月夾角約 90°，太陽與月球引潮力互相抵銷部分效應，潮差為全月最小！'; }
-  else if (day >= 22 && day <= 24) { phase = '下弦月'; type = '小潮 (Neap Tide)'; note = '日地月夾角約 90°，引潮力互相垂直抵銷，形成潮差最小的小潮。'; }
-
-  const ang = Math.round(deg <= 180 ? deg : 360 - deg);
-  document.getElementById('s9DayVal').textContent = `農曆第 ${day} 日 (${phase})`;
+  document.getElementById('s9DayVal').textContent = `農曆 ${day} 日 (${phase})`;
   document.getElementById('s9Phase').textContent = phase;
-  document.getElementById('s9Type').textContent = type;
-  document.getElementById('s9Ang').textContent = ang + '°';
-  document.getElementById('s9Rng').textContent = Math.round(55 + align * 45) + ' %';
-  document.getElementById('s9TideTag').textContent = `🌊 ${type}｜每日滿潮約延後 50 分鐘`;
+  document.getElementById('s9Tide').textContent = tide;
+  document.getElementById('s9Range').textContent = range;
   document.getElementById('s9Note').textContent = note;
+
+  document.getElementById('s9Svg').innerHTML = `
+    <circle cx="45" cy="142" r="36" fill="#f59e0b" opacity="0.9"/>
+    <text x="45" y="147" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">☀️ 太陽</text>
+    <text x="45" y="196" fill="#fbbf24" font-size="10.5" text-anchor="middle">太陽光方向 →</text>
+    <circle cx="${cx}" cy="${cy}" r="${rOrb}" fill="none" stroke="#334155" stroke-dasharray="4 4"/>
+    <ellipse cx="${cx}" cy="${cy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${rotDeg},${cx},${cy})" fill="#38bdf8" opacity="0.32" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="${cx}" cy="${cy}" r="24" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="${cx}" y="${cy+4}" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">地球</text>
+    <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="${mx.toFixed(1)}" y="${(my-16).toFixed(1)}" fill="#f8fafc" font-size="10.5" text-anchor="middle" font-weight="bold">月球</text>
+    <text x="310" y="268" fill="#7dd3fc" font-size="11.5" text-anchor="middle" font-weight="bold">藍色橢圓代表地球海洋潮汐隆起形變（每日兩次滿潮、兩次乾潮）</text>`;
 }
 
-// SIM 11: 地球輻射能量收支與反照率正回饋
+// SIM 11: 地球輻射能量收支與地表反照率模擬器
 function initSim10(box) {
   box.innerHTML = `
-    <div class="sim-header">
-      <h2>11. 地球輻射能量收支與冰雪反照率正回饋模擬器</h2>
-      <button class="btn-primary" onclick="triggerFeedback()">🔥 模擬正回饋連鎖效應</button>
-    </div>
+    <div class="sim-header"><h2>11. 地球能量收支與地表反照率 (Albedo) 正回饋模擬器</h2></div>
     <div class="sim-grid">
       <div class="sim-canvas-box">
         <svg id="s10Svg" viewBox="0 0 540 285"></svg>
       </div>
       <div class="sim-controls">
         <div class="ctrl-row">
-          <label><span>溫室氣體濃度指數</span><span id="s10Gval" style="color:var(--primary);">1.0x (基準)</span></label>
-          <input id="s10G" type="range" min="0.6" max="2.0" step="0.1" value="1.0" oninput="updSim10()">
+          <label><span>地表覆蓋情境 (調整反照率)</span><span id="s10AlbVal" style="color:var(--primary);">30%</span></label>
+          <input id="s10Slider" type="range" min="6" max="85" value="30" oninput="updSim10(this.value)">
         </div>
-        <div class="ctrl-row">
-          <label><span>極區冰雪覆蓋率</span><span id="s10Ival" style="color:var(--primary);">20 %</span></label>
-          <input id="s10I" type="range" min="5" max="45" step="5" value="20" oninput="updSim10()">
+        <div class="seg-group">
+          <button class="seg-btn" onclick="document.getElementById('s10Slider').value=85;updSim10(85)">❄️ 新鮮白雪 (85%)</button>
+          <button class="seg-btn" onclick="document.getElementById('s10Slider').value=30;updSim10(30)">🌍 現代地球平均 (30%)</button>
+          <button class="seg-btn" onclick="document.getElementById('s10Slider').value=15;updSim10(15)">🌲 森林草原 (15%)</button>
+          <button class="seg-btn" onclick="document.getElementById('s10Slider').value=6;updSim10(6)">🌊 深邃海洋 (6%)</button>
         </div>
         <div class="stat-grid">
-          <div class="stat-box"><div class="k">行星反照率</div><div id="s10Alb" class="v">-</div></div>
-          <div class="stat-box"><div class="k">吸收太陽短波</div><div id="s10Abs" class="v">-</div></div>
-          <div class="stat-box"><div class="k">大氣逆輻射</div><div id="s10Back" class="v" style="color:var(--amber);">-</div></div>
-          <div class="stat-box"><div class="k">估算全球均溫</div><div id="s10Temp" class="v" style="color:var(--rose);">-</div></div>
+          <div class="stat-box"><div class="k">地表反照率</div><div id="s10Alb" class="v">-</div></div>
+          <div class="stat-box"><div class="k">反射短波能量</div><div id="s10Ref" class="v">-</div></div>
+          <div class="stat-box"><div class="k">地球吸收能量</div><div id="s10Abs" class="v">-</div></div>
+          <div class="stat-box"><div class="k">氣候回饋趨勢</div><div id="s10Fb" class="v">-</div></div>
         </div>
         <div id="s10Note" style="font-size:12.5px;color:var(--text-2);"></div>
       </div>
     </div>`;
-  updSim10();
+  updSim10(30);
 }
-function updSim10() {
-  const g = +document.getElementById('s10G').value;
-  const ice = +document.getElementById('s10I').value;
-  document.getElementById('s10Gval').textContent = g.toFixed(1) + 'x';
-  document.getElementById('s10Ival').textContent = ice + ' %';
-
-  const alb = Math.round(22 + ice * 0.4); // 20% ice => 30% albedo
+function updSim10(alb) {
+  alb = +alb;
   const abs = 100 - alb;
-  const back = Math.round(80 + (g - 1) * 28);
-  const temp = 15 + (g - 1) * 4.2 + (20 - ice) * 0.28;
-  const iceW = Math.max(25, ice * 3.8);
-
-  document.getElementById('s10Svg').innerHTML = `
-    <rect x="0" y="220" width="540" height="65" fill="#1e3a8a"/>
-    <rect x="0" y="220" width="${iceW}" height="20" fill="#f8fafc"/>
-    <text x="${iceW/2}" y="234" fill="#0f172a" font-size="10" text-anchor="middle" font-weight="bold">冰雪(${ice}%)</text>
-    <rect x="0" y="88" width="540" height="58" fill="#6366f1" opacity="${Math.min(0.45, 0.14*g)}"/>
-    <text x="270" y="121" fill="#e0e7ff" font-size="12" text-anchor="middle" font-weight="bold">大氣溫室氣體層 (吸收地表長波紅外線・濃度 ${g.toFixed(1)}x)</text>
-    <line x1="110" y1="20" x2="110" y2="215" stroke="#fde047" stroke-width="5"/>
-    <text x="115" y="45" fill="#fde047" font-size="11.5" font-weight="bold">☀️ 太陽短波 100</text>
-    <line x1="110" y1="215" x2="45" y2="35" stroke="#bae6fd" stroke-width="${Math.max(2, alb/9)}"/>
-    <text x="15" y="65" fill="#bae6fd" font-size="11" font-weight="bold">反射 ${alb}</text>
-    <line x1="330" y1="218" x2="330" y2="30" stroke="#fb7185" stroke-width="4"/>
-    <text x="340" y="55" fill="#fb7185" font-size="11" font-weight="bold">散逸太空長波 ${abs}</text>
-    <line x1="435" y1="146" x2="435" y2="216" stroke="#f97316" stroke-width="${Math.max(2.5, back/18)}"/>
-    <text x="435" y="185" fill="#fdba74" font-size="11.5" text-anchor="middle" font-weight="bold">↓ 大氣逆輻射 ${back}</text>
-    <text x="270" y="264" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">估算全球地表均溫：${temp.toFixed(1)} °C</text>`;
-  document.getElementById('s10Alb').textContent = alb + ' %';
+  document.getElementById('s10AlbVal').textContent = alb + '%';
+  document.getElementById('s10Alb').textContent = (alb / 100).toFixed(2) + ` (${alb}%)`;
+  document.getElementById('s10Ref').textContent = alb + ' 單位短波';
   document.getElementById('s10Abs').textContent = abs + ' 單位';
-  document.getElementById('s10Back').textContent = back + ' 單位';
-  document.getElementById('s10Temp').textContent = temp.toFixed(1) + ' °C';
-  document.getElementById('s10Note').textContent = temp > 16.5
-    ? '⚠️ 暖化正回饋警告：高溫融化冰雪 → 反照率下降 → 地表吸收更多太陽短波 → 進一步加劇暖化！'
-    : '太陽短波穿透大氣加熱地表，地表釋放長波紅外線受溫室氣體吸收逆輻射，使均溫維持在適居的 +15°C 左右。';
-}
-function triggerFeedback() {
-  document.getElementById('s10G').value = 1.6;
-  document.getElementById('s10I').value = 5;
-  updSim10();
+
+  let fb, note, groundCol;
+  if (alb >= 60) { fb='❄️ 強烈冷卻趨勢'; groundCol='#f8fafc'; note='高反照率冰雪將絕大部分太陽短波反射回太空，地表吸收熱量極少，維持極區低溫。'; }
+  else if (alb >= 25 && alb <= 35) { fb='⚖️ 現代輻射平衡 (+15°C)'; groundCol='#0284c7'; note='現代地球平均反照率約30%(雲層+地表)，吸收70單位短波並放射70單位長波回太空，搭配溫室效應維持+15°C。'; }
+  else { fb='🔥 冰雪融化正回饋加速升溫'; groundCol='#0f172a'; note='當極區海冰融化露出深色海洋(反照率僅6%)，吸熱暴增使溫度更高、融冰更快，形成典型「正回饋」！'; }
+
+  document.getElementById('s10Fb').textContent = fb;
+  document.getElementById('s10Note').textContent = note;
+  const refW = Math.max(2, alb / 6);
+  const absW = Math.max(2, abs / 6);
+  document.getElementById('s10Svg').innerHTML = `
+    <rect x="0" y="215" width="540" height="70" fill="${groundCol}" stroke="#475569"/>
+    <text x="270" y="252" fill="${alb>=60?'#0f172a':'#f8fafc'}" font-size="13" text-anchor="middle" font-weight="bold">地表覆蓋層 (反照率 ${alb}%)</text>
+    <line x1="120" y1="25" x2="230" y2="212" stroke="#fbbf24" stroke-width="14"/>
+    <text x="115" y="105" fill="#fde047" font-size="12" font-weight="bold">入射太陽短波 100</text>
+    <line x1="245" y1="212" x2="355" y2="25" stroke="#38bdf8" stroke-width="${refW.toFixed(1)}"/>
+    <text x="330" y="95" fill="#7dd3fc" font-size="12" font-weight="bold">反射短波 ${alb}</text>
+    <line x1="445" y1="212" x2="445" y2="25" stroke="#f43f5e" stroke-width="${absW.toFixed(1)}" stroke-dasharray="6 3"/>
+    <text x="455" y="135" fill="#fb7185" font-size="11.5" font-weight="bold">長波散逸 ${abs}</text>`;
 }
 
-// SIM 12: 地質年代含氧量與五次大滅絕互動時間軸
-const GEO_EVENTS = [
-  { id:0, era:'寒武紀大爆發', ma:'5.4 億年前', o2:'13%', x:72, y:185, ext:false, fossil:'三葉蟲、奇蝦', plate:'古生代開啟', desc:'大氣含氧量與臭氧層提升，多細胞硬殼海洋無脊椎動物在短時間內爆發式演化出現。' },
-  { id:1, era:'奧陶紀末滅絕', ma:'4.4 億年前', o2:'15%', x:140, y:175, ext:true, fossil:'筆石、三葉蟲', plate:'岡瓦納古陸移向南極', desc:'第1次大滅絕：劇烈冰河期導致海平面大幅下降與淺海棲地消失，約85%海洋物種滅絕。' },
-  { id:2, era:'泥盆紀末滅絕', ma:'3.6 億年前', o2:'18%', x:210, y:160, ext:true, fossil:'盾皮魚、原始兩生類', plate:'植物繁盛登陸', desc:'第2次大滅絕：陸地森林大增加速風化吸收CO₂造成降溫，且海洋優養化缺氧重創魚類與珊瑚礁。' },
-  { id:3, era:'二疊紀末大滅絕', ma:'2.5 億年前', o2:'30%', x:290, y:78, ext:true, fossil:'三葉蟲滅絕！', plate:'盤古超大陸聚合完成', desc:'第3次大滅絕(地球史上最慘烈！)：西伯利亞超級火山長期噴發，引發極端暖化、海洋酸化缺氧，逾90%海洋物種(含三葉蟲)滅絕。' },
-  { id:4, era:'三疊紀末滅絕', ma:'2.0 億年前', o2:'17%', x:350, y:168, ext:true, fossil:'恐龍開始稱霸', plate:'盤古大陸開始分裂', desc:'第4次大滅絕：中大西洋超級火山噴發引發暖化與海洋酸化，為恐龍空出生態棲位。' },
-  { id:5, era:'白堊紀末大滅絕', ma:'6600 萬年前', o2:'26%', x:435, y:112, ext:true, fossil:'恐龍、菊石滅絕', plate:'印度板塊向北漂移', desc:'第5次大滅絕：小行星撞擊猶加敦半島(全球銥異常黏土層)，塵埃蔽日阻斷光合作用，非鳥類恐龍與菊石滅絕。' },
-  { id:6, era:'新生代第四紀', ma:'260 萬年~今', o2:'21%', x:498, y:142, ext:false, fossil:'貨幣蟲、猛獁象、人類', plate:'蓬萊造山・冰期交替', desc:'哺乳類與被子植物繁盛，受米蘭科維奇循環影響進入冰期與間冰期交替，人類演化並進入現代。' }
+// SIM 12: 地質年代含氧量與五次大滅絕時間軸
+const ERA_DATA = [
+  { id:'prec', name:'前寒武紀 (46億~5.4億年)', o2:'0% → 2% → 10%', bio:'藍綠菌疊層石、真核生物、埃迪卡拉生物群', ext:'雪球地球事件 & 大氧化事件', note:'占地球歷史88%！約24億年前大氧化事件形成臭氧層，為複雜多細胞生命鋪路。' },
+  { id:'paleo', name:'古生代 (5.4億~2.5億年)', o2:'15% → 30% → 15%', bio:'三葉蟲、魚類、兩生類與蕨類登陸、巨型昆蟲', ext:'奧陶紀末、泥盆紀末、二疊紀末(最大滅絕90%+)', note:'石炭紀蕨類森林使大氣含氧飆升至30%；二疊紀末西伯利亞超級火山爆發造成史上最慘烈大滅絕。' },
+  { id:'meso', name:'中生代 (2.5億~6600萬年)', o2:'15% → 26%', bio:'恐龍、菊石、裸子植物、始祖鳥與早期哺乳類', ext:'三疊紀末、白堊紀末(小行星撞擊滅絕恐龍)', note:'盤古大陸分裂；白堊紀末小行星撞擊猶加敦半島，塵埃蔽日導致非鳥類恐龍與菊石全數滅絕。' },
+  { id:'ceno', name:'新生代 (6600萬年~現代)', o2:'約 21%', bio:'貨幣蟲、哺乳類輻射演化、被子植物、人類', ext:'第四紀冰期反覆與現代第六次滅絕危機', note:'喜馬拉雅與臺灣造山運動；最近260萬年進入第四紀冰期與間冰期交替。' }
 ];
 function initSim11(box) {
-  const pts = GEO_EVENTS.map(e => `${e.x},${e.y}`).join(' ');
   box.innerHTML = `
-    <div class="sim-header"><h2>12. 地質年代大氣含氧量與五次大滅絕互動時間軸</h2></div>
+    <div class="sim-header"><h2>12. 地質年代大氣含氧量與五次生物大滅絕時間軸</h2></div>
     <div class="sim-grid">
       <div class="sim-canvas-box">
-        <svg viewBox="0 0 540 280">
-          <rect x="48" y="30" width="470" height="210" fill="#0f172a" stroke="#334155"/>
-          <line x1="48" y1="142" x2="518" y2="142" stroke="#334155" stroke-dasharray="4 3"/>
-          <text x="512" y="136" fill="#64748b" font-size="10" text-anchor="end">現代含氧量 21%</text>
-          <polyline fill="none" stroke="#34d399" stroke-width="3" points="${pts}"/>
-          ${GEO_EVENTS.map((e,i)=>`
-            <g style="cursor:pointer;" onclick="updSim11(${i})">
-              <circle cx="${e.x}" cy="${e.y}" r="${e.ext?8:6.5}" fill="${e.ext?'#f43f5e':'#38bdf8'}" stroke="#fff" stroke-width="2"/>
-              <text x="${e.x}" y="${e.y - 13}" fill="${e.ext?'#fda4af':'#7dd3fc'}" font-size="9.5" text-anchor="middle" font-weight="bold">${e.era.slice(0,3)}</text>
-            </g>
-          `).join('')}
-          <g fill="#94a3b8" font-size="10">
-            <text x="42" y="42" text-anchor="end">35%</text>
-            <text x="42" y="145" text-anchor="end">21%</text>
-            <text x="42" y="240" text-anchor="end">0%</text>
-            <text x="180" y="262" text-anchor="middle" fill="#fbbf24" font-weight="bold">古生代 (5.4~2.5億年)</text>
-            <text x="370" y="262" text-anchor="middle" fill="#34d399" font-weight="bold">中生代 (2.5~0.66億)</text>
-            <text x="495" y="262" text-anchor="middle" fill="#38bdf8" font-weight="bold">新生代</text>
+        <svg viewBox="0 0 540 285">
+          <rect x="55" y="25" width="165" height="220" fill="#78350f" opacity="0.3"/>
+          <rect x="220" y="25" width="145" height="220" fill="#065f46" opacity="0.35"/>
+          <rect x="365" y="25" width="95" height="220" fill="#1e3a8a" opacity="0.35"/>
+          <rect x="460" y="25" width="55" height="220" fill="#4c1d95" opacity="0.35"/>
+          <polyline fill="none" stroke="#34d399" stroke-width="3.2" points="55,243 130,242 150,225 215,215 245,140 310,60 365,165 425,95 460,120 515,120"/>
+          <text x="310" y="48" fill="#6ee7b7" font-size="10.5" text-anchor="middle" font-weight="bold">石炭紀含氧高峰 ~30%</text>
+          <text x="155" y="205" fill="#7dd3fc" font-size="10" font-weight="bold">24億年前大氧化</text>
+          <g fill="#fb7185" font-size="11" font-weight="bold" text-anchor="middle">
+            <text x="255" y="238">⚡1</text><text x="295" y="238">⚡2</text>
+            <text x="362" y="238">💥3(最大)</text><text x="392" y="238">⚡4</text><text x="458" y="238">☄️5(恐龍)</text>
           </g>
+          <g fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="middle">
+            <text x="137" y="264">前寒武紀</text>
+            <text x="292" y="264">古生代</text>
+            <text x="412" y="264">中生代</text>
+            <text x="488" y="264">新生代</text>
+          </g>
+          <text x="48" y="122" fill="#94a3b8" font-size="10" text-anchor="end">21%</text>
+          <text x="48" y="245" fill="#94a3b8" font-size="10" text-anchor="end">0%</text>
         </svg>
       </div>
       <div class="sim-controls">
         <div class="seg-group">
-          ${GEO_EVENTS.map((e,i)=>`<button id="gBtn${i}" class="seg-btn" onclick="updSim11(${i})">${e.ext?'💀 ':'🧬 '}${e.era}</button>`).join('')}
+          ${ERA_DATA.map((e,i)=>`<button id="s11b${i}" class="seg-btn ${i===1?'active':''}" onclick="updSim11(${i})">${e.name.split(' ')[0]}</button>`).join('')}
         </div>
         <div class="stat-grid">
-          <div class="stat-box"><div class="k">事件與年代</div><div id="s11Era" class="v">-</div></div>
-          <div class="stat-box"><div class="k">大氣含氧量</div><div id="s11O2" class="v">-</div></div>
-          <div class="stat-box"><div class="k">代表生物/化石</div><div id="s11Fos" class="v">-</div></div>
-          <div class="stat-box"><div class="k">板塊/環境狀態</div><div id="s11Plt" class="v">-</div></div>
+          <div class="stat-box"><div class="k">地質年代</div><div id="s11Name" class="v">-</div></div>
+          <div class="stat-box"><div class="k">大氣含氧趨勢</div><div id="s11O2" class="v">-</div></div>
+          <div class="stat-box"><div class="k">代表標準化石</div><div id="s11Bio" class="v">-</div></div>
+          <div class="stat-box"><div class="k">重大滅絕事件</div><div id="s11Ext" class="v" style="color:var(--rose);">-</div></div>
         </div>
         <div id="s11Note" style="font-size:12.5px;color:var(--text-2);"></div>
       </div>
     </div>`;
-  updSim11(3);
+  updSim11(1);
 }
 function updSim11(idx) {
-  const e = GEO_EVENTS[idx];
-  GEO_EVENTS.forEach((_,i)=>{
-    const b = document.getElementById('gBtn'+i);
-    if (b) b.classList.toggle('active', i === idx);
-  });
-  document.getElementById('s11Era').textContent = `${e.era} (${e.ma})`;
+  ERA_DATA.forEach((_,i)=>document.getElementById('s11b'+i).classList.toggle('active', i===idx));
+  const e = ERA_DATA[idx];
+  document.getElementById('s11Name').textContent = e.name;
   document.getElementById('s11O2').textContent = e.o2;
-  document.getElementById('s11Fos').textContent = e.fossil;
-  document.getElementById('s11Plt').textContent = e.plate;
-  document.getElementById('s11Note').textContent = e.desc;
+  document.getElementById('s11Bio').textContent = e.bio;
+  document.getElementById('s11Ext').textContent = e.ext;
+  document.getElementById('s11Note').textContent = e.note;
 }
 
 // ============================================================================
-// 8. MODULE 3: 18 STICKY-FIRST-COLUMN COMPARISON TABLES
+// 8. MODULE 3: RENDER 18 STICKY-COLUMN COMPARISON TABLES
 // ============================================================================
 function renderCompChips() {
-  const chips = [{ id:'all', label:`全部比較表 (${COMPARISONS.length})` }, ...UNITS.map(u => ({ id:u.id, label:`${u.icon} ${u.name}` }))];
+  const chips = [{ id:'all', label:'全部比較表 (18)' }, ...UNITS.map(u => ({ id:u.id, label:`${u.icon} ${u.name}` }))];
   document.getElementById('compChips').innerHTML = chips.map(c =>
     `<button class="chip ${state.compFilter===c.id?'active':''}" onclick="state.compFilter='${c.id}';renderCompChips();renderComparisons();">${c.label}</button>`
   ).join('');
@@ -2530,38 +2823,61 @@ function renderComparisons() {
     return (c.title + c.h.join('') + c.r.flat().join('')).toLowerCase().includes(q);
   });
   const root = document.getElementById('compRoot');
+  if (!list.length) {
+    root.innerHTML = `<div class="topic-card" style="text-align:center;color:var(--text-3);">找不到符合「${state.search}」的比較表。</div>`;
+    return;
+  }
   root.innerHTML = list.map(c => {
-    const unit = UNITS.find(u => u.id === c.u);
+    const u = UNITS.find(x => x.id === c.u);
     return `
       <div class="comp-card">
         <div class="comp-head">
           <h3>${c.title}</h3>
-          <span class="mw-badge core">${unit ? unit.icon + ' ' + unit.name : ''}</span>
+          <span class="mw-badge core">${u ? u.icon + ' ' + u.name : ''}</span>
         </div>
         <div class="table-wrap">
           <table class="comp-table">
             <thead><tr>${c.h.map(th => `<th>${th}</th>`).join('')}</tr></thead>
-            <tbody>
-              ${c.r.map(row => `<tr>${row.map(td => `<td>${td}</td>`).join('')}</tr>`).join('')}
-            </tbody>
+            <tbody>${c.r.map(row => `<tr>${row.map(td => `<td>${td}</td>`).join('')}</tr>`).join('')}</tbody>
           </table>
         </div>
       </div>`;
-  }).join('') || `<div class="topic-card" style="text-align:center;color:var(--text-3);">找不到符合「${state.search}」的比較表格。</div>`;
+  }).join('');
 }
 
 // ============================================================================
-// 9. MODULE 4: 24 QUIZ & 6-UNIT WEAKNESS DIAGNOSTICS
+// 9. MODULE 4: 60-QUESTION PRACTICE CENTER (3 ZONES: DRILL / SETS+MULTI / MOCK)
 // ============================================================================
+function switchQuizSubtab(sub) {
+  state.quizSubtab = sub;
+  ['drill','sets','mock'].forEach(k => {
+    document.getElementById('qsub-' + k).classList.toggle('active', k === sub);
+    document.getElementById('qzone-' + k).classList.toggle('hidden', k !== sub);
+  });
+  if (sub === 'sets') renderSetsAndMulti();
+  if (sub === 'mock') renderMockView();
+}
+
 function renderQuizChips() {
   const wrongCount = QUIZ.filter(q => state.quizAns[q.id] !== undefined && state.quizAns[q.id] !== q.ans).length;
   const chips = [
-    { id:'all', label:`全部題目 (${QUIZ.length})` },
+    { id:'all', label:`全部單選 (${QUIZ.length})` },
     { id:'wrong', label:`❌ 錯題專攻 (${wrongCount})` },
-    ...UNITS.map(u => ({ id:u.id, label:`${u.icon} ${u.name}` }))
+    ...UNITS.map(u => ({ id:u.id, label:`${u.icon} ${u.name} (${QUIZ.filter(x=>x.u===u.id).length})` }))
   ];
   document.getElementById('quizChips').innerHTML = chips.map(c =>
     `<button class="chip ${state.quizFilter===c.id?'active':''}" onclick="state.quizFilter='${c.id}';renderQuizChips();renderQuiz();">${c.label}</button>`
+  ).join('');
+
+  const todoCount = QUIZ.filter(q => state.quizAns[q.id] === undefined).length;
+  const diffChips = [
+    { id:'all', label:'全部難度' },
+    { id:'todo', label:`📝 僅看未作答 (${todoCount})` },
+    { id:'basic', label:'🟢 基礎必考' },
+    { id:'adv', label:'🟠 進階素養/計算' }
+  ];
+  document.getElementById('quizDiffChips').innerHTML = diffChips.map(c =>
+    `<button class="chip ${state.quizDiff===c.id?'active':''}" onclick="state.quizDiff='${c.id}';renderQuizChips();renderQuiz();">${c.label}</button>`
   ).join('');
 }
 
@@ -2613,13 +2929,16 @@ function renderQuiz() {
     } else if (state.quizFilter !== 'all' && item.u !== state.quizFilter) {
       return false;
     }
+    if (state.quizDiff === 'todo' && state.quizAns[item.id] !== undefined) return false;
+    if (state.quizDiff === 'basic' && item.diff !== 'basic') return false;
+    if (state.quizDiff === 'adv' && item.diff !== 'adv') return false;
     if (!qStr) return true;
     return (item.q + item.opts.join('') + item.exp.join('')).toLowerCase().includes(qStr);
   });
 
   const root = document.getElementById('quizRoot');
   if (!list.length) {
-    root.innerHTML = `<div class="topic-card" style="text-align:center;color:var(--text-3);">${state.quizFilter === 'wrong' ? '🎉 目前沒有錯題紀錄，繼續保持！' : '找不到符合條件的題目。'}</div>`;
+    root.innerHTML = `<div class="topic-card" style="text-align:center;color:var(--text-3);">${state.quizFilter === 'wrong' ? '🎉 目前沒有錯題紀錄，繼續保持！' : '找不到符合條件的題目，請切換篩選條件。'}</div>`;
     return;
   }
 
@@ -2631,7 +2950,10 @@ function renderQuiz() {
     return `
       <div class="quiz-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="mw-badge core">${u ? u.icon + ' ' + u.code + ' ' + u.name : ''}</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="mw-badge core">${u ? u.icon + ' ' + u.code + ' ' + u.name : ''}</span>
+            <span class="diff-tag ${item.diff==='adv'?'adv':''}">${item.diff==='adv'?'🟠 進階素養':'🟢 基礎必考'}</span>
+          </div>
           ${done ? `<span class="mw-badge ${isOk ? 'tw' : 'trap'}">${isOk ? '✅ 答對了' : '❌ 答錯了（正解：' + ['A','B','C','D'][item.ans] + '）'}</span>` : `<span style="font-size:12px;color:var(--text-3);font-weight:700;">第 ${idx + 1} 題</span>`}
         </div>
         <div class="quiz-q">${item.q}</div>
@@ -2666,6 +2988,312 @@ function renderQuiz() {
   }).join('');
 }
 
+// --- Zone 2: Reading Passage Sets (9) & Multi-select (3) ---
+function answerSetQ(sqId, optIdx) {
+  if (state.setAns[sqId] !== undefined) return;
+  state.setAns[sqId] = optIdx;
+  saveState();
+  renderSetsAndMulti();
+}
+function toggleMultiOpt(mId, optIdx) {
+  if (state.multiAns[mId]) return;
+  const arr = state.multiDraft[mId] ? [...state.multiDraft[mId]] : [];
+  const i = arr.indexOf(optIdx);
+  if (i >= 0) arr.splice(i, 1);
+  else arr.push(optIdx);
+  arr.sort((a,b) => a - b);
+  state.multiDraft[mId] = arr;
+  renderSetsAndMulti();
+}
+function submitMulti(mId) {
+  const draft = state.multiDraft[mId] || [];
+  if (!draft.length) return;
+  state.multiAns[mId] = [...draft];
+  saveState();
+  renderSetsAndMulti();
+}
+function resetSetsAndMulti() {
+  state.setAns = {};
+  state.multiDraft = {};
+  state.multiAns = {};
+  saveState();
+  renderSetsAndMulti();
+}
+
+function renderSetsAndMulti() {
+  const qStr = state.search;
+  const totalSetQs = READING_SETS.reduce((s, x) => s + x.qs.length, 0);
+  const doneCount = Object.keys(state.setAns).length + Object.keys(state.multiAns).length;
+  const badge = document.getElementById('setsSummaryBadge');
+  if (badge) badge.textContent = `已完成 ${doneCount}/${totalSetQs + MULTI_QUIZ.length}`;
+
+  let html = '';
+  READING_SETS.forEach(set => {
+    if (qStr && !(set.title + set.passage + set.qs.map(x => x.q + x.opts.join('')).join('')).toLowerCase().includes(qStr)) return;
+    const u = UNITS.find(x => x.id === set.u);
+    html += `
+      <div class="passage-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h3 style="font-size:15.5px;font-weight:900;">📖 ${set.title}</h3>
+          <span class="mw-badge mech">${u ? u.icon + ' ' + u.name : ''}</span>
+        </div>
+        <div class="passage-box">${set.passage}</div>
+        ${set.qs.map(sq => {
+          const chosen = state.setAns[sq.id];
+          const done = chosen !== undefined;
+          const isOk = chosen === sq.ans;
+          return `
+            <div class="subq-block">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <div class="quiz-q" style="margin:0;">${sq.q}</div>
+                ${done ? `<span class="mw-badge ${isOk?'tw':'trap'}">${isOk?'✅ 答對':'❌ 正解：'+['A','B','C','D'][sq.ans]}</span>` : ''}
+              </div>
+              <div class="quiz-opts">
+                ${sq.opts.map((opt, oi) => {
+                  let cls = '';
+                  if (done) {
+                    if (oi === sq.ans) cls = 'correct';
+                    else if (oi === chosen) cls = 'wrong';
+                  }
+                  return `<button class="quiz-opt ${cls}" ${done?'disabled':''} onclick="answerSetQ('${sq.id}',${oi})">${opt}</button>`;
+                }).join('')}
+              </div>
+              ${done ? `
+                <div class="mini-win" style="margin-top:10px;">
+                  <div class="mw-bar"><div class="mw-bar-left"><div class="mw-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="mw-badge ${isOk?'tw':'trap'}">💡 題組解析</span></div></div>
+                  <div class="mw-body">${sq.exp.map((l,i)=>`<div class="mw-item ${isOk?'tw-item':'trap-item'}"><span class="mw-idx">${i+1}</span><div class="mw-text">${l}</div></div>`).join('')}</div>
+                </div>` : ''}
+            </div>`;
+        }).join('')}
+      </div>`;
+  });
+
+  html += `<div style="margin:22px 0 12px;font-size:16px;font-weight:900;">✅ 學測五選多實戰挑戰（可複選，勾選完點「確認批改」）</div>`;
+  MULTI_QUIZ.forEach((mq, idx) => {
+    if (qStr && !(mq.q + mq.opts.join('') + mq.exp.join('')).toLowerCase().includes(qStr)) return;
+    const submitted = state.multiAns[mq.id];
+    const draft = submitted || state.multiDraft[mq.id] || [];
+    let statusBadge = `<span class="diff-tag adv">應選 ${mq.need} 項（已勾 ${draft.length} 項）</span>`;
+    let isAllRight = false;
+    if (submitted) {
+      isAllRight = submitted.length === mq.ans.length && mq.ans.every(a => submitted.includes(a));
+      const letters = mq.ans.map(i => ['A','B','C','D','E'][i]).join('');
+      statusBadge = `<span class="mw-badge ${isAllRight?'tw':'trap'}">${isAllRight ? '✅ 完全答對！' : '❌ 正解：' + letters}</span>`;
+    }
+    html += `
+      <div class="quiz-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="mw-badge form">多選挑戰 #${idx + 1}</span>
+          ${statusBadge}
+        </div>
+        <div class="quiz-q">${mq.q}</div>
+        <div class="quiz-opts">
+          ${mq.opts.map((opt, oi) => {
+            const isPicked = draft.includes(oi);
+            const isAns = mq.ans.includes(oi);
+            let cls = '';
+            if (submitted) {
+              if (isAns) cls = 'correct';
+              else if (isPicked) cls = 'wrong';
+            } else if (isPicked) {
+              cls = 'selected';
+            }
+            const prefix = submitted ? (isAns ? '✓ ' : (isPicked ? '✗ ' : '○ ')) : (isPicked ? '☑ ' : '☐ ');
+            return `<button class="quiz-opt ${cls}" ${submitted?'disabled':''} onclick="toggleMultiOpt('${mq.id}',${oi})">${prefix}${opt}</button>`;
+          }).join('')}
+        </div>
+        ${!submitted ? `
+          <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+            <button class="btn-primary" onclick="submitMulti('${mq.id}')" style="${draft.length?'':'opacity:0.45;pointer-events:none;'}">確認送出批改</button>
+          </div>` : `
+          <div class="mini-win" style="margin-top:12px;">
+            <div class="mw-bar"><div class="mw-bar-left"><div class="mw-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="mw-badge ${isAllRight?'tw':'trap'}">💡 逐項詳解小視窗</span></div></div>
+            <div class="mw-body">${mq.exp.map((l,i)=>`<div class="mw-item ${mq.ans.includes(i)?'tw-item':'trap-item'}"><span class="mw-idx">${['A','B','C','D','E'][i]}</span><div class="mw-text">${l}</div></div>`).join('')}</div>
+          </div>`}
+      </div>`;
+  });
+
+  document.getElementById('setsRoot').innerHTML = html || `<div class="topic-card" style="text-align:center;color:var(--text-3);">找不到符合「${state.search}」的題組或多選題。</div>`;
+}
+
+// --- Zone 3: 15-Question Timed GSAT Mock Exam ---
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startMockExam() {
+  if (mockState.timerId) clearInterval(mockState.timerId);
+  let picked = [];
+  let poolLeft = [];
+  UNITS.forEach(u => {
+    const uQs = shuffleArr(QUIZ.filter(q => q.u === u.id));
+    picked.push(...uQs.slice(0, 2));
+    poolLeft.push(...uQs.slice(2));
+  });
+  picked.push(...shuffleArr(poolLeft).slice(0, 3));
+  mockState.questions = shuffleArr(picked);
+  mockState.answers = {};
+  mockState.active = true;
+  mockState.submitted = false;
+  mockState.secondsLeft = 900;
+  mockState.totalSeconds = 900;
+
+  mockState.timerId = setInterval(() => {
+    if (!mockState.active || mockState.submitted) { clearInterval(mockState.timerId); return; }
+    mockState.secondsLeft--;
+    const tEl = document.getElementById('mockTimerEl');
+    if (tEl) tEl.textContent = formatMMSS(mockState.secondsLeft);
+    if (mockState.secondsLeft <= 0) submitMockExam();
+  }, 1000);
+  renderMockView();
+}
+
+function formatMMSS(sec) {
+  const s = Math.max(0, sec);
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const r = String(s % 60).padStart(2, '0');
+  return `${m}:${r}`;
+}
+
+function selectMockOpt(idx, optIdx) {
+  if (mockState.submitted) return;
+  mockState.answers[idx] = optIdx;
+  renderMockView();
+}
+
+function submitMockExam() {
+  if (mockState.timerId) clearInterval(mockState.timerId);
+  mockState.submitted = true;
+  renderMockView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpMockQ(idx) {
+  const el = document.getElementById('mock-q-' + idx);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function renderMockView() {
+  const root = document.getElementById('mockRoot');
+  if (!mockState.active) {
+    root.innerHTML = `
+      <div class="mock-hero">
+        <h2 style="font-size:20px;font-weight:900;margin-bottom:6px;">⏱️ 108 課綱學測地科・全範圍限時模擬考</h2>
+        <p style="font-size:13.5px;opacity:0.9;line-height:1.65;">
+          系統將從 48 題全範圍題庫中，跨六大單元均衡隨機抽選 <strong>15 題</strong>（每單元至少 2 題），限時 <strong>15 分鐘</strong>。<br>
+          作答期間不顯示答案，交卷後立即批改計分、評估學測五標落點，並提供逐題小視窗詳解！
+        </p>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-primary" style="padding:10px 22px;font-size:14px;background:#f59e0b;" onclick="startMockExam()">🚀 立即開始 15 題計時模擬考</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="mw-grid">
+          <div class="mini-win">
+            <div class="mw-bar"><div class="mw-bar-left"><div class="mw-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="mw-badge core">📋 測驗規則</span></div></div>
+            <div class="mw-body">
+              <div class="mw-item"><span class="mw-idx">1</span><div class="mw-text"><strong>均衡抽題：</strong>保證涵蓋地球歷史、天文、固體地球、大氣、海洋、氣候變遷六大單元。</div></div>
+              <div class="mw-item"><span class="mw-idx">2</span><div class="mw-text"><strong>限時節奏：</strong>每題平均 1 分鐘，訓練學測自然科實戰讀題速度與抗壓性。</div></div>
+              <div class="mw-item"><span class="mw-idx">3</span><div class="mw-text"><strong>無限重抽：</strong>每次重新開始都會洗牌生成全新考卷，反覆鍛鍊零死角。</div></div>
+            </div>
+          </div>
+          <div class="mini-win">
+            <div class="mw-bar"><div class="mw-bar-left"><div class="mw-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="mw-badge tw">🏆 模擬落點標準</span></div></div>
+            <div class="mw-body">
+              <div class="mw-item tw-item"><span class="mw-idx">頂</span><div class="mw-text"><strong>頂標水準：</strong>答對 13～15 題（87 分以上），觀念紮實可穩定拿高分！</div></div>
+              <div class="mw-item"><span class="mw-idx">前</span><div class="mw-text"><strong>前標水準：</strong>答對 10～12 題（67～80 分），針對錯題單元強化即可衝頂。</div></div>
+              <div class="mw-item trap-item"><span class="mw-idx">均</span><div class="mw-text"><strong>均標以下：</strong>答對 9 題以下，建議切回「⚡ 快速複習」與「⚖️ 比較表」補強。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const answeredCount = Object.keys(mockState.answers).length;
+  let scoreHtml = '';
+  if (mockState.submitted) {
+    let right = 0;
+    mockState.questions.forEach((q, i) => { if (mockState.answers[i] === q.ans) right++; });
+    const score = Math.round((right / mockState.questions.length) * 100);
+    const usedSec = mockState.totalSeconds - mockState.secondsLeft;
+    const tier = right >= 13 ? '🏆 頂標水準' : (right >= 10 ? '🥈 前標水準' : (right >= 7 ? '🥉 均標水準' : '💪 需加強複習'));
+    scoreHtml = `
+      <div class="diag-card" style="border:2px solid var(--primary);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h2 style="font-size:18px;font-weight:900;">📊 模擬考成績結算報告</h2>
+          <button class="btn-primary" onclick="startMockExam()">🔄 重新抽選 15 題再戰一次</button>
+        </div>
+        <div class="mock-score-box">
+          <div class="stat-box"><div class="k">換算總分</div><div class="v" style="font-size:20px;">${score} 分</div></div>
+          <div class="stat-box"><div class="k">答對題數</div><div class="v" style="font-size:20px;color:var(--emerald);">${right} / 15</div></div>
+          <div class="stat-box"><div class="k">預估落點</div><div class="v" style="font-size:17px;color:var(--amber);">${tier}</div></div>
+          <div class="stat-box"><div class="k">作答耗時</div><div class="v" style="font-size:18px;">${formatMMSS(usedSec)}</div></div>
+        </div>
+      </div>`;
+  }
+
+  const topbarHtml = `
+    <div class="mock-topbar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="mock-timer" id="mockTimerEl">⏱️ ${formatMMSS(mockState.secondsLeft)}</span>
+        <span style="font-size:13px;font-weight:800;">已作答：${answeredCount} / 15 題</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        ${!mockState.submitted
+          ? `<button class="btn-primary" style="background:var(--emerald);" onclick="submitMockExam()">✅ 立即交卷批改</button>`
+          : `<button class="btn-pill" onclick="mockState.active=false;renderMockView();">返回模考首頁</button>`}
+      </div>
+      <div class="mock-nav-grid">
+        ${mockState.questions.map((q, i) => {
+          let cls = '';
+          if (mockState.submitted) cls = mockState.answers[i] === q.ans ? 'res-ok' : 'res-bad';
+          else if (mockState.answers[i] !== undefined) cls = 'answered';
+          return `<button class="mock-dot ${cls}" onclick="jumpMockQ(${i})">${i + 1}</button>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+  const qsHtml = mockState.questions.map((item, idx) => {
+    const u = UNITS.find(x => x.id === item.u);
+    const picked = mockState.answers[idx];
+    const sub = mockState.submitted;
+    const isOk = picked === item.ans;
+    return `
+      <div id="mock-q-${idx}" class="quiz-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="mw-badge core">第 ${idx + 1} 題｜${u ? u.icon + ' ' + u.name : ''}</span>
+          ${sub ? `<span class="mw-badge ${isOk?'tw':'trap'}">${isOk?'✅ 答對':'❌ ' + (picked===undefined?'未作答':'答錯') + '（正解：' + ['A','B','C','D'][item.ans] + '）'}</span>` : ''}
+        </div>
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-opts">
+          ${item.opts.map((opt, oi) => {
+            let cls = '';
+            if (sub) {
+              if (oi === item.ans) cls = 'correct';
+              else if (oi === picked) cls = 'wrong';
+            } else if (oi === picked) {
+              cls = 'selected';
+            }
+            return `<button class="quiz-opt ${cls}" ${sub?'disabled':''} onclick="selectMockOpt(${idx},${oi})">${opt}</button>`;
+          }).join('')}
+        </div>
+        ${sub ? `
+          <div class="mini-win" style="margin-top:12px;">
+            <div class="mw-bar"><div class="mw-bar-left"><div class="mw-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="mw-badge ${isOk?'tw':'trap'}">💡 詳解小視窗</span></div></div>
+            <div class="mw-body">${item.exp.map((line,li)=>`<div class="mw-item ${isOk?'tw-item':'trap-item'}"><span class="mw-idx">${li+1}</span><div class="mw-text">${line}</div></div>`).join('')}</div>
+          </div>` : ''}
+      </div>`;
+  }).join('');
+
+  root.innerHTML = scoreHtml + topbarHtml + qsHtml;
+}
+
 // ============================================================================
 // 10. INITIALIZATION & SEARCH LISTENERS
 // ============================================================================
@@ -2694,6 +3322,8 @@ window.addEventListener('DOMContentLoaded', () => {
   renderQuizChips();
   renderDiag();
   renderQuiz();
+  renderSetsAndMulti();
+  renderMockView();
 });
 </script>
 </body>
