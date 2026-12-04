@@ -186,9 +186,13 @@ button { cursor: pointer; border: none; background: none; }
 .btn-pill {
   padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
-  transition: 0.15s;
+  transition: 0.15s; white-space: nowrap;
 }
 .btn-pill:hover { background: var(--surface-3); }
+.btn-pill.active-simplify {
+  background: var(--primary); border-color: var(--primary); color: #fff;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+}
 .btn-primary {
   padding: 7px 14px; border-radius: 10px; font-size: 12px; font-weight: 700;
   background: var(--primary); color: #fff; transition: 0.15s;
@@ -298,8 +302,8 @@ body.mode-quick .mini-win.deep-only { display: none; }
 
 /* 小視窗分類圓角膠囊徽章 & 放大檢視按鈕 */
 .mw-badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 800;
   white-space: nowrap; letter-spacing: 0.02em; line-height: 1.25;
 }
 .mw-badge.core { background: var(--primary-soft); color: var(--primary); }
@@ -310,8 +314,8 @@ body.mode-quick .mini-win.deep-only { display: none; }
 
 .mw-zoom-btn {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 4px 10px; border-radius: 9px; font-size: 12px; font-weight: 700;
-  background: var(--surface-2); border: 1px solid var(--border-soft); color: var(--text-2);
+  padding: 4px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2);
   white-space: nowrap; transition: 0.15s; flex-shrink: 0; line-height: 1.25;
 }
 .mw-zoom-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -648,7 +652,10 @@ body.mode-quick .mini-win.deep-only { display: none; }
 <main class="container">
   <div id="modeBanner" class="status-banner">
     <span id="modeBannerText">📖 深度詳讀版：完整顯示核心必背、機制解析、關鍵公式、學測陷阱與臺灣實例小視窗（點擊小視窗左上角三色圓點可收合為純標題背誦）</span>
-    <button class="btn-pill" onclick="toggleMode()">切換模式</button>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <button id="btnToggleAllSimplify" class="btn-pill js-toggle-all-simplify" onclick="toggleAllSimplify()">🙈 一鍵全部簡化</button>
+      <button class="btn-pill" onclick="toggleMode()">切換模式</button>
+    </div>
   </div>
 
   <div id="searchBanner" class="status-banner hidden" style="background:var(--primary-soft);">
@@ -667,7 +674,10 @@ body.mode-quick .mini-win.deep-only { display: none; }
         <div id="desktopNavBody"></div>
       </aside>
       <div class="main-col">
-        <div id="unitChips" class="chip-row"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div id="unitChips" class="chip-row" style="margin-bottom:0;flex:1;min-width:0;"></div>
+          <button class="btn-pill js-toggle-all-simplify" onclick="toggleAllSimplify()" style="flex-shrink:0;margin-bottom:6px;">🙈 一鍵全部簡化</button>
+        </div>
         <div id="knowledgeRoot"></div>
       </div>
     </div>
@@ -1555,6 +1565,7 @@ function loadState() {
     if (saved.quizAns) state.quizAns = saved.quizAns;
     if (saved.setAns) state.setAns = saved.setAns;
     if (saved.multiAns) state.multiAns = saved.multiAns;
+    if (saved.simplifiedWins) state.simplifiedWins = saved.simplifiedWins;
   } catch (e) {}
 }
 function saveState() {
@@ -1562,7 +1573,8 @@ function saveState() {
     localStorage.setItem(LS_KEY, JSON.stringify({
       mode: state.mode, theme: state.theme,
       mastered: state.mastered, quizAns: state.quizAns,
-      setAns: state.setAns, multiAns: state.multiAns
+      setAns: state.setAns, multiAns: state.multiAns,
+      simplifiedWins: state.simplifiedWins
     }));
   } catch (e) {}
 }
@@ -1785,6 +1797,48 @@ function renderKnowledge() {
     `;
   });
   root.innerHTML = html || `<div class="topic-card" style="text-align:center;color:var(--text-3);">找不到符合「${state.search}」的知識內容，請嘗試其他關鍵字。</div>`;
+  updateToggleAllSimplifyUI();
+}
+
+function getAllKnowledgeWinKeys() {
+  const keys = [];
+  UNITS.forEach(u => {
+    u.topics.forEach(t => {
+      t.windows.forEach((_, wi) => keys.push(`${t.id}-${wi}`));
+    });
+  });
+  return keys;
+}
+
+function updateToggleAllSimplifyUI() {
+  const keys = getAllKnowledgeWinKeys();
+  const simplifiedCount = keys.filter(k => !!state.simplifiedWins[k]).length;
+  const allSimplified = keys.length > 0 && simplifiedCount === keys.length;
+  document.querySelectorAll('.js-toggle-all-simplify').forEach(btn => {
+    btn.textContent = allSimplified ? '👁️ 一鍵全部展開' : '🙈 一鍵全部簡化';
+    btn.classList.toggle('active-simplify', allSimplified);
+  });
+}
+
+function toggleAllSimplify() {
+  const keys = getAllKnowledgeWinKeys();
+  const allSimplified = keys.length > 0 && keys.every(k => !!state.simplifiedWins[k]);
+  const targetState = !allSimplified;
+  keys.forEach(k => {
+    state.simplifiedWins[k] = targetState;
+    const el = document.getElementById('mw-' + k);
+    if (el) el.classList.toggle('simplified', targetState);
+  });
+  saveState();
+  updateToggleAllSimplifyUI();
+}
+
+function toggleWinSimplify(winKey) {
+  state.simplifiedWins[winKey] = !state.simplifiedWins[winKey];
+  const el = document.getElementById('mw-' + winKey);
+  if (el) el.classList.toggle('simplified', !!state.simplifiedWins[winKey]);
+  saveState();
+  updateToggleAllSimplifyUI();
 }
 
 function toggleWinSimplify(winKey) {
@@ -3315,6 +3369,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderSidebars();
   renderUnitChips();
   renderKnowledge();
+  updateToggleAllSimplifyUI();
   renderSimMenu();
   renderSimStage();
   renderCompChips();
